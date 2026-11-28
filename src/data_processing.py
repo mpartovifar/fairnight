@@ -63,6 +63,24 @@ def haversine_km(lat, lon, lat0=SOL[0], lon0=SOL[1]):
     return 2 * 6371 * np.arcsin(np.sqrt(a))
 
 
+def neighbourhood_location_score(raw: pd.DataFrame, min_listings: int = 10) -> pd.Series:
+    """Mean guest 'location' rating (1-5) per neighbourhood, over ALL Madrid listings.
+
+    It describes how guests rate the area, not the listing, so a new host can use it.
+    It is built from other people's ratings, never from price. Neighbourhoods with
+    fewer than `min_listings` rated listings fall back to their district mean.
+    """
+    rated = raw.dropna(subset=["review_scores_location"])
+    by_nb = rated.groupby("neighbourhood_cleansed")["review_scores_location"].agg(["mean", "count"])
+    by_district = rated.groupby("neighbourhood_group_cleansed")["review_scores_location"].mean()
+    district_of = raw.drop_duplicates("neighbourhood_cleansed").set_index("neighbourhood_cleansed")[
+        "neighbourhood_group_cleansed"
+    ]
+    fallback = district_of.map(by_district)
+    score = by_nb["mean"].where(by_nb["count"] >= min_listings)
+    return score.reindex(district_of.index).fillna(fallback).round(3)
+
+
 def select_segment(df: pd.DataFrame, log=print) -> pd.DataFrame:
     """Keep small entire-home listings with a valid short-stay price."""
     df = df.copy()
@@ -96,13 +114,15 @@ def select_segment(df: pd.DataFrame, log=print) -> pd.DataFrame:
     return df
 
 
-def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
+def engineer_features(df: pd.DataFrame, location_score: pd.Series) -> pd.DataFrame:
     """Build the modelling table: id, target and host-known features."""
     amenities = df["amenities"].apply(json.loads)
     out = pd.DataFrame(index=df.index)
     out["id"] = df["id"]
     out["price_eur"] = df["price_eur"]
     out["district"] = df["neighbourhood_group_cleansed"]
+    out["neighbourhood"] = df["neighbourhood_cleansed"]
+    out["location_score"] = df["neighbourhood_cleansed"].map(location_score)
     out["latitude"] = df["latitude"]
     out["longitude"] = df["longitude"]
     out["dist_center_km"] = haversine_km(df["latitude"], df["longitude"]).round(3)
@@ -124,7 +144,7 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
 def main(raw_path: Path = RAW_PATH, out_path: Path = OUT_PATH) -> pd.DataFrame:
     raw = pd.read_csv(raw_path, low_memory=False)
     segment = select_segment(raw)
-    table = engineer_features(segment)
+    table = engineer_features(segment, neighbourhood_location_score(raw))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path, index=False)
     print(f"saved {table.shape[0]} rows x {table.shape[1]} columns to {out_path}")
