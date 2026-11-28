@@ -1,1 +1,118 @@
-"""Process raw data from data/raw into data/processed."""
+"""Process raw data from data/raw into data/processed.
+
+Target: nightly price a first-time host should charge for a small apartment
+(entire home, up to 2 guests, up to 1 bedroom) in Madrid.
+
+Only features a first-time host knows before listing are kept. Reviews, review
+scores, host history and the price-quote columns are excluded: a new listing has
+no reviews, and the quote columns are the price itself (leakage).
+
+Run from the repo root:  python -m src.data_processing
+"""
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+RAW_PATH = Path("data/raw/listings.csv.gz")
+OUT_PATH = Path("data/processed/listings-clean.csv")
+
+PRICE_MIN, PRICE_MAX = 20, 300  # EUR per night; removes obvious errors/outliers
+MAX_QUOTE_NIGHTS = 7  # price is a quote for a stay; long stays carry big discounts
+SOL = (40.4168, -3.7038)  # Puerta del Sol, city centre
+
+KEY_AMENITIES = {
+    "wifi": "Wifi",
+    "kitchen": "Kitchen",
+    "air_conditioning": "Air conditioning",
+    "heating": "Heating",
+    "washer": "Washer",
+    "elevator": "Elevator",
+    "tv": "TV",
+    "workspace": "Dedicated workspace",
+    "dishwasher": "Dishwasher",
+    "self_check_in": "Self check-in",
+}
+
+
+def parse_price(series: pd.Series) -> pd.Series:
+    """'$1,200.00' -> 1200.0"""
+    return pd.to_numeric(series.astype(str).str.replace(r"[$,]", "", regex=True), errors="coerce")
+
+
+def parse_bathrooms(series: pd.Series) -> pd.Series:
+    """'1.5 baths' -> 1.5, 'Half-bath' -> 0.5, '0 baths' -> 0."""
+    text = series.fillna("").str.lower()
+    number = pd.to_numeric(text.str.extract(r"(\d+\.?\d*)")[0], errors="coerce")
+    return number.where(~text.str.contains("half"), 0.5)
+
+
+def haversine_km(lat, lon, lat0=SOL[0], lon0=SOL[1]):
+    lat, lon, lat0, lon0 = map(np.radians, (lat, lon, lat0, lon0))
+    a = np.sin((lat - lat0) / 2) ** 2 + np.cos(lat) * np.cos(lat0) * np.sin((lon - lon0) / 2) ** 2
+    return 2 * 6371 * np.arcsin(np.sqrt(a))
+
+
+def select_segment(df: pd.DataFrame, log=print) -> pd.DataFrame:
+    """Keep small entire-home listings with a valid short-stay price."""
+    df = df.copy()
+    df["price_eur"] = parse_price(df["price"])
+    log(f"raw listings: {len(df)}")
+
+    df = df[df["room_type"] == "Entire home/apt"]
+    log(f"entire homes: {len(df)}")
+    df = df[(df["accommodates"] <= 2) & (df["bedrooms"].fillna(1) <= 1)]
+    log(f"<=2 guests, <=1 bedroom: {len(df)}")
+    df = df[df["price_eur"].notna()]
+    log(f"with price: {len(df)}")
+
+    nights = (
+        pd.to_datetime(df["price_quote_checkout_date"]) - pd.to_datetime(df["price_quote_checkin_date"])
+    ).dt.days
+    df = df[nights <= MAX_QUOTE_NIGHTS]
+    log(f"price quoted for a stay of <= {MAX_QUOTE_NIGHTS} nights: {len(df)}")
+    df = df[df["price_eur"].between(PRICE_MIN, PRICE_MAX)]
+    log(f"price between {PRICE_MIN} and {PRICE_MAX} EUR: {len(df)}")
+    df = df.drop_duplicates("id")
+    log(f"after dropping duplicate ids: {len(df)}")
+    return df
+
+
+def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Build the modelling table: id, target and host-known features."""
+    amenities = df["amenities"].apply(json.loads)
+    out = pd.DataFrame(index=df.index)
+    out["id"] = df["id"]
+    out["price_eur"] = df["price_eur"]
+    out["district"] = df["neighbourhood_group_cleansed"]
+    out["latitude"] = df["latitude"]
+    out["longitude"] = df["longitude"]
+    out["dist_center_km"] = haversine_km(df["latitude"], df["longitude"]).round(3)
+
+    top_types = df["property_type"].value_counts().head(3).index
+    out["property_type"] = df["property_type"].where(df["property_type"].isin(top_types), "Other")
+    out["accommodates"] = df["accommodates"]
+    out["bedrooms"] = df["bedrooms"]
+    out["is_studio"] = (df["bedrooms"] == 0).astype(int)
+    out["beds"] = df["beds"]
+    out["bathrooms"] = parse_bathrooms(df["bathrooms_text"])
+    out["minimum_nights"] = df["minimum_nights"]
+    out["amenities_count"] = amenities.apply(len)
+    for name, label in KEY_AMENITIES.items():
+        out[f"has_{name}"] = amenities.apply(lambda a, l=label: int(l in a))
+    return out.reset_index(drop=True)
+
+
+def main(raw_path: Path = RAW_PATH, out_path: Path = OUT_PATH) -> pd.DataFrame:
+    raw = pd.read_csv(raw_path, low_memory=False)
+    segment = select_segment(raw)
+    table = engineer_features(segment)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(out_path, index=False)
+    print(f"saved {table.shape[0]} rows x {table.shape[1]} columns to {out_path}")
+    return table
+
+
+if __name__ == "__main__":
+    main()
