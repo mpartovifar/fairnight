@@ -1,0 +1,14 @@
+# Pin exact versions once the environment is final.
+pandas
+numpy
+scipy
+statsmodels
+matplotlib
+seaborn
+scikit-learn
+xgboost
+lightgbm
+shap
+joblib
+streamlit
+jupyterlab

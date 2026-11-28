@@ -1,0 +1,5 @@
+# Pin exact versions once the final model is trained.
+streamlit
+scikit-learn
+pandas
+joblib
