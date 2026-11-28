@@ -14,6 +14,14 @@ Data is not stored in this repo. Download these files and put them in `data/raw/
 - `neighbourhoods.geojson`
 - `calendar.csv.gz` (optional)
 
+Metro station coordinates: OpenStreetMap contributors (ODbL), downloaded with the Overpass API into `data/raw/metro-stations/stations.json`:
+
+```
+curl -A "ml-study-project" -o data/raw/metro-stations/stations.json \
+  --data-urlencode 'data=[out:json][timeout:60];(node["station"="subway"](40.30,-3.85,40.55,-3.55););out;' \
+  https://overpass-api.de/api/interpreter
+```
+
 ## Setup
 
 ```

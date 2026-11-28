@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 RAW_PATH = Path("data/raw/listings.csv.gz")
+METRO_PATH = Path("data/raw/metro-stations/stations.json")  # OpenStreetMap (ODbL), via Overpass
 OUT_PATH = Path("data/processed/listings-clean.csv")
 
 PRICE_MIN, PRICE_MAX = 20, 300  # EUR per night; removes obvious errors/outliers
@@ -30,6 +31,16 @@ MIN_RATING = 4.0  # overall guest rating (1-5); listings without a rating are dr
 # street, roughly 1.3 km in a straight line (street distance is ~1.3x longer).
 MAX_DIST_KM = 1.3
 SOL = (40.4168, -3.7038)  # Puerta del Sol, city centre
+
+DENSITY_RADIUS_KM = 0.25  # competition: other listings within 250 m
+
+# Approximate coordinates of main attractions (lat, lon).
+LANDMARKS = {
+    "plaza_mayor": (40.4155, -3.7074),
+    "prado_museum": (40.4138, -3.6921),
+    "retiro_park": (40.4200, -3.6888),
+    "royal_palace": (40.4180, -3.7143),
+}
 
 KEY_AMENITIES = {
     "wifi": "Wifi",
@@ -61,6 +72,28 @@ def haversine_km(lat, lon, lat0=SOL[0], lon0=SOL[1]):
     lat, lon, lat0, lon0 = map(np.radians, (lat, lon, lat0, lon0))
     a = np.sin((lat - lat0) / 2) ** 2 + np.cos(lat) * np.cos(lat0) * np.sin((lon - lon0) / 2) ** 2
     return 2 * 6371 * np.arcsin(np.sqrt(a))
+
+
+def load_metro(path: Path = METRO_PATH) -> np.ndarray:
+    """Return an (n, 2) array of metro station (lat, lon) from the OSM download."""
+    elements = json.loads(Path(path).read_text())["elements"]
+    return np.array([[e["lat"], e["lon"]] for e in elements if "lat" in e])
+
+
+def nearest_km(lat, lon, points: np.ndarray) -> np.ndarray:
+    """Distance in km from each (lat, lon) to the nearest of `points` (n, 2)."""
+    lat = np.asarray(lat)[:, None]
+    lon = np.asarray(lon)[:, None]
+    return haversine_km(lat, lon, points[None, :, 0], points[None, :, 1]).min(axis=1)
+
+
+def listing_density(lat, lon, all_lat, all_lon, radius_km: float = DENSITY_RADIUS_KM) -> np.ndarray:
+    """Number of OTHER listings (all Madrid) within `radius_km`. Never uses price."""
+    d = haversine_km(
+        np.asarray(lat)[:, None], np.asarray(lon)[:, None],
+        np.asarray(all_lat)[None, :], np.asarray(all_lon)[None, :],
+    )
+    return (d <= radius_km).sum(axis=1) - 1  # minus the listing itself
 
 
 def neighbourhood_location_score(raw: pd.DataFrame, min_listings: int = 10) -> pd.Series:
@@ -114,7 +147,9 @@ def select_segment(df: pd.DataFrame, log=print) -> pd.DataFrame:
     return df
 
 
-def engineer_features(df: pd.DataFrame, location_score: pd.Series) -> pd.DataFrame:
+def engineer_features(
+    df: pd.DataFrame, location_score: pd.Series, metro: np.ndarray, all_listings: pd.DataFrame
+) -> pd.DataFrame:
     """Build the modelling table: id, target and host-known features."""
     amenities = df["amenities"].apply(json.loads)
     out = pd.DataFrame(index=df.index)
@@ -126,6 +161,13 @@ def engineer_features(df: pd.DataFrame, location_score: pd.Series) -> pd.DataFra
     out["latitude"] = df["latitude"]
     out["longitude"] = df["longitude"]
     out["dist_center_km"] = haversine_km(df["latitude"], df["longitude"]).round(3)
+
+    out["dist_metro_km"] = nearest_km(df["latitude"], df["longitude"], metro).round(3)
+    landmarks = np.array(list(LANDMARKS.values()))
+    out["dist_landmark_km"] = nearest_km(df["latitude"], df["longitude"], landmarks).round(3)
+    out["listing_density"] = listing_density(
+        df["latitude"], df["longitude"], all_listings["latitude"], all_listings["longitude"]
+    )
 
     top_types = df["property_type"].value_counts().head(3).index
     out["property_type"] = df["property_type"].where(df["property_type"].isin(top_types), "Other")
@@ -144,7 +186,7 @@ def engineer_features(df: pd.DataFrame, location_score: pd.Series) -> pd.DataFra
 def main(raw_path: Path = RAW_PATH, out_path: Path = OUT_PATH) -> pd.DataFrame:
     raw = pd.read_csv(raw_path, low_memory=False)
     segment = select_segment(raw)
-    table = engineer_features(segment, neighbourhood_location_score(raw))
+    table = engineer_features(segment, neighbourhood_location_score(raw), load_metro(), raw)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path, index=False)
     print(f"saved {table.shape[0]} rows x {table.shape[1]} columns to {out_path}")
