@@ -1,6 +1,6 @@
 # Madrid Airbnb Price Model
 
-**Question:** I'm a first-time host with a small studio or one-bedroom apartment for up to 2 guests in Madrid. What nightly price should I charge?
+**Question:** I'm a first-time host with a small studio or one-bedroom apartment for up to 2 guests in central Madrid (within about a 20-minute walk of Puerta del Sol). What nightly price should I charge to compete with well-rated listings?
 
 A machine learning project that suggests a data-driven nightly price so new hosts don't overprice or underprice their listing.
 
