@@ -3,8 +3,9 @@
 Target: nightly price a first-time host should charge for a small apartment
 (entire home, up to 2 guests, up to 1 bedroom) in Madrid.
 
-Training rows are limited to active listings (a review in the last year),
-so the model learns prices that work, not stale or unbooked ones.
+Training rows are limited to central (about a 20 min walk from Puerta del Sol),
+active (a review in the last year) and well-rated (>= 4) listings, so the model
+learns prices that work for good central listings.
 
 Only features a first-time host knows before listing are kept. Reviews, review
 scores, host history and the price-quote columns are excluded: a new listing has
@@ -23,7 +24,11 @@ OUT_PATH = Path("data/processed/listings-clean.csv")
 
 PRICE_MIN, PRICE_MAX = 20, 300  # EUR per night; removes obvious errors/outliers
 MIN_RECENT_REVIEWS = 1  # keeps listings that are actually being booked
-MAX_QUOTE_NIGHTS = 7  # price is a quote for a stay; long stays carry big discounts
+MAX_QUOTE_NIGHTS = 14  # price is a quote for a stay; long stays carry big discounts
+MIN_RATING = 4.0  # overall guest rating (1-5); listings without a rating are dropped
+# "Central" = about a 20 min walk from Puerta del Sol: 20 min at 5 km/h = 1.67 km of
+# street, roughly 1.3 km in a straight line (street distance is ~1.3x longer).
+MAX_DIST_KM = 1.3
 SOL = (40.4168, -3.7038)  # Puerta del Sol, city centre
 
 KEY_AMENITIES = {
@@ -84,6 +89,10 @@ def select_segment(df: pd.DataFrame, log=print) -> pd.DataFrame:
     # Reviews pick the rows; they are never used as model features.
     df = df[df["number_of_reviews_ltm"] >= MIN_RECENT_REVIEWS]
     log(f"active listings (>= {MIN_RECENT_REVIEWS} review in the last year): {len(df)}")
+    df = df[df["review_scores_rating"] >= MIN_RATING]
+    log(f"guest rating >= {MIN_RATING}: {len(df)}")
+    df = df[haversine_km(df["latitude"], df["longitude"]) <= MAX_DIST_KM]
+    log(f"central (within {MAX_DIST_KM} km of Puerta del Sol): {len(df)}")
     return df
 
 
