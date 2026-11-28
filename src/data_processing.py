@@ -3,6 +3,9 @@
 Target: nightly price a first-time host should charge for a small apartment
 (entire home, up to 2 guests, up to 1 bedroom) in Madrid.
 
+Training rows are limited to active listings (a review in the last year),
+so the model learns prices that work, not stale or unbooked ones.
+
 Only features a first-time host knows before listing are kept. Reviews, review
 scores, host history and the price-quote columns are excluded: a new listing has
 no reviews, and the quote columns are the price itself (leakage).
@@ -19,6 +22,7 @@ RAW_PATH = Path("data/raw/listings.csv.gz")
 OUT_PATH = Path("data/processed/listings-clean.csv")
 
 PRICE_MIN, PRICE_MAX = 20, 300  # EUR per night; removes obvious errors/outliers
+MIN_RECENT_REVIEWS = 1  # keeps listings that are actually being booked
 MAX_QUOTE_NIGHTS = 7  # price is a quote for a stay; long stays carry big discounts
 SOL = (40.4168, -3.7038)  # Puerta del Sol, city centre
 
@@ -76,6 +80,10 @@ def select_segment(df: pd.DataFrame, log=print) -> pd.DataFrame:
     log(f"price between {PRICE_MIN} and {PRICE_MAX} EUR: {len(df)}")
     df = df.drop_duplicates("id")
     log(f"after dropping duplicate ids: {len(df)}")
+    # Learn only from prices that work: keep listings with a review in the last year.
+    # Reviews pick the rows; they are never used as model features.
+    df = df[df["number_of_reviews_ltm"] >= MIN_RECENT_REVIEWS]
+    log(f"active listings (>= {MIN_RECENT_REVIEWS} review in the last year): {len(df)}")
     return df
 
 
