@@ -13,6 +13,7 @@ SECTIONS = [
 PATTERN = re.compile(r"^(?P<type>[a-z]+)(\([^)]+\))?!?: (?P<text>.+)$")
 KNOWN = {name for name, _ in SECTIONS}
 OUT_PATH = Path("CHANGELOG.md")
+SELF_SUBJECT = "docs: generate the changelog"  # skipped, so regenerating the file never changes it
 
 
 def parse_subject(subject: str) -> tuple:
@@ -24,10 +25,11 @@ def parse_subject(subject: str) -> tuple:
 
 
 def group_commits(subjects: list) -> dict:
-    """Group subjects by type, keeping the given order inside each group and skipping merge commits."""
+    """Group subjects by type, keeping the given order inside each group and skipping merge commits
+    and the commit that regenerates the changelog itself."""
     groups = {}
     for subject in subjects:
-        if not subject.strip() or subject.startswith("Merge "):
+        if not subject.strip() or subject.startswith("Merge ") or subject.strip() == SELF_SUBJECT:
             continue
         kind, text = parse_subject(subject)
         groups.setdefault(kind, []).append(text)

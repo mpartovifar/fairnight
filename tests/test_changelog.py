@@ -14,6 +14,10 @@ def test_group_commits_skips_merges_and_keeps_order():
     assert groups == {"feat": ["b", "a"], "docs": ["d"]}
 
 
+def test_the_changelog_commit_itself_is_skipped():
+    assert mc.group_commits(["docs: generate the changelog", "feat: a"]) == {"feat": ["a"]}
+
+
 def test_render_orders_sections_and_omits_empty_ones():
     text = mc.render(["docs: d", "feat: f", "fix: x"])
     assert text.index("### Features") < text.index("### Fixes") < text.index("### Documentation")
