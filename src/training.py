@@ -46,6 +46,7 @@ TRAIN_PATH = Path("data/train/train.csv")
 TEST_PATH = Path("data/test/test.csv")
 MODELS_DIR = Path("models")
 RANGE_QUANTILES = (0.10, 0.90)  # 80% typical range shown in the demo
+APP_MIN_LISTINGS = 100  # neighbourhoods offered in the demo need at least this many training listings
 
 
 def load_table(path: Path = TABLE_PATH) -> pd.DataFrame:
@@ -205,6 +206,21 @@ def save_models(fitted: dict, summary: pd.DataFrame, X_train, y_train, models_di
     return best
 
 
+def save_app_metadata(df: pd.DataFrame, X_train: pd.DataFrame, models_dir: Path = MODELS_DIR) -> dict:
+    """What the demo needs without reading data/: neighbourhoods it covers, their location score,
+    property types and the exact feature columns the model expects."""
+    counts = df["neighbourhood"].value_counts()
+    covered = counts[counts >= APP_MIN_LISTINGS].index
+    meta = {
+        "neighbourhoods": {n: float(df.loc[df["neighbourhood"] == n, "location_score"].iloc[0]) for n in covered},
+        "property_types": sorted(df["property_type"].unique().tolist()),
+        "feature_columns": X_train.columns.tolist(),
+        "listings_per_neighbourhood": {n: int(counts[n]) for n in covered},
+    }
+    (models_dir / "app-metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    return meta
+
+
 def main(table_path: Path = TABLE_PATH):
     df = load_table(table_path)
     train, test = split_data(df)
@@ -218,6 +234,7 @@ def main(table_path: Path = TABLE_PATH):
     print(summary.round(2).to_string(index=False))
 
     best = save_models(fitted, summary, X_train, y_train)
+    save_app_metadata(df, X_train)
     clusters, sil = train_clusters(X_train)
     joblib.dump(clusters, MODELS_DIR / "kmeans-clusters.pkl")
     print(f"\nfinal model (lowest CV MAE): {best}")
