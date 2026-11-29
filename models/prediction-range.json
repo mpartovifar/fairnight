@@ -1,0 +1,6 @@
+{
+  "lower_residual": -54.72218695193812,
+  "upper_residual": 62.9281149519903,
+  "coverage": 0.8,
+  "model": "random-forest"
+}
