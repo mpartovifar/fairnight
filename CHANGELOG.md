@@ -23,6 +23,7 @@
 
 ### Fixes
 
+- keep the changelog generator idempotent
 - clamp the price range and read app figures from the models
 - build app metadata from the training split and honour custom paths
 
