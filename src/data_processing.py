@@ -146,6 +146,7 @@ def select_segment(df: pd.DataFrame, log=print, min_rating: float = MIN_RATING) 
     nights = (
         pd.to_datetime(df["price_quote_checkout_date"]) - pd.to_datetime(df["price_quote_checkin_date"])
     ).dt.days
+    log(f"listings with a price but no quote dates (dropped by the next filter): {int(nights.isna().sum())}")
     df = df[nights <= MAX_QUOTE_NIGHTS]
     log(f"price quoted for a stay of <= {MAX_QUOTE_NIGHTS} nights: {len(df)}")
     df = df[df["price_eur"].between(PRICE_MIN, PRICE_MAX)]
@@ -205,7 +206,10 @@ def main(raw_path: Path = RAW_PATH, out_path: Path = OUT_PATH, min_rating: float
     table = engineer_features(segment, neighbourhood_location_score(raw), load_metro(), raw)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path, index=False)
-    aggregate_reviews().to_csv(REVIEWS_OUT_PATH, index=False)
+    # reviews file next to the listings file, aggregates next to the main output
+    reviews_path = raw_path.parent / REVIEWS_PATH.name if raw_path != RAW_PATH else REVIEWS_PATH
+    reviews_out = out_path.parent / REVIEWS_OUT_PATH.name if out_path != OUT_PATH else REVIEWS_OUT_PATH
+    aggregate_reviews(reviews_path).to_csv(reviews_out, index=False)
     print(f"saved {table.shape[0]} rows x {table.shape[1]} columns to {out_path}")
     return table
 

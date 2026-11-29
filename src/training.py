@@ -206,16 +206,20 @@ def save_models(fitted: dict, summary: pd.DataFrame, X_train, y_train, models_di
     return best
 
 
-def save_app_metadata(df: pd.DataFrame, X_train: pd.DataFrame, models_dir: Path = MODELS_DIR) -> dict:
+def save_app_metadata(train: pd.DataFrame, X_train: pd.DataFrame, models_dir: Path = MODELS_DIR) -> dict:
     """What the demo needs without reading data/: neighbourhoods it covers, their location score,
-    property types and the exact feature columns the model expects."""
-    counts = df["neighbourhood"].value_counts()
+    property types and the exact feature columns the model expects.
+
+    Built from the TRAINING split only, so "covered" means the model saw enough listings there."""
+    df = train
+    counts = df["neighbourhood"].value_counts().sort_index().sort_values(ascending=False, kind="stable")  # ties by name
     covered = counts[counts >= APP_MIN_LISTINGS].index
     meta = {
         "neighbourhoods": {n: float(df.loc[df["neighbourhood"] == n, "location_score"].iloc[0]) for n in covered},
         "property_types": sorted(df["property_type"].unique().tolist()),
         "feature_columns": X_train.columns.tolist(),
         "listings_per_neighbourhood": {n: int(counts[n]) for n in covered},
+        "n_train": int(len(train)),
     }
     (models_dir / "app-metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     return meta
@@ -234,7 +238,7 @@ def main(table_path: Path = TABLE_PATH):
     print(summary.round(2).to_string(index=False))
 
     best = save_models(fitted, summary, X_train, y_train)
-    save_app_metadata(df, X_train)
+    save_app_metadata(train, X_train)
     clusters, sil = train_clusters(X_train)
     joblib.dump(clusters, MODELS_DIR / "kmeans-clusters.pkl")
     print(f"\nfinal model (lowest CV MAE): {best}")
