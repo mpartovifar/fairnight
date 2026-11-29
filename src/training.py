@@ -29,8 +29,17 @@ TEST_SIZE = 0.2
 CV_FOLDS = 5
 TARGET = "price_eur"
 CATEGORICAL = ["neighbourhood", "property_type"]
-# `district` is dropped: 98% of the central core is the Centro district, so it carries no signal.
-DROP = ["id", TARGET, "district"]
+# Features NOT used by the model:
+# - `district`: 98% of the central core is the Centro district, so it carries no signal.
+# - exact coordinates, distances and listing density: the demo only knows the neighbourhood, so the
+#   model uses neighbourhood-level location (neighbourhood + location_score). CV MAE barely changes
+#   (36.07 -> 36.38 EUR, noise is ~2.2 EUR) and training matches what the app can provide.
+# - `amenities_count`: a host cannot give it precisely and it adds almost nothing.
+DROP = [
+    "id", TARGET, "district",
+    "latitude", "longitude", "dist_center_km", "dist_metro_km", "dist_landmark_km", "listing_density",
+    "amenities_count",
+]
 
 TABLE_PATH = Path("data/processed/listings-clean.csv")
 TRAIN_PATH = Path("data/train/train.csv")
