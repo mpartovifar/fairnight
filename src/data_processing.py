@@ -114,7 +114,7 @@ def neighbourhood_location_score(raw: pd.DataFrame, min_listings: int = 10) -> p
     return score.reindex(district_of.index).fillna(fallback).round(3)
 
 
-def select_segment(df: pd.DataFrame, log=print) -> pd.DataFrame:
+def select_segment(df: pd.DataFrame, log=print, min_rating: float = MIN_RATING) -> pd.DataFrame:
     """Keep small entire-home listings with a valid short-stay price."""
     df = df.copy()
     df["price_eur"] = parse_price(df["price"])
@@ -140,8 +140,8 @@ def select_segment(df: pd.DataFrame, log=print) -> pd.DataFrame:
     # Reviews pick the rows; they are never used as model features.
     df = df[df["number_of_reviews_ltm"] >= MIN_RECENT_REVIEWS]
     log(f"active listings (>= {MIN_RECENT_REVIEWS} review in the last year): {len(df)}")
-    df = df[df["review_scores_rating"] >= MIN_RATING]
-    log(f"guest rating >= {MIN_RATING}: {len(df)}")
+    df = df[df["review_scores_rating"] >= min_rating]
+    log(f"guest rating >= {min_rating}: {len(df)}")
     df = df[haversine_km(df["latitude"], df["longitude"]) <= MAX_DIST_KM]
     log(f"central (within {MAX_DIST_KM} km of Puerta del Sol): {len(df)}")
     return df
@@ -183,9 +183,9 @@ def engineer_features(
     return out.reset_index(drop=True)
 
 
-def main(raw_path: Path = RAW_PATH, out_path: Path = OUT_PATH) -> pd.DataFrame:
+def main(raw_path: Path = RAW_PATH, out_path: Path = OUT_PATH, min_rating: float = MIN_RATING) -> pd.DataFrame:
     raw = pd.read_csv(raw_path, low_memory=False)
-    segment = select_segment(raw)
+    segment = select_segment(raw, min_rating=min_rating)
     table = engineer_features(segment, neighbourhood_location_score(raw), load_metro(), raw)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path, index=False)
