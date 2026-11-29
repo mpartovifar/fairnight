@@ -21,7 +21,10 @@ import pandas as pd
 
 RAW_PATH = Path("data/raw/listings.csv.gz")
 METRO_PATH = Path("data/raw/metro-stations/stations.json")  # OpenStreetMap (ODbL), via Overpass
+REVIEWS_PATH = Path("data/raw/reviews.csv.gz")
 OUT_PATH = Path("data/processed/listings-clean.csv")
+REVIEWS_OUT_PATH = Path("data/processed/review-aggregates.csv")
+SNAPSHOT_DATE = "2026-09-17"  # Inside Airbnb Madrid snapshot
 
 PRICE_MIN, PRICE_MAX = 20, 300  # EUR per night; removes obvious errors/outliers
 MIN_RECENT_REVIEWS = 1  # keeps listings that are actually being booked
@@ -94,6 +97,19 @@ def listing_density(lat, lon, all_lat, all_lon, radius_km: float = DENSITY_RADIU
         np.asarray(all_lat)[None, :], np.asarray(all_lon)[None, :],
     )
     return (d <= radius_km).sum(axis=1) - 1  # minus the listing itself
+
+
+def aggregate_reviews(path: Path = REVIEWS_PATH, snapshot: str = SNAPSHOT_DATE) -> pd.DataFrame:
+    """Per-listing review summary from the detailed reviews file (dates only; text is not read).
+
+    Columns: listing_id, reviews_total, last_review, reviews_last_12m.
+    Used for exploratory analysis and to cross-check the listing table; never as model features.
+    """
+    rev = pd.read_csv(path, usecols=["listing_id", "date"], parse_dates=["date"])
+    cutoff = pd.Timestamp(snapshot) - pd.DateOffset(years=1)
+    agg = rev.groupby("listing_id")["date"].agg(reviews_total="size", last_review="max")
+    agg["reviews_last_12m"] = rev[rev["date"] > cutoff].groupby("listing_id").size().reindex(agg.index).fillna(0).astype(int)
+    return agg.reset_index()
 
 
 def neighbourhood_location_score(raw: pd.DataFrame, min_listings: int = 10) -> pd.Series:
@@ -189,6 +205,7 @@ def main(raw_path: Path = RAW_PATH, out_path: Path = OUT_PATH, min_rating: float
     table = engineer_features(segment, neighbourhood_location_score(raw), load_metro(), raw)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path, index=False)
+    aggregate_reviews().to_csv(REVIEWS_OUT_PATH, index=False)
     print(f"saved {table.shape[0]} rows x {table.shape[1]} columns to {out_path}")
     return table
 
