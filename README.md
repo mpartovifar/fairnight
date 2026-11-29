@@ -2,7 +2,7 @@
 
 **English** | [Español](README-es.md) | [Deutsch](README-de.md)
 
-![CI](https://github.com/mpartovifar/ML-project/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml/badge.svg)
 
 **Question:** I'm a first-time host with a small studio or one-bedroom apartment for up to 2 guests in central Madrid (within about a 20-minute walk of Puerta del Sol). What nightly price should I charge to compete with well-rated listings?
 
