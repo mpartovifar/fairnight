@@ -36,3 +36,19 @@ def test_evaluate_all_and_load_models_round_trip(table, tmp_path):
     assert table_out["mae_eur"].is_monotonic_increasing  # sorted best first
     assert table_out.iloc[0]["model"] == "ridge"
     assert joblib.load(tmp_path / "final-model.pkl") is not None
+
+
+def test_disaggregated_metrics_groups_add_up(table):
+    train, test = tr.split_data(table)
+    X, y = tr.split_xy(train)
+    model = tr.model_specs(X)["ridge"][0].fit(X, y)
+    price_range = {"lower_residual": -20.0, "upper_residual": 20.0}
+    out = ev.disaggregated_metrics(model, test, price_range)
+    assert set(out["group_type"]) == {"all", "neighbourhood", "apartment_type", "predicted_price_tercile"}
+    for group_type, part in out.groupby("group_type"):
+        assert part["n"].sum() == len(test), group_type  # every listing falls in exactly one group
+    overall = out[out["group_type"] == "all"].iloc[0]
+    Xt, yt = tr.split_xy(test)
+    assert overall["mae_eur"] == pytest.approx(np.abs(yt - model.predict(Xt)).mean())
+    assert out["range_coverage"].between(0, 1).all()
+    assert set(out[out["group_type"] == "predicted_price_tercile"]["group"]) == {"low", "mid", "high"}
