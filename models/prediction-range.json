@@ -1,6 +1,6 @@
 {
-  "lower_residual": -54.72218695193812,
-  "upper_residual": 62.9281149519903,
+  "lower_residual": -52.59329369287419,
+  "upper_residual": 65.10491232634885,
   "coverage": 0.8,
-  "model": "random-forest"
+  "model": "lightgbm"
 }
