@@ -1,5 +1,7 @@
 """Streamlit demo: suggested nightly price for a first-time host's small apartment in central Madrid.
 
+Available in English, Spanish and German (language selector in the sidebar).
+
 Run from the repo root:  streamlit run app-streamlit/app.py
 """
 import json
@@ -10,22 +12,142 @@ import pandas as pd
 import streamlit as st
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
-OTHER_AREA = "Somewhere else in Madrid"
+OTHER_AREA = "__other__"  # sentinel value of the neighbourhood dropdown
 MIN_PRICE_EUR = 20  # the model was trained on prices between 20 and 300 EUR
 
-AMENITIES = {
-    "has_wifi": "Wi-Fi",
-    "has_kitchen": "Kitchen",
-    "has_air_conditioning": "Air conditioning",
-    "has_heating": "Heating",
-    "has_washer": "Washer",
-    "has_elevator": "Elevator",
-    "has_tv": "TV",
-    "has_workspace": "Dedicated workspace",
-    "has_dishwasher": "Dishwasher",
-    "has_self_check_in": "Self check-in",
-}
+AMENITY_FLAGS = [
+    "has_wifi", "has_kitchen", "has_air_conditioning", "has_heating", "has_washer",
+    "has_elevator", "has_tv", "has_workspace", "has_dishwasher", "has_self_check_in",
+]
 DEFAULT_ON = {"has_wifi", "has_kitchen"}
+LANGUAGES = {"en": "English", "es": "Español", "de": "Deutsch"}
+
+TEXT = {
+    "en": {
+        "language": "Language",
+        "title": "What nightly price should I charge?",
+        "intro": (
+            "For first-time hosts with a **small studio or one-bedroom apartment (up to 2 guests) in central Madrid**, "
+            "about a 20-minute walk from Puerta del Sol. The suggestion is based on active, well-rated listings "
+            "(September 2026 data)."
+        ),
+        "neighbourhood": "Neighbourhood", "other_area": "Somewhere else in Madrid",
+        "apt_type": "Apartment type", "studio": "Studio", "one_bedroom": "One bedroom",
+        "guests": "Guests", "beds": "Beds", "bathrooms": "Bathrooms", "property_type": "Property type",
+        "min_nights": "Minimum nights", "amenities": "**Amenities you offer**",
+        "amenity": {
+            "has_wifi": "Wi-Fi", "has_kitchen": "Kitchen", "has_air_conditioning": "Air conditioning",
+            "has_heating": "Heating", "has_washer": "Washer", "has_elevator": "Elevator", "has_tv": "TV",
+            "has_workspace": "Dedicated workspace", "has_dishwasher": "Dishwasher", "has_self_check_in": "Self check-in",
+        },
+        "property": {"Entire rental unit": "Entire rental unit", "Entire loft": "Entire loft",
+                     "Entire condo": "Entire condo", "Other": "Other"},
+        "blocked": (
+            "**This model does not cover that area.** It only works for central Madrid "
+            "(Embajadores, Universidad, Palacio, Sol, Cortes and Justicia). "
+            "No price is shown because it would be a guess."
+        ),
+        "result": "Suggested nightly price", "price": "Suggested price", "range": "Typical range (80%)",
+        "note": (
+            "Read this as **a reasonable region, not an exact price**. The range is wide because photos, finishes, "
+            "the exact street and your own service also affect what guests will pay."
+        ),
+        "how": "How was this calculated, and how reliable is it?",
+        "details": """
+- **Model:** {model} trained on about 970 active, well-rated (4+ stars) small apartments within
+  1.3 km of Puerta del Sol.
+- **Accuracy on unseen listings:** off by about **33 EUR per night on average** (the naive "median of the
+  neighbourhood" is off by 36 EUR), so it helps, but only modestly.
+- **The range** comes from the model's past errors: 8 in 10 listings fell inside it.
+- **What matters most:** a dishwasher, an elevator, the minimum nights and the area's guest location score.
+  These are associations, not proof that adding one raises your price.
+- **Limits:** central Madrid only, quoted (not final) prices, no photos or reviews, one September 2026 snapshot.
+""",
+    },
+    "es": {
+        "language": "Idioma",
+        "title": "¿Qué precio por noche debería cobrar?",
+        "intro": (
+            "Para anfitriones que empiezan, con un **estudio pequeño o un apartamento de un dormitorio (hasta 2 huéspedes) "
+            "en el centro de Madrid**, a unos 20 minutos a pie de la Puerta del Sol. La sugerencia se basa en anuncios "
+            "activos y bien valorados (datos de septiembre de 2026)."
+        ),
+        "neighbourhood": "Barrio", "other_area": "En otra zona de Madrid",
+        "apt_type": "Tipo de alojamiento", "studio": "Estudio", "one_bedroom": "Un dormitorio",
+        "guests": "Huéspedes", "beds": "Camas", "bathrooms": "Baños", "property_type": "Tipo de propiedad",
+        "min_nights": "Noches mínimas", "amenities": "**Servicios que ofreces**",
+        "amenity": {
+            "has_wifi": "Wi-Fi", "has_kitchen": "Cocina", "has_air_conditioning": "Aire acondicionado",
+            "has_heating": "Calefacción", "has_washer": "Lavadora", "has_elevator": "Ascensor", "has_tv": "TV",
+            "has_workspace": "Zona de trabajo", "has_dishwasher": "Lavavajillas", "has_self_check_in": "Llegada autónoma",
+        },
+        "property": {"Entire rental unit": "Vivienda completa en alquiler", "Entire loft": "Loft completo",
+                     "Entire condo": "Apartamento completo (en comunidad)", "Other": "Otro"},
+        "blocked": (
+            "**Este modelo no cubre esa zona.** Solo funciona para el centro de Madrid "
+            "(Embajadores, Universidad, Palacio, Sol, Cortes y Justicia). "
+            "No se muestra ningún precio porque sería una suposición."
+        ),
+        "result": "Precio sugerido por noche", "price": "Precio sugerido", "range": "Rango habitual (80 %)",
+        "note": (
+            "Interprétalo como **una zona razonable, no como un precio exacto**. El rango es amplio porque las fotos, "
+            "los acabados, la calle exacta y tu propio servicio también influyen en lo que pagarán los huéspedes."
+        ),
+        "how": "¿Cómo se calculó y qué fiabilidad tiene?",
+        "details": """
+- **Modelo:** {model}, entrenado con unos 970 apartamentos pequeños activos y bien valorados (4+ estrellas)
+  a menos de 1,3 km de la Puerta del Sol.
+- **Precisión con anuncios no vistos:** se equivoca en promedio unos **33 EUR por noche** (el método ingenuo de la
+  "mediana del barrio" se equivoca 36 EUR), así que ayuda, pero solo de forma modesta.
+- **El rango** viene de los errores pasados del modelo: 8 de cada 10 anuncios cayeron dentro.
+- **Lo que más pesa:** lavavajillas, ascensor, noches mínimas y la valoración de ubicación de la zona.
+  Son asociaciones, no prueba de que añadir uno suba tu precio.
+- **Límites:** solo el centro de Madrid, precios cotizados (no finales), sin fotos ni reseñas, una sola captura de septiembre de 2026.
+""",
+    },
+    "de": {
+        "language": "Sprache",
+        "title": "Welchen Preis pro Nacht sollte ich verlangen?",
+        "intro": (
+            "Für Gastgebende, die zum ersten Mal vermieten, mit einem **kleinen Studio oder einer Ein-Zimmer-Wohnung "
+            "(bis zu 2 Gäste) im Zentrum von Madrid**, etwa 20 Gehminuten von der Puerta del Sol entfernt. Der Vorschlag "
+            "basiert auf aktiven, gut bewerteten Inseraten (Daten von September 2026)."
+        ),
+        "neighbourhood": "Stadtviertel", "other_area": "Anderswo in Madrid",
+        "apt_type": "Art der Unterkunft", "studio": "Studio", "one_bedroom": "Ein Schlafzimmer",
+        "guests": "Gäste", "beds": "Betten", "bathrooms": "Badezimmer", "property_type": "Objekttyp",
+        "min_nights": "Mindestaufenthalt (Nächte)", "amenities": "**Angebotene Ausstattung**",
+        "amenity": {
+            "has_wifi": "WLAN", "has_kitchen": "Küche", "has_air_conditioning": "Klimaanlage",
+            "has_heating": "Heizung", "has_washer": "Waschmaschine", "has_elevator": "Aufzug", "has_tv": "Fernseher",
+            "has_workspace": "Arbeitsplatz", "has_dishwasher": "Geschirrspüler", "has_self_check_in": "Self-Check-in",
+        },
+        "property": {"Entire rental unit": "Gesamte Mietwohnung", "Entire loft": "Gesamtes Loft",
+                     "Entire condo": "Gesamte Eigentumswohnung", "Other": "Sonstige"},
+        "blocked": (
+            "**Dieses Modell deckt dieses Gebiet nicht ab.** Es funktioniert nur für das Zentrum von Madrid "
+            "(Embajadores, Universidad, Palacio, Sol, Cortes und Justicia). "
+            "Es wird kein Preis angezeigt, weil es nur geraten wäre."
+        ),
+        "result": "Empfohlener Preis pro Nacht", "price": "Empfohlener Preis", "range": "Typische Spanne (80 %)",
+        "note": (
+            "Verstehen Sie dies als **einen sinnvollen Bereich, nicht als genauen Preis**. Die Spanne ist groß, weil auch "
+            "Fotos, Ausstattungsqualität, die genaue Straße und Ihr eigener Service beeinflussen, was Gäste zahlen."
+        ),
+        "how": "Wie wurde das berechnet und wie verlässlich ist es?",
+        "details": """
+- **Modell:** {model}, trainiert mit etwa 970 aktiven, gut bewerteten (ab 4 Sternen) kleinen Wohnungen im Umkreis
+  von 1,3 km um die Puerta del Sol.
+- **Genauigkeit bei unbekannten Inseraten:** Im Durchschnitt liegt es etwa **33 EUR pro Nacht** daneben (die naive
+  Methode „Median des Viertels“ liegt 36 EUR daneben) – es hilft also, aber nur bescheiden.
+- **Die Spanne** stammt aus den bisherigen Fehlern des Modells: 8 von 10 Inseraten lagen darin.
+- **Was am meisten zählt:** Geschirrspüler, Aufzug, Mindestaufenthalt und die Standortbewertung des Viertels.
+  Das sind Zusammenhänge, kein Beweis, dass ein zusätzliches Merkmal Ihren Preis erhöht.
+- **Grenzen:** nur Zentrum von Madrid, angezeigte (nicht endgültige) Preise, keine Fotos oder Bewertungen,
+  eine Momentaufnahme vom September 2026.
+""",
+    },
+}
 
 
 @st.cache_resource
@@ -54,66 +176,51 @@ def build_row(meta: dict, neighbourhood: str, studio: bool, guests: int, beds: i
 
 
 def main():
-    st.set_page_config(page_title="Madrid nightly price helper", page_icon=":house:", layout="centered")
+    st.set_page_config(page_title="Madrid nightly price", page_icon=":house:", layout="centered")
     model, price_range, meta = load_artifacts()
 
-    st.title("What nightly price should I charge?")
-    st.write(
-        "For first-time hosts with a **small studio or one-bedroom apartment (up to 2 guests) in central Madrid**, "
-        "about a 20-minute walk from Puerta del Sol. The suggestion is based on active, well-rated listings "
-        "(September 2026 data)."
-    )
+    lang = st.sidebar.selectbox("Language / Idioma / Sprache", list(LANGUAGES), format_func=LANGUAGES.get, key="lang")
+    t = TEXT[lang]
 
+    st.title(t["title"])
+    st.write(t["intro"])
+
+    # Widget values are language-independent keys; format_func only translates the labels.
     left, right = st.columns(2)
     with left:
-        area = st.selectbox("Neighbourhood", list(meta["neighbourhoods"]) + [OTHER_AREA])
-        kind = st.radio("Apartment type", ["Studio", "One bedroom"], horizontal=True)
-        guests = st.radio("Guests", [1, 2], index=1, horizontal=True)
-        beds = st.radio("Beds", [1, 2], horizontal=True)
-        bathrooms = st.selectbox("Bathrooms", [1.0, 1.5, 2.0], format_func=lambda x: f"{x:g}")
-        property_type = st.selectbox("Property type", meta["property_types"], index=meta["property_types"].index("Entire rental unit"))
-        min_nights = st.slider("Minimum nights", 1, 30, 2)
+        area = st.selectbox(t["neighbourhood"], list(meta["neighbourhoods"]) + [OTHER_AREA],
+                            format_func=lambda a: t["other_area"] if a == OTHER_AREA else a, key="area")
+        kind = st.radio(t["apt_type"], ["studio", "one_bedroom"], format_func=t.get, horizontal=True, key="kind")
+        guests = st.radio(t["guests"], [1, 2], index=1, horizontal=True, key="guests")
+        beds = st.radio(t["beds"], [1, 2], horizontal=True, key="beds")
+        bathrooms = st.selectbox(t["bathrooms"], [1.0, 1.5, 2.0], format_func=lambda x: f"{x:g}", key="bathrooms")
+        types = meta["property_types"]
+        property_type = st.selectbox(t["property_type"], types, index=types.index("Entire rental unit"),
+                                     format_func=lambda p: t["property"].get(p, p), key="ptype")
+        min_nights = st.slider(t["min_nights"], 1, 30, 2, key="min_nights")
     with right:
-        st.write("**Amenities you offer**")
-        amenities = {flag: st.checkbox(label, value=flag in DEFAULT_ON) for flag, label in AMENITIES.items()}
+        st.write(t["amenities"])
+        amenities = {flag: st.checkbox(t["amenity"][flag], value=flag in DEFAULT_ON, key=flag) for flag in AMENITY_FLAGS}
 
     st.divider()
 
     if area == OTHER_AREA:
-        st.error(
-            "**This model does not cover that area.** It only works for central Madrid "
-            "(Embajadores, Universidad, Palacio, Sol, Cortes and Justicia). "
-            "No price is shown because it would be a guess."
-        )
+        st.error(t["blocked"])
         return
 
-    row = build_row(meta, area, kind == "Studio", guests, beds, bathrooms, min_nights, property_type, amenities)
+    row = build_row(meta, area, kind == "studio", guests, beds, bathrooms, min_nights, property_type, amenities)
     price = float(model.predict(row)[0])
     low = max(MIN_PRICE_EUR, price + price_range["lower_residual"])
     high = price + price_range["upper_residual"]
 
-    st.subheader("Suggested nightly price")
+    st.subheader(t["result"])
     c1, c2 = st.columns(2)
-    c1.metric("Suggested price", f"{price:.0f} EUR")
-    c2.metric("Typical range (80%)", f"{low:.0f} - {high:.0f} EUR")
-    st.info(
-        "Read this as **a reasonable region, not an exact price**. The range is wide because photos, finishes, "
-        "the exact street and your own service also affect what guests will pay."
-    )
+    c1.metric(t["price"], f"{price:.0f} EUR")
+    c2.metric(t["range"], f"{low:.0f} - {high:.0f} EUR")
+    st.info(t["note"])
 
-    with st.expander("How was this calculated, and how reliable is it?"):
-        st.markdown(
-            f"""
-- **Model:** {price_range['model']} trained on about 970 active, well-rated (4+ stars) small apartments within
-  1.3 km of Puerta del Sol.
-- **Accuracy on unseen listings:** off by about **33 EUR per night on average** (the naive "median of the
-  neighbourhood" is off by 36 EUR), so it helps, but only modestly.
-- **The range** comes from the model's past errors: 8 in 10 listings fell inside it.
-- **What matters most:** a dishwasher, an elevator, the minimum nights and the area's guest location score.
-  These are associations, not proof that adding one raises your price.
-- **Limits:** central Madrid only, quoted (not final) prices, no photos or reviews, one September 2026 snapshot.
-"""
-        )
+    with st.expander(t["how"]):
+        st.markdown(t["details"].format(model=price_range["model"]))
 
 
 main()
