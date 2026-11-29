@@ -67,6 +67,7 @@
 
 ### Chores
 
+- add a clean tech stack document
 - ignore more local, secret and editor files
 - add makefile and changelog generator
 - pin dependency versions
