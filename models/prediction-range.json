@@ -1,0 +1,6 @@
+{
+  "lower_residual": -52.59329369287419,
+  "upper_residual": 65.10491232634885,
+  "coverage": 0.8,
+  "model": "lightgbm"
+}

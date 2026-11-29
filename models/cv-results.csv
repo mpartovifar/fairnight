@@ -1,0 +1,8 @@
+model,cv_mae,cv_mae_std,ci_low,ci_high,best_params,file
+lightgbm,37.05410332432842,2.315686330616007,34.17879897646995,39.9294076721869,"{""learning_rate"": 0.03, ""min_child_samples"": 20, ""n_estimators"": 200, ""num_leaves"": 15}",trained-model-6.pkl
+random-forest,37.096380761003054,2.1827313770526007,34.38616179236711,39.806599729639,"{""max_depth"": null, ""min_samples_leaf"": 5}",trained-model-3.pkl
+gradient-boosting,37.67486069457577,2.7734228958066316,34.23120133305865,41.11852005609289,"{""learning_rate"": 0.03, ""max_depth"": 3, ""n_estimators"": 200}",trained-model-4.pkl
+xgboost,37.753532113135115,2.615365025042823,34.506127519378154,41.00093670689208,"{""learning_rate"": 0.03, ""max_depth"": 4, ""n_estimators"": 200}",trained-model-5.pkl
+knn,37.815502086301045,1.4059237302739789,36.0698172061995,39.56118696640259,"{""n_neighbors"": 30, ""weights"": ""distance""}",trained-model-2.pkl
+ridge,37.871312153987546,2.2881144521002086,35.030242815044986,40.712381492930106,"{""alpha"": 10}",trained-model-1.pkl
+baseline-neighbourhood-median,40.25790732332675,2.704074865987439,36.90035491378248,43.61545973287102,{},trained-model-0.pkl

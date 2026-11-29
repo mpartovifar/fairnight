@@ -1,0 +1,46 @@
+{
+  "neighbourhoods": {
+    "Embajadores": 4.693,
+    "Universidad": 4.883,
+    "Palacio": 4.896,
+    "Sol": 4.889,
+    "Cortes": 4.885,
+    "Justicia": 4.879
+  },
+  "property_types": [
+    "Entire condo",
+    "Entire loft",
+    "Entire rental unit",
+    "Other"
+  ],
+  "feature_columns": [
+    "neighbourhood",
+    "location_score",
+    "property_type",
+    "accommodates",
+    "bedrooms",
+    "is_studio",
+    "beds",
+    "bathrooms",
+    "minimum_nights",
+    "has_wifi",
+    "has_kitchen",
+    "has_air_conditioning",
+    "has_heating",
+    "has_washer",
+    "has_elevator",
+    "has_tv",
+    "has_workspace",
+    "has_dishwasher",
+    "has_self_check_in"
+  ],
+  "listings_per_neighbourhood": {
+    "Embajadores": 265,
+    "Universidad": 193,
+    "Palacio": 169,
+    "Sol": 123,
+    "Cortes": 101,
+    "Justicia": 101
+  },
+  "n_train": 967
+}

@@ -1,0 +1,9 @@
+line-length = 120
+extend-exclude = ["notebooks", "references"]
+
+[lint]
+select = ["E", "F", "B", "C4", "RUF"]
+
+[lint.per-file-ignores]
+# translated UI text: long lines and typographic dashes are intentional
+"app-streamlit/app.py" = ["E501", "RUF001"]

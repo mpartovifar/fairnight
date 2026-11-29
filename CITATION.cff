@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite the Inside Airbnb dataset it builds on."
+type: software
+title: "Madrid Airbnb Price Helper"
+abstract: >-
+  A machine learning project that suggests a nightly price, with a typical range, for a small studio or
+  one-bedroom apartment (up to 2 guests) in central Madrid, so that first-time Airbnb hosts do not overprice
+  or underprice. Includes a Streamlit demo in English, Spanish and German.
+authors:
+  - family-names: Partovifar
+    given-names: Michael Arman
+repository-code: "https://github.com/mpartovifar/ML-project"
+license: MIT
+keywords:
+  - price prediction
+  - Airbnb
+  - Madrid
+  - machine learning
+  - Streamlit
+references:
+  - type: data
+    title: "Inside Airbnb: Madrid, Comunidad de Madrid, Spain (detailed listings and reviews data)"
+    authors:
+      - name: "Inside Airbnb"
+    year: 2026
+    url: "https://insideairbnb.com/get-the-data/"
+    notes: >-
+      Collected 17 September 2026. Licence CC BY 4.0. Check the Inside Airbnb data policies page for its
+      current suggested citation before submitting this work to a publication.
+  - type: data
+    title: "Metro station locations in Madrid (OpenStreetMap, via the Overpass API)"
+    authors:
+      - name: "OpenStreetMap contributors"
+    year: 2026
+    url: "https://www.openstreetmap.org/copyright"
+    notes: "Open Database Licence (ODbL). Used in the exploratory analysis only."
