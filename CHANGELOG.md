@@ -40,6 +40,7 @@
 
 ### Documentation
 
+- add independence notice, third-party credits and a note on the knn model file
 - remove a local path from the notebook output
 - link the model card and drop numbers that drift
 - add the model card with tests for its example and numbers
