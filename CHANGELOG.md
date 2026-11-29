@@ -4,6 +4,7 @@
 
 ### Features
 
+- add test results by group to the evaluation
 - credit Inside Airbnb in the app sidebar
 - add data sources notebook and review aggregates
 - add english, spanish and german language selector to the app
@@ -39,6 +40,8 @@
 
 ### Documentation
 
+- link the model card and drop numbers that drift
+- add the model card with tests for its example and numbers
 - correct the test count in the readmes
 - link citation, data notice and make targets in the readmes
 - add citation file, data notice and documents licence
