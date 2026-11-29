@@ -57,7 +57,6 @@
 - add business and technical decks in english, spanish and german
 - add readme with results in english, spanish and german
 - state central madrid scope in the project question
-- use english names and fix folder spelling
 - rename files to kebab-case and add gitignore
 
 ### Continuous integration
