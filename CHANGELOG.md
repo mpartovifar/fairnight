@@ -39,6 +39,7 @@
 
 ### Documentation
 
+- correct the test count in the readmes
 - link citation, data notice and make targets in the readmes
 - add citation file, data notice and documents licence
 - use the full name in the licence
