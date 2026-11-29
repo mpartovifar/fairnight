@@ -81,7 +81,7 @@ pytest --cov=src
 
 Or in one go: `make check` (run `make help` to list all targets: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `changelog`).
 
-The tests use small synthetic data (the real data is not in the repo) and cover data processing, the baseline, the training helpers, evaluation and the app in all three languages: 48 tests, about 82% of `src/`. The command-line entry points and the full grid search are not covered. The same checks run on GitHub Actions on every push (`.github/workflows/ci.yml`).
+The tests use small synthetic data (the real data is not in the repo) and cover data processing, the baseline, the training helpers, evaluation, the documentation examples and the app in all three languages. Coverage is printed by `pytest --cov=src` and in the CI log. The command-line entry points and the full grid search are not covered. The same checks run on GitHub Actions on every push (`.github/workflows/ci.yml`).
 
 ## Structure
 
@@ -89,6 +89,7 @@ The tests use small synthetic data (the real data is not in the repo) and cover 
 - `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
 - `tests/`: automated tests (pytest)
+- `MODEL_CARD.md`: what the model does, its intended use, results by group and its limits
 - `scripts/`: helper scripts (changelog generator)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, cross-validation and test results
 - `app-streamlit/`: the demo app and its `requirements.txt`
@@ -96,7 +97,7 @@ The tests use small synthetic data (the real data is not in the repo) and cover 
 
 ## Citation
 
-See `CITATION.cff` (GitHub shows a "Cite this repository" button). Please also cite the Inside Airbnb dataset; the sources and terms of use are in [DATA_NOTICE.md](DATA_NOTICE.md). The changelog is in [CHANGELOG.md](CHANGELOG.md).
+See `CITATION.cff` (GitHub shows a "Cite this repository" button). Please also cite the Inside Airbnb dataset; the model is described in [MODEL_CARD.md](MODEL_CARD.md); the sources and terms of use are in [DATA_NOTICE.md](DATA_NOTICE.md). The changelog is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 

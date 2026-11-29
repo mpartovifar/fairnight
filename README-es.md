@@ -81,7 +81,7 @@ pytest --cov=src
 
 O todo de una vez: `make check` (`make help` lista todos los objetivos: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `changelog`).
 
-Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación y la app en los tres idiomas: 48 pruebas, aproximadamente el 82 % de `src/`. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de hiperparámetros. Las mismas comprobaciones se ejecutan en GitHub Actions con cada push (`.github/workflows/ci.yml`).
+Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. La cobertura la muestra `pytest --cov=src` y el registro del CI. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de hiperparámetros. Las mismas comprobaciones se ejecutan en GitHub Actions con cada push (`.github/workflows/ci.yml`).
 
 ## Estructura
 
@@ -89,6 +89,7 @@ Las pruebas usan datos sintéticos pequeños (los datos reales no están en el r
 - `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
 - `tests/`: pruebas automáticas (pytest)
+- `MODEL_CARD.md`: qué hace el modelo, su uso previsto, resultados por grupos y sus límites (en inglés)
 - `scripts/`: scripts auxiliares (generador del changelog)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, resultados de validación cruzada y de test
 - `app-streamlit/`: la app de demostración y su `requirements.txt`
@@ -96,7 +97,7 @@ Las pruebas usan datos sintéticos pequeños (los datos reales no están en el r
 
 ## Cita
 
-Véase `CITATION.cff` (GitHub muestra un botón "Cite this repository"). Cita también el conjunto de datos de Inside Airbnb; las fuentes y las condiciones de uso están en [DATA_NOTICE.md](DATA_NOTICE.md) (en inglés). El registro de cambios está en [CHANGELOG.md](CHANGELOG.md).
+Véase `CITATION.cff` (GitHub muestra un botón "Cite this repository"). Cita también el conjunto de datos de Inside Airbnb; el modelo se describe en [MODEL_CARD.md](MODEL_CARD.md) (en inglés); las fuentes y las condiciones de uso están en [DATA_NOTICE.md](DATA_NOTICE.md) (en inglés). El registro de cambios está en [CHANGELOG.md](CHANGELOG.md).
 
 ## Licencia
 
