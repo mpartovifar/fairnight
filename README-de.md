@@ -2,7 +2,7 @@
 
 [English](README.md) | [Español](README-es.md) | **Deutsch**
 
-![CI](https://github.com/mpartovifar/ML-project/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml/badge.svg)
 
 **Frage:** Ich vermiete zum ersten Mal ein kleines Studio oder eine Ein-Zimmer-Wohnung für bis zu 2 Gäste im Zentrum von Madrid (etwa 20 Gehminuten von der Puerta del Sol entfernt). Welchen Preis pro Nacht sollte ich verlangen, um mit gut bewerteten Inseraten zu konkurrieren?
 

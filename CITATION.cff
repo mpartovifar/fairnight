@@ -9,7 +9,7 @@ abstract: >-
 authors:
   - family-names: Partovifar
     given-names: Michael Arman
-repository-code: "https://github.com/mpartovifar/ML-project"
+repository-code: "https://github.com/mpartovifar/fairnight"
 license: MIT
 keywords:
   - price prediction

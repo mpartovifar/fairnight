@@ -2,7 +2,7 @@
 
 [English](README.md) | **Español** | [Deutsch](README-de.md)
 
-![CI](https://github.com/mpartovifar/ML-project/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml/badge.svg)
 
 **Pregunta:** soy anfitrión por primera vez con un estudio pequeño o un apartamento de un dormitorio para hasta 2 huéspedes en el centro de Madrid (a unos 20 minutos a pie de la Puerta del Sol). ¿Qué precio por noche debería cobrar para competir con los anuncios bien valorados?
 
