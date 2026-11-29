@@ -79,7 +79,7 @@ bandit -q -r src app-streamlit scripts -ll
 pytest --cov=src
 ```
 
-Oder alles auf einmal: `make check` (`make help` listet alle Ziele: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `changelog`).
+Oder alles auf einmal: `make check` (`make help` listet alle Ziele: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `privacy`, `changelog`).
 
 Die Tests verwenden kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung, die Beispiele der Dokumentation und die App in allen drei Sprachen ab. Die Abdeckung zeigt `pytest --cov=src` und das CI-Protokoll. Die Kommandozeilen-Einstiegspunkte und die vollständige Hyperparametersuche sind nicht abgedeckt. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions (`.github/workflows/ci.yml`).
 

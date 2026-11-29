@@ -25,5 +25,7 @@ jobs:
         run: ruff check .
       - name: Security lint
         run: bandit -q -r src app-streamlit scripts -ll
+      - name: Privacy check
+        run: python scripts/check_private.py
       - name: Tests with coverage
         run: pytest --cov=src --cov-report=term-missing

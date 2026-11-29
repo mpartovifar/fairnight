@@ -1,6 +1,6 @@
 PY ?= python3
 .DEFAULT_GOAL := help
-.PHONY: help install dev data train evaluate app test lint security check changelog clean
+.PHONY: help install dev data train evaluate app test lint security privacy check changelog clean
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-11s %s\n", $$1, $$2}'
@@ -32,7 +32,10 @@ lint: ## Run ruff
 security: ## Run bandit (medium severity and above)
 	$(PY) -m bandit -q -r src app-streamlit scripts -ll
 
-check: lint security test ## Everything the CI runs
+privacy: ## Fail if machine paths reach git or a private folder is tracked
+	$(PY) scripts/check_private.py
+
+check: lint security privacy test ## Everything the CI runs
 
 changelog: ## Regenerate CHANGELOG.md from the commit messages
 	$(PY) scripts/make_changelog.py
