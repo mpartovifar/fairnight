@@ -95,7 +95,7 @@ La negativa del tercer caso es deliberada. La herramienta solo da un precio dond
 
 1. Ampliar a otras ciudades y distritos periféricos, con sus propios datos.
 2. Actualizar los datos cada trimestre para que los precios sigan al mercado.
-3. Añadir señales de calidad, como fotos y acabados.
+3. Añadir señales de calidad, como los acabados y el texto del anuncio; fotos solo con permiso de quien tenga los derechos.
 4. Predecir con qué frecuencia se reservará un anuncio, además de su precio.
 5. Medir cuánto se equivocan los anfitriones nuevos al estimar el precio por su cuenta, para cuantificar el beneficio real.
 

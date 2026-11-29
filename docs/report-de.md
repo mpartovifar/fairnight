@@ -95,7 +95,7 @@ Die Ablehnung im dritten Fall ist gewollt. Das Werkzeug nennt nur dort einen Pre
 
 1. Auf andere Städte und äußere Bezirke ausweiten, mit eigenen Daten.
 2. Die Daten jedes Quartal aktualisieren, damit die Preise dem Markt folgen.
-3. Qualitätssignale wie Fotos und Ausstattung ergänzen.
+3. Qualitätssignale wie Ausstattungsqualität und Inseratstext ergänzen; Fotos nur mit Erlaubnis der Rechteinhaber.
 4. Neben dem Preis vorhersagen, wie oft ein Inserat gebucht wird.
 5. Messen, wie weit neue Gastgebende mit eigenen Preisschätzungen danebenliegen, um den tatsächlichen Nutzen zu beziffern.
 

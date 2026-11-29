@@ -95,7 +95,7 @@ The refusal in the third case is deliberate. The tool only gives a price where i
 
 1. Extend to other cities and outer districts, with their own data.
 2. Refresh the data every quarter so prices follow the market.
-3. Add quality signals such as photos and finishes.
+3. Add quality signals such as finishes and listing text; photos only with the permission of the rights holders.
 4. Predict how often a listing will be booked, not only its price.
 5. Measure how far first-time hosts' own price guesses are off, to quantify the real benefit.
 
