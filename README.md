@@ -75,4 +75,4 @@ The trained models are already in `models/`, so the app runs without retraining 
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, cross-validation and test results
 - `app-streamlit/`: the demo app and its `requirements.txt`
-- `docs/`: presentations and report
+- `docs/`: business and technical decks in English, Spanish and German (`business-deck-<lang>.pptx`, `technical-deck-<lang>.pptx`)

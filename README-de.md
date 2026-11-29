@@ -75,4 +75,4 @@ Die trainierten Modelle liegen bereits in `models/`, die App läuft also ohne er
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, Ergebnisse der Kreuzvalidierung und des Tests
 - `app-streamlit/`: die Demo-App und ihre `requirements.txt`
-- `docs/`: Präsentationen und Bericht
+- `docs/`: Business- und Technik-Präsentationen auf Deutsch, Englisch und Spanisch (`business-deck-<Sprache>.pptx`, `technical-deck-<Sprache>.pptx`)
