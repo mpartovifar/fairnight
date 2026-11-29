@@ -13,7 +13,7 @@ import streamlit as st
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
 OTHER_AREA = "__other__"  # sentinel value of the neighbourhood dropdown
-MIN_PRICE_EUR = 20  # the model was trained on prices between 20 and 300 EUR
+MIN_PRICE_EUR, MAX_PRICE_EUR = 20, 300  # the model was trained on prices between 20 and 300 EUR
 
 AMENITY_FLAGS = [
     "has_wifi", "has_kitchen", "has_air_conditioning", "has_heating", "has_washer",
@@ -24,7 +24,7 @@ LANGUAGES = {"en": "English", "es": "Español", "de": "Deutsch"}
 
 TEXT = {
     "en": {
-        "language": "Language",
+        "language": "Language", "and": "and",
         "title": "What nightly price should I charge?",
         "intro": (
             "For first-time hosts with a **small studio or one-bedroom apartment (up to 2 guests) in central Madrid**, "
@@ -44,7 +44,7 @@ TEXT = {
                      "Entire condo": "Entire condo", "Other": "Other"},
         "blocked": (
             "**This model does not cover that area.** It only works for central Madrid "
-            "(Embajadores, Universidad, Palacio, Sol, Cortes and Justicia). "
+            "({areas}). "
             "No price is shown because it would be a guess."
         ),
         "result": "Suggested nightly price", "price": "Suggested price", "range": "Typical range (80%)",
@@ -54,10 +54,10 @@ TEXT = {
         ),
         "how": "How was this calculated, and how reliable is it?",
         "details": """
-- **Model:** {model} trained on about 970 active, well-rated (4+ stars) small apartments within
+- **Model:** {model} trained on about {n} active, well-rated (4+ stars) small apartments within
   1.3 km of Puerta del Sol.
-- **Accuracy on unseen listings:** off by about **33 EUR per night on average** (the naive "median of the
-  neighbourhood" is off by 36 EUR), so it helps, but only modestly.
+- **Accuracy on unseen listings:** off by about **{mae} EUR per night on average** (the naive "median of the
+  neighbourhood" is off by {base} EUR), so it helps, but only modestly.
 - **The range** comes from the model's past errors: 8 in 10 listings fell inside it.
 - **What matters most:** a dishwasher, an elevator, the minimum nights and the area's guest location score.
   These are associations, not proof that adding one raises your price.
@@ -65,7 +65,7 @@ TEXT = {
 """,
     },
     "es": {
-        "language": "Idioma",
+        "language": "Idioma", "and": "y",
         "title": "¿Qué precio por noche debería cobrar?",
         "intro": (
             "Para anfitriones que empiezan, con un **estudio pequeño o un apartamento de un dormitorio (hasta 2 huéspedes) "
@@ -85,7 +85,7 @@ TEXT = {
                      "Entire condo": "Apartamento completo (en comunidad)", "Other": "Otro"},
         "blocked": (
             "**Este modelo no cubre esa zona.** Solo funciona para el centro de Madrid "
-            "(Embajadores, Universidad, Palacio, Sol, Cortes y Justicia). "
+            "({areas}). "
             "No se muestra ningún precio porque sería una suposición."
         ),
         "result": "Precio sugerido por noche", "price": "Precio sugerido", "range": "Rango habitual (80 %)",
@@ -95,10 +95,10 @@ TEXT = {
         ),
         "how": "¿Cómo se calculó y qué fiabilidad tiene?",
         "details": """
-- **Modelo:** {model}, entrenado con unos 970 apartamentos pequeños activos y bien valorados (4+ estrellas)
+- **Modelo:** {model}, entrenado con unos {n} apartamentos pequeños activos y bien valorados (4+ estrellas)
   a menos de 1,3 km de la Puerta del Sol.
-- **Precisión con anuncios no vistos:** se equivoca en promedio unos **33 EUR por noche** (el método ingenuo de la
-  "mediana del barrio" se equivoca 36 EUR), así que ayuda, pero solo de forma modesta.
+- **Precisión con anuncios no vistos:** se equivoca en promedio unos **{mae} EUR por noche** (el método ingenuo de la
+  "mediana del barrio" se equivoca {base} EUR), así que ayuda, pero solo de forma modesta.
 - **El rango** viene de los errores pasados del modelo: 8 de cada 10 anuncios cayeron dentro.
 - **Lo que más pesa:** lavavajillas, ascensor, noches mínimas y la valoración de ubicación de la zona.
   Son asociaciones, no prueba de que añadir uno suba tu precio.
@@ -106,7 +106,7 @@ TEXT = {
 """,
     },
     "de": {
-        "language": "Sprache",
+        "language": "Sprache", "and": "und",
         "title": "Welchen Preis pro Nacht sollte ich verlangen?",
         "intro": (
             "Für Gastgebende, die zum ersten Mal vermieten, mit einem **kleinen Studio oder einer Ein-Zimmer-Wohnung "
@@ -126,7 +126,7 @@ TEXT = {
                      "Entire condo": "Gesamte Eigentumswohnung", "Other": "Sonstige"},
         "blocked": (
             "**Dieses Modell deckt dieses Gebiet nicht ab.** Es funktioniert nur für das Zentrum von Madrid "
-            "(Embajadores, Universidad, Palacio, Sol, Cortes und Justicia). "
+            "({areas}). "
             "Es wird kein Preis angezeigt, weil es nur geraten wäre."
         ),
         "result": "Empfohlener Preis pro Nacht", "price": "Empfohlener Preis", "range": "Typische Spanne (80 %)",
@@ -136,10 +136,10 @@ TEXT = {
         ),
         "how": "Wie wurde das berechnet und wie verlässlich ist es?",
         "details": """
-- **Modell:** {model}, trainiert mit etwa 970 aktiven, gut bewerteten (ab 4 Sternen) kleinen Wohnungen im Umkreis
+- **Modell:** {model}, trainiert mit etwa {n} aktiven, gut bewerteten (ab 4 Sternen) kleinen Wohnungen im Umkreis
   von 1,3 km um die Puerta del Sol.
-- **Genauigkeit bei unbekannten Inseraten:** Im Durchschnitt liegt es etwa **33 EUR pro Nacht** daneben (die naive
-  Methode „Median des Viertels“ liegt 36 EUR daneben) – es hilft also, aber nur bescheiden.
+- **Genauigkeit bei unbekannten Inseraten:** Im Durchschnitt liegt es etwa **{mae} EUR pro Nacht** daneben (die naive
+  Methode „Median des Viertels“ liegt {base} EUR daneben) – es hilft also, aber nur bescheiden.
 - **Die Spanne** stammt aus den bisherigen Fehlern des Modells: 8 von 10 Inseraten lagen darin.
 - **Was am meisten zählt:** Geschirrspüler, Aufzug, Mindestaufenthalt und die Standortbewertung des Viertels.
   Das sind Zusammenhänge, kein Beweis, dass ein zusätzliches Merkmal Ihren Preis erhöht.
@@ -155,7 +155,10 @@ def load_artifacts():
     model = joblib.load(MODELS_DIR / "final-model.pkl")
     price_range = json.loads((MODELS_DIR / "prediction-range.json").read_text())
     meta = json.loads((MODELS_DIR / "app-metadata.json").read_text())
-    return model, price_range, meta
+    test = pd.read_csv(MODELS_DIR / "test-results.csv").set_index("model")["mae_eur"]
+    stats = {"n": int(round(meta["n_train"], -1)), "mae": round(test[price_range["model"]]),
+             "base": round(test["baseline-neighbourhood-median"])}
+    return model, price_range, meta, stats
 
 
 def build_row(meta: dict, neighbourhood: str, studio: bool, guests: int, beds: int, bathrooms: float,
@@ -177,7 +180,7 @@ def build_row(meta: dict, neighbourhood: str, studio: bool, guests: int, beds: i
 
 def main():
     st.set_page_config(page_title="Madrid nightly price", page_icon=":house:", layout="centered")
-    model, price_range, meta = load_artifacts()
+    model, price_range, meta, stats = load_artifacts()
 
     lang = st.sidebar.selectbox("Language / Idioma / Sprache", list(LANGUAGES), format_func=LANGUAGES.get, key="lang")
     t = TEXT[lang]
@@ -205,13 +208,15 @@ def main():
     st.divider()
 
     if area == OTHER_AREA:
-        st.error(t["blocked"])
+        areas = list(meta["neighbourhoods"])
+        st.error(t["blocked"].format(areas=", ".join(areas[:-1]) + f" {t['and']} " + areas[-1]))
         return
 
     row = build_row(meta, area, kind == "studio", guests, beds, bathrooms, min_nights, property_type, amenities)
-    price = float(model.predict(row)[0])
-    low = max(MIN_PRICE_EUR, price + price_range["lower_residual"])
-    high = price + price_range["upper_residual"]
+    # keep everything inside the price band the model was trained on, with low <= price <= high
+    price = min(max(float(model.predict(row)[0]), MIN_PRICE_EUR), MAX_PRICE_EUR)
+    low = min(price, max(MIN_PRICE_EUR, price + price_range["lower_residual"]))
+    high = max(price, min(MAX_PRICE_EUR, price + price_range["upper_residual"]))
 
     st.subheader(t["result"])
     c1, c2 = st.columns(2)
@@ -220,7 +225,7 @@ def main():
     st.info(t["note"])
 
     with st.expander(t["how"]):
-        st.markdown(t["details"].format(model=price_range["model"]))
+        st.markdown(t["details"].format(model=price_range["model"], **stats))
 
 
 main()
