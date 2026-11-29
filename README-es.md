@@ -2,6 +2,8 @@
 
 [English](README.md) | **Español** | [Deutsch](README-de.md)
 
+![CI](https://github.com/mpartovifar/ML-project/actions/workflows/ci.yml/badge.svg)
+
 **Pregunta:** soy anfitrión por primera vez con un estudio pequeño o un apartamento de un dormitorio para hasta 2 huéspedes en el centro de Madrid (a unos 20 minutos a pie de la Puerta del Sol). ¿Qué precio por noche debería cobrar para competir con los anuncios bien valorados?
 
 Un proyecto de aprendizaje automático que sugiere un precio por noche basado en datos (con un rango habitual) para que los anfitriones nuevos no pongan un precio demasiado alto ni demasiado bajo. Incluye una demo en Streamlit en español, inglés y alemán.
@@ -68,11 +70,27 @@ streamlit run app-streamlit/app.py
 
 Los modelos entrenados ya están en `models/`, así que la app funciona sin reentrenar (solo necesita `models/`, no `data/`).
 
+## Pruebas
+
+```
+pip install -r requirements-dev.txt
+ruff check .
+bandit -q -r src app-streamlit -ll
+pytest --cov=src
+```
+
+Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación y la app en los tres idiomas: 44 pruebas, aproximadamente el 82 % de `src/`. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de hiperparámetros. Las mismas comprobaciones se ejecutan en GitHub Actions con cada push (`.github/workflows/ci.yml`).
+
 ## Estructura
 
 - `data/`: `raw`, `processed`, `train`, `test` (contenido ignorado por git)
 - `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
+- `tests/`: pruebas automáticas (pytest)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, resultados de validación cruzada y de test
 - `app-streamlit/`: la app de demostración y su `requirements.txt`
 - `docs/`: presentaciones de negocio y técnica en español, inglés y alemán (`business-deck-<idioma>.pptx`, `technical-deck-<idioma>.pptx`) y un informe de negocio ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
+
+## Licencia
+
+El código se publica bajo la licencia MIT (véase `LICENSE`). Los datos no forman parte de este repositorio y conservan su propia licencia (véase Datos).

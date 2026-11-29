@@ -2,6 +2,8 @@
 
 **English** | [Español](README-es.md) | [Deutsch](README-de.md)
 
+![CI](https://github.com/mpartovifar/ML-project/actions/workflows/ci.yml/badge.svg)
+
 **Question:** I'm a first-time host with a small studio or one-bedroom apartment for up to 2 guests in central Madrid (within about a 20-minute walk of Puerta del Sol). What nightly price should I charge to compete with well-rated listings?
 
 A machine learning project that suggests a data-driven nightly price (with a typical range) so new hosts don't overprice or underprice their listing. It includes a Streamlit demo in English, Spanish and German.
@@ -68,11 +70,27 @@ streamlit run app-streamlit/app.py
 
 The trained models are already in `models/`, so the app runs without retraining (it needs only `models/`, not `data/`).
 
+## Testing
+
+```
+pip install -r requirements-dev.txt
+ruff check .
+bandit -q -r src app-streamlit -ll
+pytest --cov=src
+```
+
+The tests use small synthetic data (the real data is not in the repo) and cover data processing, the baseline, the training helpers, evaluation and the app in all three languages: 44 tests, about 82% of `src/`. The command-line entry points and the full grid search are not covered. The same checks run on GitHub Actions on every push (`.github/workflows/ci.yml`).
+
 ## Structure
 
 - `data/`: `raw`, `processed`, `train`, `test` (contents gitignored)
 - `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
+- `tests/`: automated tests (pytest)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, cross-validation and test results
 - `app-streamlit/`: the demo app and its `requirements.txt`
 - `docs/`: business and technical decks in English, Spanish and German (`business-deck-<lang>.pptx`, `technical-deck-<lang>.pptx`) and a business report ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
+
+## Licence
+
+The code is released under the MIT licence (see `LICENSE`). The data is not part of this repository and keeps its own licence (see Data).

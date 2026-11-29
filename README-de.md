@@ -2,6 +2,8 @@
 
 [English](README.md) | [Español](README-es.md) | **Deutsch**
 
+![CI](https://github.com/mpartovifar/ML-project/actions/workflows/ci.yml/badge.svg)
+
 **Frage:** Ich vermiete zum ersten Mal ein kleines Studio oder eine Ein-Zimmer-Wohnung für bis zu 2 Gäste im Zentrum von Madrid (etwa 20 Gehminuten von der Puerta del Sol entfernt). Welchen Preis pro Nacht sollte ich verlangen, um mit gut bewerteten Inseraten zu konkurrieren?
 
 Ein Machine-Learning-Projekt, das einen datenbasierten Preis pro Nacht (mit einer typischen Spanne) vorschlägt, damit neue Gastgebende ihre Unterkunft weder zu teuer noch zu billig anbieten. Es enthält eine Streamlit-Demo auf Englisch, Spanisch und Deutsch.
@@ -68,11 +70,27 @@ streamlit run app-streamlit/app.py
 
 Die trainierten Modelle liegen bereits in `models/`, die App läuft also ohne erneutes Training (sie braucht nur `models/`, nicht `data/`).
 
+## Tests
+
+```
+pip install -r requirements-dev.txt
+ruff check .
+bandit -q -r src app-streamlit -ll
+pytest --cov=src
+```
+
+Die Tests verwenden kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung und die App in allen drei Sprachen ab: 44 Tests, etwa 82 % von `src/`. Die Kommandozeilen-Einstiegspunkte und die vollständige Hyperparametersuche sind nicht abgedeckt. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions (`.github/workflows/ci.yml`).
+
 ## Struktur
 
 - `data/`: `raw`, `processed`, `train`, `test` (Inhalt von git ignoriert)
 - `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
+- `tests/`: automatische Tests (pytest)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, Ergebnisse der Kreuzvalidierung und des Tests
 - `app-streamlit/`: die Demo-App und ihre `requirements.txt`
 - `docs/`: Business- und Technik-Präsentationen auf Deutsch, Englisch und Spanisch (`business-deck-<Sprache>.pptx`, `technical-deck-<Sprache>.pptx`) und einen Business-Bericht ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
+
+## Lizenz
+
+Der Code steht unter der MIT-Lizenz (siehe `LICENSE`). Die Daten sind nicht Teil dieses Repositorys und behalten ihre eigene Lizenz (siehe Daten).
