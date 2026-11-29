@@ -75,4 +75,4 @@ Los modelos entrenados ya están en `models/`, así que la app funciona sin reen
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, resultados de validación cruzada y de test
 - `app-streamlit/`: la app de demostración y su `requirements.txt`
-- `docs/`: presentaciones de negocio y técnica en español, inglés y alemán (`business-deck-<idioma>.pptx`, `technical-deck-<idioma>.pptx`)
+- `docs/`: presentaciones de negocio y técnica en español, inglés y alemán (`business-deck-<idioma>.pptx`, `technical-deck-<idioma>.pptx`) y un informe de negocio ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
