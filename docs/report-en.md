@@ -99,6 +99,10 @@ The refusal in the third case is deliberate. The tool only gives a price where i
 4. Predict how often a listing will be booked, not only its price.
 5. Measure how far first-time hosts' own price guesses are off, to quantify the real benefit.
 
+## A research direction
+
+Beyond the product, one question stands out: **can the typical range be made more trustworthy?** Today the range has the same width for cheap and expensive apartments, and it is slightly less reliable for the expensive ones. A natural next step is a range that adapts to the price, and a test of whether it still holds on later months and in another city such as Barcelona. That would turn "it works for central Madrid in September 2026" into evidence about how far it can be trusted. This is future work; photos of the apartments could add the quality the tool cannot see today, but only with the permission of the rights holders.
+
 ## Where to find more
 
 - `README.md`: how to run the project and the demo.

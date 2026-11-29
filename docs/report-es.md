@@ -99,6 +99,10 @@ La negativa del tercer caso es deliberada. La herramienta solo da un precio dond
 4. Predecir con qué frecuencia se reservará un anuncio, además de su precio.
 5. Medir cuánto se equivocan los anfitriones nuevos al estimar el precio por su cuenta, para cuantificar el beneficio real.
 
+## Una línea de investigación
+
+Más allá del producto, destaca una pregunta: **¿se puede hacer más fiable el rango habitual?** Hoy el rango tiene el mismo ancho para apartamentos baratos y caros, y es algo menos fiable para los caros. Un paso natural es un rango que se adapte al precio, y comprobar si sigue funcionando en meses posteriores y en otra ciudad, como Barcelona. Eso convertiría "funciona para el centro de Madrid en septiembre de 2026" en evidencia sobre hasta dónde se puede confiar en él. Es trabajo futuro; las fotos de los apartamentos podrían aportar la calidad que la herramienta hoy no ve, pero solo con el permiso de quien tenga los derechos.
+
 ## Dónde encontrar más
 
 - `README-es.md`: cómo ejecutar el proyecto y la demo.
