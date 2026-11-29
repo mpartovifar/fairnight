@@ -1,8 +1,30 @@
-# Madrid Airbnb Price Model
+# Madrid Airbnb Price Helper
+
+**English** | [Español](README-es.md) | [Deutsch](README-de.md)
 
 **Question:** I'm a first-time host with a small studio or one-bedroom apartment for up to 2 guests in central Madrid (within about a 20-minute walk of Puerta del Sol). What nightly price should I charge to compete with well-rated listings?
 
-A machine learning project that suggests a data-driven nightly price so new hosts don't overprice or underprice their listing.
+A machine learning project that suggests a data-driven nightly price (with a typical range) so new hosts don't overprice or underprice their listing. It includes a Streamlit demo in English, Spanish and German.
+
+## Results
+
+Trained on about 970 active, well-rated (4+ stars) small apartments; evaluated once on 242 unseen listings.
+
+| | Test MAE per night |
+|---|---|
+| Final model (LightGBM) | **33.2 EUR** (95% CI 30.0-36.8) |
+| Baseline (median price of the neighbourhood) | 36.2 EUR (95% CI 32.8-40.1) |
+
+- The model is about **3.0 EUR (8.4%) better** than the baseline (paired Wilcoxon p = 0.008); R2 is about 0.13.
+- Six models (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) are statistically tied; LightGBM was chosen by cross-validation before looking at the test set.
+- A dishwasher and an elevator are the strongest signals (probably proxies for building quality, not causes).
+- The 80% range is wide (about 118 EUR): treat the output as a reasonable region, not an exact price.
+
+## Limitations
+
+- Central Madrid only (about 1.3 km from Puerta del Sol); other cities and outer districts are for later. The demo refuses to give a price outside the six covered neighbourhoods.
+- About 970 training rows, one September 2026 snapshot, quoted (not realised) prices, no photos or review text.
+- Reviews and ratings are used to select training listings and in the exploratory analysis, never as model features (a new host has none).
 
 ## Data
 
@@ -12,11 +34,12 @@ Data is not stored in this repo. Download these files and put them in `data/raw/
 - `listings.csv.gz` (detailed listings)
 - `reviews.csv.gz` (detailed reviews)
 - `neighbourhoods.geojson`
-- `calendar.csv.gz` (optional)
+- `calendar.csv.gz` (optional, not used)
 
 Metro station coordinates: OpenStreetMap contributors (ODbL), downloaded with the Overpass API into `data/raw/metro-stations/stations.json`:
 
 ```
+mkdir -p data/raw/metro-stations
 curl -A "ml-study-project" -o data/raw/metro-stations/stations.json \
   --data-urlencode 'data=[out:json][timeout:60];(node["station"="subway"](40.30,-3.85,40.55,-3.55););out;' \
   https://overpass-api.de/api/interpreter
@@ -24,17 +47,32 @@ curl -A "ml-study-project" -o data/raw/metro-stations/stations.json \
 
 ## Setup
 
+Python 3.12.
+
 ```
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Run
+
+From the repo root:
+
+```
+python -m src.data_processing   # data/raw -> data/processed
+python -m src.training          # trains the models, writes data/train, data/test and models/
+python -m src.evaluation        # scores the models on data/test
+streamlit run app-streamlit/app.py
+```
+
+The trained models are already in `models/`, so the app runs without retraining (it needs only `models/`, not `data/`).
+
 ## Structure
 
 - `data/`: `raw`, `processed`, `train`, `test` (contents gitignored)
 - `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
-- `src/`: `data_processing.py`, `training.py`, `evaluation.py`
-- `models/`: trained models (`trained-model-<n>.pkl`, `final-model.pkl`)
-- `app-streamlit/`: demo app
+- `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
+- `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, cross-validation and test results
+- `app-streamlit/`: the demo app and its `requirements.txt`
 - `docs/`: presentations and report
