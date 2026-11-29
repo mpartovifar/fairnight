@@ -1,0 +1,5 @@
+# Test, lint and security tools (install after requirements.txt). Pinned to the versions used in development.
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.6
+bandit==1.9.4
