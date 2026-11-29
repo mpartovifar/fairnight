@@ -148,8 +148,8 @@ def fit_all(X_train: pd.DataFrame, y_train: pd.Series, log=print):
 
     base_scores = -cross_val_score(NeighbourhoodMedian(), X_train, y_train, cv=cv, scoring="neg_mean_absolute_error")
     lo, hi = ci95(base_scores)
-    rows.append(dict(model="baseline-neighbourhood-median", cv_mae=base_scores.mean(), cv_mae_std=base_scores.std(ddof=1),
-                     ci_low=lo, ci_high=hi, best_params="{}"))
+    rows.append({"model": "baseline-neighbourhood-median", "cv_mae": base_scores.mean(),
+                 "cv_mae_std": base_scores.std(ddof=1), "ci_low": lo, "ci_high": hi, "best_params": "{}"})
     fitted["baseline-neighbourhood-median"] = NeighbourhoodMedian().fit(X_train, y_train)
 
     for name, (estimator, grid) in model_specs(X_train).items():
@@ -158,8 +158,9 @@ def fit_all(X_train: pd.DataFrame, y_train: pd.Series, log=print):
         i = gs.best_index_
         fold = -np.array([gs.cv_results_[f"split{k}_test_score"][i] for k in range(CV_FOLDS)])
         lo, hi = ci95(fold)
-        rows.append(dict(model=name, cv_mae=fold.mean(), cv_mae_std=fold.std(ddof=1), ci_low=lo, ci_high=hi,
-                         best_params=json.dumps({k.replace("model__", ""): v for k, v in gs.best_params_.items()})))
+        best_params = json.dumps({k.replace("model__", ""): v for k, v in gs.best_params_.items()})
+        rows.append({"model": name, "cv_mae": fold.mean(), "cv_mae_std": fold.std(ddof=1),
+                     "ci_low": lo, "ci_high": hi, "best_params": best_params})
         fitted[name] = gs.best_estimator_
         log(f"{name}: CV MAE {fold.mean():.2f} EUR  best {gs.best_params_}")
     return fitted, pd.DataFrame(rows).sort_values("cv_mae").reset_index(drop=True)
@@ -219,7 +220,7 @@ def save_app_metadata(train: pd.DataFrame, X_train: pd.DataFrame, models_dir: Pa
         "property_types": sorted(df["property_type"].unique().tolist()),
         "feature_columns": X_train.columns.tolist(),
         "listings_per_neighbourhood": {n: int(counts[n]) for n in covered},
-        "n_train": int(len(train)),
+        "n_train": len(train),
     }
     (models_dir / "app-metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     return meta

@@ -108,7 +108,8 @@ def aggregate_reviews(path: Path = REVIEWS_PATH, snapshot: str = SNAPSHOT_DATE) 
     rev = pd.read_csv(path, usecols=["listing_id", "date"], parse_dates=["date"])
     cutoff = pd.Timestamp(snapshot) - pd.DateOffset(years=1)
     agg = rev.groupby("listing_id")["date"].agg(reviews_total="size", last_review="max")
-    agg["reviews_last_12m"] = rev[rev["date"] > cutoff].groupby("listing_id").size().reindex(agg.index).fillna(0).astype(int)
+    recent = rev[rev["date"] > cutoff].groupby("listing_id").size()
+    agg["reviews_last_12m"] = recent.reindex(agg.index).fillna(0).astype(int)
     return agg.reset_index()
 
 
@@ -196,7 +197,7 @@ def engineer_features(
     out["minimum_nights"] = df["minimum_nights"]
     out["amenities_count"] = amenities.apply(len)
     for name, label in KEY_AMENITIES.items():
-        out[f"has_{name}"] = amenities.apply(lambda a, l=label: int(l in a))
+        out[f"has_{name}"] = amenities.apply(lambda a, lab=label: int(lab in a))
     return out.reset_index(drop=True)
 
 

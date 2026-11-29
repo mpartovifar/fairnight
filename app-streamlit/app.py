@@ -195,7 +195,7 @@ def main():
     # Widget values are language-independent keys; format_func only translates the labels.
     left, right = st.columns(2)
     with left:
-        area = st.selectbox(t["neighbourhood"], list(meta["neighbourhoods"]) + [OTHER_AREA],
+        area = st.selectbox(t["neighbourhood"], [*meta["neighbourhoods"], OTHER_AREA],
                             format_func=lambda a: t["other_area"] if a == OTHER_AREA else a, key="area")
         kind = st.radio(t["apt_type"], ["studio", "one_bedroom"], format_func=t.get, horizontal=True, key="kind")
         guests = st.radio(t["guests"], [1, 2], index=1, horizontal=True, key="guests")
