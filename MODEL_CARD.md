@@ -81,7 +81,7 @@ What this shows:
 
 ## Ethical considerations
 
-- **Data:** public listing data only, no personal data in the model. Host names in the raw files are not used. Photos were not fetched (see `DATA_NOTICE.md`).
+- **Data:** public listing data only, no personal data in the model. Host names in the raw files are not used. Photos were not fetched (see `DATA_NOTICE.md`). The saved k-nearest-neighbours model (not the final model) stores a transformed, de-identified copy of the training rows, as every such model does; the other model files do not.
 - **Fairness:** the model uses no demographic attributes, and we deliberately did not rate neighbourhoods by who lives there. We did not assess effects on different groups of hosts or guests, because no such attributes exist in the data.
 - **Market effects:** if many hosts adopt the same suggested price, prices can converge. Treat the output as one reference among others.
 - **Reliance:** a suggestion is not a guarantee. Showing the range and a plain "reasonable region, not an exact price" message is part of the design.

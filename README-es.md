@@ -8,6 +8,8 @@
 
 Un proyecto de aprendizaje automático que sugiere un precio por noche basado en datos (con un rango habitual) para que los anfitriones nuevos no pongan un precio demasiado alto ni demasiado bajo. Incluye una demo en Streamlit en español, inglés y alemán.
 
+*Un proyecto independiente, sin afiliación, respaldo ni patrocinio de Airbnb ni de Inside Airbnb (véase [DATA_NOTICE.md](DATA_NOTICE.md), en inglés).*
+
 ## Resultados
 
 Entrenado con unos 970 apartamentos pequeños activos y bien valorados (4+ estrellas); evaluado una sola vez con 242 anuncios no vistos.

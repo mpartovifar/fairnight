@@ -8,6 +8,8 @@
 
 A machine learning project that suggests a data-driven nightly price (with a typical range) so new hosts don't overprice or underprice their listing. It includes a Streamlit demo in English, Spanish and German.
 
+*An independent project, not affiliated with, endorsed by or sponsored by Airbnb or Inside Airbnb (see [DATA_NOTICE.md](DATA_NOTICE.md)).*
+
 ## Results
 
 Trained on about 970 active, well-rated (4+ stars) small apartments; evaluated once on 242 unseen listings.

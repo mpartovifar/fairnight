@@ -8,6 +8,8 @@
 
 Ein Machine-Learning-Projekt, das einen datenbasierten Preis pro Nacht (mit einer typischen Spanne) vorschlägt, damit neue Gastgebende ihre Unterkunft weder zu teuer noch zu billig anbieten. Es enthält eine Streamlit-Demo auf Englisch, Spanisch und Deutsch.
 
+*Ein unabhängiges Projekt, weder mit Airbnb noch mit Inside Airbnb verbunden, noch von ihnen unterstützt oder gesponsert (siehe [DATA_NOTICE.md](DATA_NOTICE.md), auf Englisch).*
+
 ## Ergebnisse
 
 Trainiert mit etwa 970 aktiven, gut bewerteten (ab 4 Sternen) kleinen Wohnungen; einmalig mit 242 unbekannten Inseraten ausgewertet.

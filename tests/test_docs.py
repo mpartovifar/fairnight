@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 
+import joblib
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +24,19 @@ def test_model_card_overall_numbers_match_the_result_files():
     name = re.search(r'"model": "([^"]+)"', final).group(1)
     assert f"**{test.loc[name, 'mae_eur']:.1f}**" in CARD
     assert f"| Baseline (neighbourhood median) | {test.loc['baseline-neighbourhood-median', 'mae_eur']:.1f} |" in CARD
+
+
+def test_data_notice_names_the_knn_file_that_stores_training_rows():
+    index = pd.read_csv(ROOT / "models" / "cv-results.csv").set_index("model")["file"]
+    notice = (ROOT / "DATA_NOTICE.md").read_text()
+    assert index["knn"] in notice  # the one committed model that must keep its training rows is disclosed
+    knn = joblib.load(ROOT / "models" / index["knn"]).named_steps["model"]
+    assert knn._fit_X.shape[0] > 0  # confirms the file really stores rows, so the disclosure is needed
+
+
+def test_the_final_model_stores_no_training_rows():
+    final = joblib.load(ROOT / "models" / "final-model.pkl").named_steps["model"]
+    assert not hasattr(final, "_fit_X") and not hasattr(final, "_y")
 
 
 def test_model_card_group_table_matches_the_group_results():

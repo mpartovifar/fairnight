@@ -10,3 +10,4 @@ You may share and adapt this material, including commercially, if you give appro
 
 - **Code:** MIT licence, see `LICENSE`.
 - **Data:** not part of this repository. The Inside Airbnb and OpenStreetMap data keep their own licences, see `DATA_NOTICE.md`.
+- **Third-party material:** the Font Awesome icons in the decks (CC BY 4.0) keep their own terms, see `DATA_NOTICE.md`.
