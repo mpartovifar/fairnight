@@ -30,7 +30,7 @@ Entrenado con unos 970 apartamentos pequeños activos y bien valorados (4+ estre
 
 ## Datos
 
-Fuente: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, captura del 17 de septiembre de 2026. Licencia: Creative Commons Atribución 4.0 (CC BY 4.0); cita a Inside Airbnb como fuente, con la ubicación y la fecha de recogida. Los datos no deben republicarse, por eso no se guardan en este repositorio.
+Fuente: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, captura del 17 de septiembre de 2026. Licencia: Creative Commons Atribución 4.0 (CC BY 4.0); cita a Inside Airbnb como fuente, con la ubicación y la fecha de recogida. Los datos no deben republicarse, por eso no se guardan en este repositorio. Las condiciones de uso están en [DATA_NOTICE.md](DATA_NOTICE.md) (en inglés).
 
 Los datos no se guardan en este repositorio. Descarga estos archivos y colócalos en `data/raw/`:
 - `listings.csv.gz` (anuncios detallados)
@@ -75,11 +75,13 @@ Los modelos entrenados ya están en `models/`, así que la app funciona sin reen
 ```
 pip install -r requirements-dev.txt
 ruff check .
-bandit -q -r src app-streamlit -ll
+bandit -q -r src app-streamlit scripts -ll
 pytest --cov=src
 ```
 
-Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación y la app en los tres idiomas: 44 pruebas, aproximadamente el 82 % de `src/`. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de hiperparámetros. Las mismas comprobaciones se ejecutan en GitHub Actions con cada push (`.github/workflows/ci.yml`).
+O todo de una vez: `make check` (`make help` lista todos los objetivos: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `changelog`).
+
+Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación y la app en los tres idiomas: 47 pruebas, aproximadamente el 82 % de `src/`. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de hiperparámetros. Las mismas comprobaciones se ejecutan en GitHub Actions con cada push (`.github/workflows/ci.yml`).
 
 ## Estructura
 
@@ -87,10 +89,15 @@ Las pruebas usan datos sintéticos pequeños (los datos reales no están en el r
 - `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
 - `tests/`: pruebas automáticas (pytest)
+- `scripts/`: scripts auxiliares (generador del changelog)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, resultados de validación cruzada y de test
 - `app-streamlit/`: la app de demostración y su `requirements.txt`
 - `docs/`: presentaciones de negocio y técnica en español, inglés y alemán (`business-deck-<idioma>.pptx`, `technical-deck-<idioma>.pptx`) y un informe de negocio ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
 
+## Cita
+
+Véase `CITATION.cff` (GitHub muestra un botón "Cite this repository"). Cita también el conjunto de datos de Inside Airbnb; las fuentes y las condiciones de uso están en [DATA_NOTICE.md](DATA_NOTICE.md) (en inglés). El registro de cambios está en [CHANGELOG.md](CHANGELOG.md).
+
 ## Licencia
 
-El código se publica bajo la licencia MIT (véase `LICENSE`). Los datos no forman parte de este repositorio y conservan su propia licencia (véase Datos).
+El código se publica bajo la licencia MIT (véase `LICENSE`). Los documentos (READMEs, informes, presentaciones, figuras) se publican bajo CC BY 4.0 (véase `LICENSE-DOCS.md`). Los datos no forman parte de este repositorio y conservan su propia licencia (véase Datos y `DATA_NOTICE.md`).

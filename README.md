@@ -30,7 +30,7 @@ Trained on about 970 active, well-rated (4+ stars) small apartments; evaluated o
 
 ## Data
 
-Source: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, snapshot of 17 September 2026. Licence: Creative Commons Attribution 4.0 (CC BY 4.0); please credit Inside Airbnb as the source, with the location and collection date. The data must not be republished, so it is not stored in this repo.
+Source: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, snapshot of 17 September 2026. Licence: Creative Commons Attribution 4.0 (CC BY 4.0); please credit Inside Airbnb as the source, with the location and collection date. The data must not be republished, so it is not stored in this repo. See [DATA_NOTICE.md](DATA_NOTICE.md) for the terms of use.
 
 Data is not stored in this repo. Download these files and put them in `data/raw/`:
 - `listings.csv.gz` (detailed listings)
@@ -75,11 +75,13 @@ The trained models are already in `models/`, so the app runs without retraining 
 ```
 pip install -r requirements-dev.txt
 ruff check .
-bandit -q -r src app-streamlit -ll
+bandit -q -r src app-streamlit scripts -ll
 pytest --cov=src
 ```
 
-The tests use small synthetic data (the real data is not in the repo) and cover data processing, the baseline, the training helpers, evaluation and the app in all three languages: 44 tests, about 82% of `src/`. The command-line entry points and the full grid search are not covered. The same checks run on GitHub Actions on every push (`.github/workflows/ci.yml`).
+Or in one go: `make check` (run `make help` to list all targets: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `changelog`).
+
+The tests use small synthetic data (the real data is not in the repo) and cover data processing, the baseline, the training helpers, evaluation and the app in all three languages: 47 tests, about 82% of `src/`. The command-line entry points and the full grid search are not covered. The same checks run on GitHub Actions on every push (`.github/workflows/ci.yml`).
 
 ## Structure
 
@@ -87,10 +89,15 @@ The tests use small synthetic data (the real data is not in the repo) and cover 
 - `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
 - `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
 - `tests/`: automated tests (pytest)
+- `scripts/`: helper scripts (changelog generator)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, cross-validation and test results
 - `app-streamlit/`: the demo app and its `requirements.txt`
 - `docs/`: business and technical decks in English, Spanish and German (`business-deck-<lang>.pptx`, `technical-deck-<lang>.pptx`) and a business report ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
 
+## Citation
+
+See `CITATION.cff` (GitHub shows a "Cite this repository" button). Please also cite the Inside Airbnb dataset; the sources and terms of use are in [DATA_NOTICE.md](DATA_NOTICE.md). The changelog is in [CHANGELOG.md](CHANGELOG.md).
+
 ## Licence
 
-The code is released under the MIT licence (see `LICENSE`). The data is not part of this repository and keeps its own licence (see Data).
+The code is released under the MIT licence (see `LICENSE`). The documents (READMEs, reports, decks, figures) are released under CC BY 4.0 (see `LICENSE-DOCS.md`). The data is not part of this repository and keeps its own licence (see Data and `DATA_NOTICE.md`).
