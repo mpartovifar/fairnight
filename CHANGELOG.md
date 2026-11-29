@@ -40,6 +40,7 @@
 
 ### Documentation
 
+- remove a local path from the notebook output
 - link the model card and drop numbers that drift
 - add the model card with tests for its example and numbers
 - correct the test count in the readmes
@@ -60,10 +61,12 @@
 
 ### Continuous integration
 
+- add a privacy check for machine paths and private folders
 - add github actions workflow and mit licence
 
 ### Chores
 
+- ignore more local, secret and editor files
 - add makefile and changelog generator
 - pin dependency versions
 - ignore python cache
