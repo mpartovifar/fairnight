@@ -36,7 +36,7 @@ The business goal is fewer empty nights and less money left on the table, with d
 
 ## What we did
 
-- **Data:** public Airbnb listings for Madrid (23,109 listings, September 2026), plus metro station locations from OpenStreetMap.
+- **Data:** public Airbnb listings for Madrid (Inside Airbnb, CC BY 4.0; 23,109 listings, collected 17 September 2026), plus metro station locations from OpenStreetMap.
 - **Who the tool learns from:** 1,209 small apartments that are close to the centre, that were booked in the last year and that guests rated 4 stars or higher. We want the tool to learn from prices that work, not from empty or neglected listings.
 - **What we left out on purpose:** reviews and host history. A new host has none, so a tool that relied on them would not work for the person it is meant for.
 - **How we tested it:** we held back about one listing in five (242 listings) and never showed it to the tool while it was being built. All accuracy figures below come from those unseen listings.

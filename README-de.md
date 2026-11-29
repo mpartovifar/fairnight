@@ -28,7 +28,7 @@ Trainiert mit etwa 970 aktiven, gut bewerteten (ab 4 Sternen) kleinen Wohnungen;
 
 ## Daten
 
-Quelle: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, Stand 17. September 2026.
+Quelle: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, Stand 17. September 2026. Lizenz: Creative Commons Namensnennung 4.0 (CC BY 4.0); bitte Inside Airbnb als Quelle mit Ort und Erhebungsdatum nennen. Die Daten dürfen nicht neu veröffentlicht werden, deshalb liegen sie nicht in diesem Repository.
 
 Die Daten liegen nicht in diesem Repository. Laden Sie diese Dateien herunter und legen Sie sie in `data/raw/` ab:
 - `listings.csv.gz` (detaillierte Inserate)

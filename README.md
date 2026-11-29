@@ -28,7 +28,7 @@ Trained on about 970 active, well-rated (4+ stars) small apartments; evaluated o
 
 ## Data
 
-Source: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, snapshot of 17 September 2026.
+Source: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, snapshot of 17 September 2026. Licence: Creative Commons Attribution 4.0 (CC BY 4.0); please credit Inside Airbnb as the source, with the location and collection date. The data must not be republished, so it is not stored in this repo.
 
 Data is not stored in this repo. Download these files and put them in `data/raw/`:
 - `listings.csv.gz` (detailed listings)

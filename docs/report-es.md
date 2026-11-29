@@ -36,7 +36,7 @@ El objetivo de negocio es tener menos noches vacías y dejar menos dinero sin co
 
 ## Qué hemos hecho
 
-- **Datos:** anuncios públicos de Airbnb en Madrid (23.109 anuncios, septiembre de 2026) y la ubicación de las estaciones de metro de OpenStreetMap.
+- **Datos:** anuncios públicos de Airbnb en Madrid (Inside Airbnb, CC BY 4.0; 23.109 anuncios, recogidos el 17 de septiembre de 2026) y la ubicación de las estaciones de metro de OpenStreetMap.
 - **De quién aprende la herramienta:** 1.209 apartamentos pequeños cercanos al centro, con reservas en el último año y valorados con 4 estrellas o más por los huéspedes. Queremos que aprenda de precios que funcionan, no de anuncios vacíos o descuidados.
 - **Lo que hemos dejado fuera a propósito:** las reseñas y el historial del anfitrión. Un anfitrión nuevo no tiene ninguno, así que una herramienta que dependiera de ellos no serviría para quien está pensada.
 - **Cómo la hemos probado:** apartamos aproximadamente uno de cada cinco anuncios (242 anuncios) y no se lo mostramos a la herramienta mientras la construíamos. Todas las cifras de precisión de abajo salen de esos anuncios no vistos.

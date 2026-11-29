@@ -28,7 +28,7 @@ Entrenado con unos 970 apartamentos pequeños activos y bien valorados (4+ estre
 
 ## Datos
 
-Fuente: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, captura del 17 de septiembre de 2026.
+Fuente: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, captura del 17 de septiembre de 2026. Licencia: Creative Commons Atribución 4.0 (CC BY 4.0); cita a Inside Airbnb como fuente, con la ubicación y la fecha de recogida. Los datos no deben republicarse, por eso no se guardan en este repositorio.
 
 Los datos no se guardan en este repositorio. Descarga estos archivos y colócalos en `data/raw/`:
 - `listings.csv.gz` (anuncios detallados)

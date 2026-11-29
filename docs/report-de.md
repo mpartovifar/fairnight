@@ -36,7 +36,7 @@ Das Geschäftsziel sind weniger leere Nächte und weniger liegengelassenes Geld,
 
 ## Was wir getan haben
 
-- **Daten:** öffentliche Airbnb-Inserate für Madrid (23.109 Inserate, September 2026) sowie die Standorte der U-Bahn-Stationen aus OpenStreetMap.
+- **Daten:** öffentliche Airbnb-Inserate für Madrid (Inside Airbnb, CC BY 4.0; 23.109 Inserate, erhoben am 17. September 2026) sowie die Standorte der U-Bahn-Stationen aus OpenStreetMap.
 - **Woraus das Werkzeug lernt:** 1.209 kleine Wohnungen nahe dem Zentrum, die im letzten Jahr gebucht wurden und von Gästen mit 4 Sternen oder mehr bewertet wurden. Es soll aus Preisen lernen, die funktionieren, nicht aus leeren oder vernachlässigten Inseraten.
 - **Was wir bewusst weggelassen haben:** Bewertungen und die Historie der Gastgebenden. Neue haben keine, ein Werkzeug, das sich darauf stützt, würde für die Zielgruppe nicht funktionieren.
 - **Wie wir es getestet haben:** Wir haben etwa jedes fünfte Inserat (242 Inserate) zurückgehalten und dem Werkzeug beim Bau nie gezeigt. Alle Genauigkeitswerte unten stammen von diesen unbekannten Inseraten.
