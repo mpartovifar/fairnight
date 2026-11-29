@@ -96,6 +96,7 @@ The tests use small synthetic data (the real data is not in the repo) and cover 
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, cross-validation and test results
 - `app-streamlit/`: the demo app and its `requirements.txt`
 - `docs/`: business and technical decks in English, Spanish and German (`business-deck-<lang>.pptx`, `technical-deck-<lang>.pptx`) and a business report ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
+- `docs/tech-stack.md`: the tools and libraries used
 
 ## Citation
 
