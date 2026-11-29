@@ -25,6 +25,7 @@ LANGUAGES = {"en": "English", "es": "Español", "de": "Deutsch"}
 TEXT = {
     "en": {
         "language": "Language", "and": "and",
+        "credits": "Data: Inside Airbnb (Madrid, collected 17 Sep 2026, CC BY 4.0).",
         "title": "What nightly price should I charge?",
         "intro": (
             "For first-time hosts with a **small studio or one-bedroom apartment (up to 2 guests) in central Madrid**, "
@@ -66,6 +67,7 @@ TEXT = {
     },
     "es": {
         "language": "Idioma", "and": "y",
+        "credits": "Datos: Inside Airbnb (Madrid, recogidos el 17 sep 2026, CC BY 4.0).",
         "title": "¿Qué precio por noche debería cobrar?",
         "intro": (
             "Para anfitriones que empiezan, con un **estudio pequeño o un apartamento de un dormitorio (hasta 2 huéspedes) "
@@ -107,6 +109,7 @@ TEXT = {
     },
     "de": {
         "language": "Sprache", "and": "und",
+        "credits": "Daten: Inside Airbnb (Madrid, erhoben am 17. Sep. 2026, CC BY 4.0).",
         "title": "Welchen Preis pro Nacht sollte ich verlangen?",
         "intro": (
             "Für Gastgebende, die zum ersten Mal vermieten, mit einem **kleinen Studio oder einer Ein-Zimmer-Wohnung "
@@ -184,6 +187,7 @@ def main():
 
     lang = st.sidebar.selectbox("Language / Idioma / Sprache", list(LANGUAGES), format_func=LANGUAGES.get, key="lang")
     t = TEXT[lang]
+    st.sidebar.caption(t["credits"])
 
     st.title(t["title"])
     st.write(t["intro"])
