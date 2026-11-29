@@ -81,7 +81,7 @@ pytest --cov=src
 
 Oder alles auf einmal: `make check` (`make help` listet alle Ziele: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `changelog`).
 
-Die Tests verwenden kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung und die App in allen drei Sprachen ab: 47 Tests, etwa 82 % von `src/`. Die Kommandozeilen-Einstiegspunkte und die vollständige Hyperparametersuche sind nicht abgedeckt. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions (`.github/workflows/ci.yml`).
+Die Tests verwenden kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung und die App in allen drei Sprachen ab: 48 Tests, etwa 82 % von `src/`. Die Kommandozeilen-Einstiegspunkte und die vollständige Hyperparametersuche sind nicht abgedeckt. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Struktur
 

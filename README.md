@@ -81,7 +81,7 @@ pytest --cov=src
 
 Or in one go: `make check` (run `make help` to list all targets: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `changelog`).
 
-The tests use small synthetic data (the real data is not in the repo) and cover data processing, the baseline, the training helpers, evaluation and the app in all three languages: 47 tests, about 82% of `src/`. The command-line entry points and the full grid search are not covered. The same checks run on GitHub Actions on every push (`.github/workflows/ci.yml`).
+The tests use small synthetic data (the real data is not in the repo) and cover data processing, the baseline, the training helpers, evaluation and the app in all three languages: 48 tests, about 82% of `src/`. The command-line entry points and the full grid search are not covered. The same checks run on GitHub Actions on every push (`.github/workflows/ci.yml`).
 
 ## Structure
 
