@@ -45,7 +45,7 @@ Evaluado una sola vez con 242 anuncios que no se usaron para entrenar ni para el
 
 | | |
 |---|---|
-| Fuente | [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, recogidos el 17 de septiembre de 2026 |
+| Fuente | [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, captura fechada el 17 de septiembre de 2026 (valores `last_scraped` del archivo: del 19 al 22 de septiembre de 2026) |
 | Licencia | Creative Commons Atribución 4.0 (CC BY 4.0) |
 | Tamaño | 23.109 anuncios, filtrados a 1.209 (967 entrenamiento, 242 test) |
 | Selección | Viviendas enteras para hasta 2 huéspedes y como máximo 1 dormitorio, activas en el último año, con 4 estrellas o más, a menos de 1,3 km de la Puerta del Sol |
@@ -54,10 +54,25 @@ Evaluado una sola vez con 242 anuncios que no se usaron para entrenar ni para el
 
 Los datos no deben republicarse, por eso **no se guardan en este repositorio**. Descarga estos archivos de Inside Airbnb y colócalos en `data/raw/`:
 
-- `listings.csv.gz` (anuncios detallados)
-- `reviews.csv.gz` (reseñas detalladas)
-- `neighbourhoods.geojson`
-- `calendar.csv.gz` (opcional, no se usa)
+- [`listings.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/listings.csv.gz) (anuncios detallados)
+- [`reviews.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/reviews.csv.gz) (reseñas detalladas)
+- [`neighbourhoods.geojson`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/visualisations/neighbourhoods.geojson)
+- [`calendar.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/calendar.csv.gz) (opcional, no se usa)
+
+**Embudo de filtros.** `python -m src.data_processing` imprime estos recuentos (también el notebook 02); compáralos con tu descarga. Condiciones de uso: [políticas de datos de Inside Airbnb](https://insideairbnb.com/data-policies/).
+
+| Paso | Anuncios |
+|---|---:|
+| Anuncios en Madrid (sin filtrar) | 23.109 |
+| Viviendas enteras | 16.182 |
+| Hasta 2 huéspedes y como máximo 1 dormitorio | 4.716 |
+| Con precio | 3.864 |
+| Precio cotizado para una estancia de hasta 14 noches | 2.879 |
+| Precio entre 20 y 300 EUR | 2.674 |
+| Tras eliminar ids duplicados | 2.674 |
+| Al menos 1 reseña en el último año | 2.437 |
+| Valoración de 4,0 o más | 2.368 |
+| A menos de 1,3 km de la Puerta del Sol (final) | 1.209 |
 
 Las coordenadas de las estaciones de metro vienen de los colaboradores de OpenStreetMap (ODbL), descargadas con la API Overpass:
 

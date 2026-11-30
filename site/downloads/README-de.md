@@ -45,7 +45,7 @@ Einmal ausgewertet an 242 Inseraten, die weder für das Training noch für die M
 
 | | |
 |---|---|
-| Quelle | [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, erhoben am 17. September 2026 |
+| Quelle | [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, Datenstand vom 17. September 2026 (`last_scraped`-Werte in der Datei: 19. bis 22. September 2026) |
 | Lizenz | Creative Commons Namensnennung 4.0 (CC BY 4.0) |
 | Umfang | 23.109 Inserate, gefiltert auf 1.209 (967 Training, 242 Test) |
 | Auswahl | Ganze Wohnungen für bis zu 2 Gäste und höchstens 1 Schlafzimmer, aktiv im letzten Jahr, mindestens 4 Sterne, innerhalb von 1,3 km um die Puerta del Sol |
@@ -54,10 +54,25 @@ Einmal ausgewertet an 242 Inseraten, die weder für das Training noch für die M
 
 Die Daten dürfen nicht erneut veröffentlicht werden, deshalb sind sie **nicht in diesem Repository gespeichert**. Laden Sie diese Dateien von Inside Airbnb herunter und legen Sie sie in `data/raw/` ab:
 
-- `listings.csv.gz` (detaillierte Inserate)
-- `reviews.csv.gz` (detaillierte Bewertungen)
-- `neighbourhoods.geojson`
-- `calendar.csv.gz` (optional, nicht genutzt)
+- [`listings.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/listings.csv.gz) (detaillierte Inserate)
+- [`reviews.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/reviews.csv.gz) (detaillierte Bewertungen)
+- [`neighbourhoods.geojson`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/visualisations/neighbourhoods.geojson)
+- [`calendar.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/calendar.csv.gz) (optional, nicht genutzt)
+
+**Filtertrichter.** `python -m src.data_processing` gibt diese Zahlen aus (ebenso das Notebook 02); vergleichen Sie sie mit Ihrem Download. Nutzungsbedingungen: [Datenrichtlinien von Inside Airbnb](https://insideairbnb.com/data-policies/).
+
+| Schritt | Inserate |
+|---|---:|
+| Inserate in Madrid (roh) | 23.109 |
+| Ganze Wohnungen | 16.182 |
+| Bis zu 2 Gäste und höchstens 1 Schlafzimmer | 4.716 |
+| Mit Preis | 3.864 |
+| Preis für einen Aufenthalt von bis zu 14 Nächten | 2.879 |
+| Preis zwischen 20 und 300 EUR | 2.674 |
+| Nach Entfernen doppelter IDs | 2.674 |
+| Mindestens 1 Bewertung im letzten Jahr | 2.437 |
+| Bewertung 4,0 oder höher | 2.368 |
+| Innerhalb von 1,3 km um die Puerta del Sol (final) | 1.209 |
 
 Die Koordinaten der Metrostationen stammen von OpenStreetMap-Mitwirkenden (ODbL), geladen über die Overpass-API:
 

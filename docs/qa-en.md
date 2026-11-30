@@ -26,7 +26,7 @@ Study notes for the presentation. Every number comes from the project files (`mo
 **A new host has no market knowledge, and a wrong price costs either bookings (too high) or income (too low).** The tool gives a reference before publishing.
 
 **2. Where does the data come from, and can you use it?**
-Inside Airbnb, Madrid, collected 17 September 2026, licence CC BY 4.0. I credit the source and I do not republish the data, so `data/` is not in the repo and the README explains how to download it.
+Inside Airbnb, Madrid, snapshot dated 17 September 2026, licence CC BY 4.0. I credit the source and I do not republish the data, so `data/` is not in the repo and the README explains how to download it.
 
 **3. Why only 1,209 of 23,109 listings?**
 **I kept only the population the tool is for:** entire homes for up to 2 guests and at most 1 bedroom, active (a review in the last year), rated 4 stars or more, within 1.3 km of Puerta del Sol, with a valid price quote of up to 14 nights.
@@ -81,7 +81,7 @@ It overestimates cheap listings and underestimates expensive ones (Spearman 0.85
 **No, that is an association, not a cause.** They are probably signals of a better or renovated building. Adding one will not necessarily raise your price, and the demo says so.
 
 **19. Does the result hold if you change the selection?**
-I checked listings rated 4.5 or higher: same conclusion, every model beats the baseline. On exact coordinates, which the demo cannot use, the CV error only moved between 36.1 and 36.4 EUR.
+**The conclusion holds, but the best model changes.** With a stricter filter (rating 4.5 or higher, 1,032 listings) every model still beats the baseline on cross-validation (39.9 EUR), but the best model becomes the random forest (35.9 EUR), another sign that the models are tied. On that table's test set, KNN is level with the baseline (36.4 against 36.3 EUR).
 
 ## About the demo, scope and ethics
 
@@ -89,7 +89,7 @@ I checked listings rated 4.5 or higher: same conclusion, every model beats the b
 **Because the tool only gives a price where it has evidence.** It covers six central neighbourhoods; outside them it would be guessing.
 
 **21. Why not use coordinates, reviews or photos?**
-A new host has no reviews, and the demo only knows the neighbourhood, not the exact address. Photos are not used because I did not fetch them: they belong to the hosts and Airbnb's terms do not allow automated access. Photos are a possible next step, only with permission.
+A new host has no reviews, and the demo only knows the neighbourhood, not the exact address. Photos are not used because I did not fetch them: they belong to the hosts and Airbnb's terms do not allow automated access. Photos are a possible next step, only with permission. Replacing exact coordinates, distances and density with neighbourhood-level location raised the random forest's cross-validation error by only about 0.3 EUR (36.07 to 36.38; noise about 2.2 EUR).
 
 **22. Is there an ethical or fairness risk?**
 I decided not to rate neighbourhoods by who lives there: that would be profiling by origin and is not a valid measure of safety or quality. The model uses only listing characteristics, no personal data. The model card lists out-of-scope uses, such as automatic pricing without a person checking.

@@ -157,6 +157,14 @@ section p { color: var(--soft); }
 
 
 
+/* data reference tables */
+table.ref { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: .92rem; }
+table.ref caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+table.ref td { padding: 9px 12px 9px 0; border-top: 1px solid var(--line); vertical-align: top; color: var(--soft); }
+table.ref tr:last-child td { border-bottom: 1px solid var(--line); }
+table.ref td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); padding-right: 0; white-space: nowrap; }
+table.ref tr:last-child td.num { color: var(--red); }
+
 /* decisions */
 .decisions { display: grid; gap: 12px; margin-top: 22px; }
 @media (min-width: 640px) { .decisions { grid-template-columns: 1fr 1fr; } }

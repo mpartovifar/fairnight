@@ -26,7 +26,7 @@ Notas de estudio para la presentación. Todas las cifras salen de los archivos d
 **Un anfitrión nuevo no conoce el mercado, y un precio equivocado cuesta reservas (si es alto) o ingresos (si es bajo).** La herramienta le da una referencia antes de publicar.
 
 **2. ¿De dónde salen los datos y puedes usarlos?**
-De Inside Airbnb, Madrid, recogidos el 17 de septiembre de 2026, licencia CC BY 4.0. Cito la fuente y no republico los datos, así que `data/` no está en el repositorio y el README explica cómo descargarlos.
+De Inside Airbnb, Madrid, captura fechada el 17 de septiembre de 2026, licencia CC BY 4.0. Cito la fuente y no republico los datos, así que `data/` no está en el repositorio y el README explica cómo descargarlos.
 
 **3. ¿Por qué solo 1.209 de 23.109 anuncios?**
 **Me quedé solo con la población para la que sirve la herramienta:** viviendas enteras para hasta 2 huéspedes y como máximo 1 dormitorio, activas (una reseña en el último año), con valoración de 4 estrellas o más, a menos de 1,3 km de la Puerta del Sol y con un precio cotizado de hasta 14 noches.
@@ -81,7 +81,7 @@ Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el e
 **No, es una asociación, no una causa.** Probablemente señalan un edificio mejor o reformado. Añadir uno no tiene por qué subir tu precio, y la demo lo avisa.
 
 **19. ¿El resultado se mantiene si cambias la selección?**
-Comprobé los anuncios con valoración 4,5 o más: misma conclusión, todos los modelos superan la referencia. Con las coordenadas exactas, que la demo no puede usar, el error de CV solo se movió entre 36,1 y 36,4 EUR.
+**La conclusión se mantiene, pero cambia el mejor modelo.** Con un filtro más estricto (valoración de 4,5 o más, 1.032 anuncios) todos los modelos siguen superando a la referencia en validación cruzada (39,9 EUR), pero el mejor modelo pasa a ser el random forest (35,9 EUR), otra señal de que los modelos están empatados. En el test de esa tabla, KNN queda a la par de la referencia (36,4 frente a 36,3 EUR).
 
 ## Sobre la demo, el alcance y la ética
 
@@ -89,7 +89,7 @@ Comprobé los anuncios con valoración 4,5 o más: misma conclusión, todos los 
 **Porque la herramienta solo da un precio donde tiene evidencia.** Cubre seis barrios del centro; fuera de ellos estaría adivinando.
 
 **21. ¿Por qué no usas coordenadas, reseñas ni fotos?**
-Un anfitrión nuevo no tiene reseñas, y la demo solo conoce el barrio, no la dirección exacta. No uso fotos porque no las descargué: pertenecen a los anfitriones y las condiciones de Airbnb no permiten el acceso automatizado. Las fotos son un posible paso futuro, solo con permiso.
+Un anfitrión nuevo no tiene reseñas, y la demo solo conoce el barrio, no la dirección exacta. No uso fotos porque no las descargué: pertenecen a los anfitriones y las condiciones de Airbnb no permiten el acceso automatizado. Las fotos son un posible paso futuro, solo con permiso. Sustituir las coordenadas exactas, las distancias y la densidad por la ubicación a nivel de barrio subió el error de validación cruzada del random forest solo unos 0,3 EUR (de 36,07 a 36,38; ruido de unos 2,2 EUR).
 
 **22. ¿Hay riesgo ético o de equidad?**
 Decidí no valorar los barrios según quién vive en ellos: sería perfilar por origen y no es una medida válida de seguridad ni de calidad. El modelo usa solo características del anuncio, sin datos personales. La ficha del modelo enumera los usos fuera de alcance, como fijar precios automáticamente sin que una persona lo revise.
