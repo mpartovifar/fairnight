@@ -103,8 +103,6 @@
   "dl_code": "Quellcode",
   "dl_code_d": "Repository auf GitHub",
 
-  "nav_qa": "F&amp;A",
-  "qa_intro": "Antworten auf Fragen zu den Daten, zur Methode und zu den Ergebnissen.",
   "problem_p3": "Der Umfang ist bewusst eng: ein Wohnungstyp in einem Gebiet, damit die Inserate vergleichbar sind. Die Trainingsinserate sind aktiv und gut bewertet, das Modell lernt also von Preisen, die funktionieren, und nicht von leeren oder vernachlässigten Inseraten.",
   "glance_title": "Auf einen Blick",
   "glance_data_t": "Daten",
@@ -119,7 +117,7 @@
   "glance_lim_v": "Nur Zentrum von Madrid, eine Momentaufnahme vom September 2026, angezeigte Preise. Die Ausgabe ist ein sinnvoller Bereich, kein genauer Preis.",
 
   "nav_decisions": "Entscheidungen",
-  "decisions_intro": "Die wichtigsten Entscheidungen vor dem Modell, jeweils mit Begründung. Mehr Details stehen in den Fragen und Antworten.",
+  "decisions_intro": "Die wichtigsten Entscheidungen vor dem Modell, jeweils mit Begründung. Jede wird in dem Abschnitt erklärt, in dem sie gilt.",
   "dec1_l": "Umfang",
   "dec1_t": "Ein Wohnungstyp, ein Gebiet",
   "dec1_d": "Vergleichbare Inserate: aktiv, ab 4 Sternen, nahe Puerta del Sol.",
@@ -148,9 +146,9 @@
   "problem_q_a": "Nein. Es schätzt, was vergleichbare aktive, gut bewertete Inserate in den Daten verlangten (angezeigte Preise, September 2026). Die Daten enthalten weder Buchungen noch Einnahmen, das Modell kann also nicht sagen, welcher Preis den Kalender füllt oder am meisten einbringt. Es ist eine Referenz, keine Garantie.",
 
   "data_q1_q": "Warum wurde dieser Umfang gewählt?",
-  "data_q1_a": "Er entspricht dem untersuchten Fall: eine kleine Wohnung für neue Gastgebende im Zentrum von Madrid, damit die Inserate vergleichbar sind. Eine Bewertung im letzten Jahr und mindestens 4 Sterne sorgen dafür, dass das Modell von Preisen lernt, die funktionieren, nicht von leeren oder vernachlässigten Inseraten. Die Folge: Es beschreibt, was aktive, gut bewertete Inserate verlangen, nicht was ein schlechtes verlangen könnte.",
+  "data_q1_a": "Von den 23.109 Inseraten in Madrid bleiben nach der Filterung 1.209 übrig. Er entspricht dem untersuchten Fall: eine kleine Wohnung für neue Gastgebende im Zentrum von Madrid, damit die Inserate vergleichbar sind. Eine Bewertung im letzten Jahr und mindestens 4 Sterne sorgen dafür, dass das Modell von Preisen lernt, die funktionieren, nicht von leeren oder vernachlässigten Inseraten. Die Folge: Es beschreibt, was aktive, gut bewertete Inserate verlangen, nicht was ein schlechtes verlangen könnte.",
   "data_q2_q": "Warum werden Bewertungen, Gastgeber-Historie und exakte Koordinaten nicht genutzt?",
-  "data_q2_a": "Neue Gastgebende haben weder Bewertungen noch Historie, ein Modell, das sich darauf stützt, wäre für sie nicht nutzbar. Bewertungen wählen nur aus, welche Inserate behalten werden; sie sind nie Merkmale. Die Demo fragt nach dem Viertel, nicht nach der genauen Adresse, und ohne Koordinaten bewegte sich der Kreuzvalidierungsfehler nur zwischen 36,1 und 36,4 EUR.",
+  "data_q2_a": "Neue Gastgebende haben weder Bewertungen noch Historie, ein Modell, das sich darauf stützt, wäre für sie nicht nutzbar. Bewertungen wählen nur aus, welche Inserate behalten werden; sie sind nie Merkmale. Die Demo fragt nach dem Viertel, nicht nach der genauen Adresse, und ohne Koordinaten bewegte sich der Kreuzvalidierungsfehler nur zwischen 36,1 und 36,4 EUR. Fotos werden ebenfalls nicht genutzt: Sie wurden nicht abgerufen, weil sie den Gastgebenden gehören und die Bedingungen der Plattform keinen automatisierten Zugriff erlauben.",
 
   "method_q1_q": "Warum wurden sechs Modelle verwendet?",
   "method_q1_a": "Sie decken verschiedene Familien ab, um zu prüfen, ob das Ergebnis vom Modelltyp abhängt: linear (Ridge), abstandsbasiert (KNN), Wälder (Random Forest) und Boosting (Gradient Boosting, XGBoost, LightGBM). Sie sind statistisch gleichauf, was nahelegt, dass das Signal in den Daten und nicht die Modellwahl die Genauigkeit begrenzt.",

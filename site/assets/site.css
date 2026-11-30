@@ -157,13 +157,9 @@ section p { color: var(--soft); }
 .glance-qa { margin-top: 12px; border-top: 1px solid var(--line); }
 .glance-qa details.qa p { color: var(--soft); }
 
-#problem details.qa { margin-top: 26px; border-top: 1px solid var(--line); }
-#data details.qa { margin-top: 14px; border-top: 1px solid var(--line); }
-#data details.qa + p { margin-top: 18px; }
-#method details.qa { margin-top: 14px; border-top: 1px solid var(--line); }
-#method .steps + details.qa { margin-top: 0; }
-#method details.qa + p { margin-top: 18px; }
-#drivers details.qa { margin-top: 22px; border-top: 1px solid var(--line); }
+
+#content :not(details) + details.qa { margin-top: 20px; border-top: 1px solid var(--line); }
+#content details.qa + :not(details) { margin-top: 20px; }
 
 /* decisions */
 .decisions { display: grid; gap: 12px; margin-top: 22px; }

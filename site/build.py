@@ -111,31 +111,24 @@ def inline(text):
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
 
 
-def qa_html(lang):
-    """Render docs/qa-<lang>.md as grouped <details> items (only the numbered questions)."""
+def qa_items(lang):
+    """Parse docs/qa-<lang>.md into {"qa_<n>": <details html>} for the numbered questions."""
     lines = (ROOT / "docs" / f"qa-{lang}.md").read_text(encoding="utf-8").splitlines()
-    groups, current, question = [], None, None
+    items, number = {}, None
     for line in lines:
         if line.startswith("## "):
-            current = {"title": line[3:].strip(), "items": []}
-            groups.append(current)
-            question = None
-        elif current is not None and (m := re.match(r"^\*\*\d+\.\s+(.+?)\*\*\s*$", line)):
-            question = {"q": m.group(1), "a": []}
-            current["items"].append(question)
-        elif question is not None and line.strip():
-            question["a"].append(line.strip())
-    out = []
-    for g in groups:
-        if not g["items"]:
-            continue  # e.g. the "numbers to know" table: study aid, not shown on the site
-        out.append(f'      <h3 class="group">{inline(g["title"])}</h3>')
-        for it in g["items"]:
-            out.append(
-                f'      <details class="qa"><summary>{inline(it["q"])}</summary>'
-                f'<p>{inline(" ".join(it["a"]))}</p></details>'
-            )
-    return "\n".join(out)
+            number = None
+        elif m := re.match(r"^\*\*(\d+)\.\s+(.+?)\*\*\s*$", line):
+            number = int(m.group(1))
+            items[number] = {"q": m.group(2), "a": []}
+        elif number is not None and line.strip():
+            items[number]["a"].append(line.strip())
+    return {
+        f"qa_{n}": (
+            f'<details class="qa"><summary>{inline(it["q"])}</summary><p>{inline(" ".join(it["a"]))}</p></details>'
+        )
+        for n, it in items.items()
+    }
 
 
 def copy_downloads():
@@ -188,7 +181,7 @@ def build():
             n_raw=thousands(23109, lang), n_used=thousands(1209, lang), n_features="19",
             big_lgbm=num(33.2, lang), big_base=num(36.2, lang),
             results_bars=bars(MODELS, lang, t, vmax=40), drivers_bars=bars(DRIVERS, lang, t, vmax=3.4),
-            demo_ranges=ranges(lang, t), downloads=downloads(lang, t, base), qa_html=qa_html(lang),
+            demo_ranges=ranges(lang, t), downloads=downloads(lang, t, base), **qa_items(lang),
         )
         html = fill(template, ctx)
         out = SITE / page_path(lang)
