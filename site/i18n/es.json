@@ -1,7 +1,7 @@
 {
   "_note": "Texto en español. Los valores son HTML (usa &amp; para &).",
   "lang_name": "Español",
-  "meta_title": "Ayudante de precio por noche en Madrid",
+  "meta_title": "Modelo de precio por noche en Madrid",
   "meta_description": "Un proyecto de machine learning que sugiere un precio por noche y un rango habitual para un apartamento pequeño del centro de Madrid.",
   "skip": "Saltar al contenido",
   "nav_label": "Principal",
@@ -76,7 +76,7 @@
   "demo_range": "rango {a}–{b} EUR",
   "demo_none": "Sin precio: fuera de la zona cubierta",
   "demo_note": "Asociaciones en anuncios pasados, no una promesa de que un servicio extra suba el precio.",
-  "demo_open": "Abrir la demo en directo",
+  "demo_open": "Aplicación de demostración (Streamlit)",
   "demo_run": "Ejecútala desde la raíz del repositorio:",
 
   "limits_title": "Límites actuales",

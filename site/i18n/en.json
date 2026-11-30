@@ -1,7 +1,7 @@
 {
   "_note": "English source text. Values are HTML (use &amp; for &).",
   "lang_name": "English",
-  "meta_title": "Madrid nightly price helper",
+  "meta_title": "Madrid nightly price model",
   "meta_description": "A machine learning project that suggests a nightly price and a typical range for a small apartment in central Madrid.",
   "skip": "Skip to content",
   "nav_label": "Main",
@@ -76,7 +76,7 @@
   "demo_range": "range {a}–{b} EUR",
   "demo_none": "No price: outside the covered area",
   "demo_note": "Associations in past listings, not a promise that an extra amenity raises the price.",
-  "demo_open": "Open the live demo",
+  "demo_open": "Demo app (Streamlit)",
   "demo_run": "Run it from the repository root:",
 
   "limits_title": "Current limits",

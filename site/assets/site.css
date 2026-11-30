@@ -145,13 +145,6 @@ section p { color: var(--soft); }
 
 .code { margin: 8px 0 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); overflow-x: auto; font-family: var(--mono); font-size: .9rem; }
 
-/* demo link button */
-.cta { margin-top: 22px; }
-section p.cta { color: inherit; }
-.btn { display: inline-block; padding: 12px 22px; background: var(--red); color: var(--on-red); font-weight: 600; text-decoration: none; border-radius: 6px; }
-.btn:hover { filter: brightness(1.12); }
-.btn::after { content: " \2192"; }
-
 /* lists */
 .plain { list-style: none; padding: 0; display: grid; gap: 10px; }
 .plain li { position: relative; padding-left: 22px; color: var(--soft); }
