@@ -104,7 +104,9 @@
       </ul>
       <p>Öffentliche Inserate für Madrid von Inside Airbnb, erhoben am 17. September 2026 (CC BY 4.0). Die Standorte der Metrostationen stammen von OpenStreetMap.</p>
       <p>Die Inserate wurden auf ganze Wohnungen für bis zu 2 Gäste und höchstens 1 Schlafzimmer gefiltert, aktiv im letzten Jahr, mit mindestens 4 Sternen und innerhalb von 1,3 km um die Puerta del Sol.</p>
+      <details class="qa"><summary>Warum wurde dieser Umfang gewählt?</summary><p>Er entspricht dem untersuchten Fall: eine kleine Wohnung für neue Gastgebende im Zentrum von Madrid, damit die Inserate vergleichbar sind. Eine Bewertung im letzten Jahr und mindestens 4 Sterne sorgen dafür, dass das Modell von Preisen lernt, die funktionieren, nicht von leeren oder vernachlässigten Inseraten. Die Folge: Es beschreibt, was aktive, gut bewertete Inserate verlangen, nicht was ein schlechtes verlangen könnte.</p></details>
       <p>Das Modell nutzt 19 Merkmale, die Neue kennen: Viertel, Gebietsbewertung, Größe, Mindestaufenthalt, Objekttyp und 10 Ausstattungsmerkmale. Bewertungen, Gastgeber-Historie und exakte Koordinaten werden nicht verwendet.</p>
+      <details class="qa"><summary>Warum werden Bewertungen, Gastgeber-Historie und exakte Koordinaten nicht genutzt?</summary><p>Neue Gastgebende haben weder Bewertungen noch Historie, ein Modell, das sich darauf stützt, wäre für sie nicht nutzbar. Bewertungen wählen nur aus, welche Inserate behalten werden; sie sind nie Merkmale. Die Demo fragt nach dem Viertel, nicht nach der genauen Adresse, und ohne Koordinaten bewegte sich der Kreuzvalidierungsfehler nur zwischen 36,1 und 36,4 EUR.</p></details>
       <h3 class="group">So werden die 1.209 Inserate genutzt</h3>
       <div class="split" role="img" aria-label="967 Training / 242 Test">
         <div class="split-train" style="flex: 967">967 Training</div>

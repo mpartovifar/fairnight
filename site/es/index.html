@@ -104,7 +104,9 @@
       </ul>
       <p>Anuncios públicos de Madrid de Inside Airbnb, recogidos el 17 de septiembre de 2026 (CC BY 4.0). Las ubicaciones de las estaciones de metro vienen de OpenStreetMap.</p>
       <p>Los anuncios se filtraron a viviendas enteras para hasta 2 huéspedes y como máximo 1 dormitorio, activas en el último año, con valoración de 4 estrellas o más y a menos de 1,3 km de la Puerta del Sol.</p>
+      <details class="qa"><summary>¿Por qué se eligió este alcance?</summary><p>Corresponde al caso estudiado: un apartamento pequeño para un anfitrión nuevo en el centro de Madrid, de modo que los anuncios sean comparables. Exigir una reseña en el último año y 4 estrellas o más hace que el modelo aprenda de precios que funcionan, no de anuncios vacíos o descuidados. La consecuencia es que describe lo que cobran anuncios activos y bien valorados, no lo que podría cobrar uno malo.</p></details>
       <p>El modelo usa 19 variables que conoce un anfitrión nuevo: barrio, valoración de la zona, tamaño, noches mínimas, tipo de propiedad y 10 servicios. No se usan reseñas, historial del anfitrión ni coordenadas exactas.</p>
+      <details class="qa"><summary>¿Por qué no se usan reseñas, historial del anfitrión ni coordenadas exactas?</summary><p>Un anfitrión nuevo no tiene reseñas ni historial, así que un modelo que dependiera de ellos no le serviría. Las reseñas solo seleccionan qué anuncios se conservan; nunca son variables. La demo pide el barrio, no la dirección exacta, y quitar las coordenadas movió el error de validación cruzada solo entre 36,1 y 36,4 EUR.</p></details>
       <h3 class="group">Cómo se usan los 1.209 anuncios</h3>
       <div class="split" role="img" aria-label="967 entrenamiento / 242 test">
         <div class="split-train" style="flex: 967">967 entrenamiento</div>

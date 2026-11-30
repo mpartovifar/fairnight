@@ -147,5 +147,10 @@
   "problem_q_q": "Does the model give the best price?",
   "problem_q_a": "No. It estimates what comparable active, well-rated listings charged in the data (quoted prices, September 2026). The data has no bookings or income, so the model cannot say which price fills the calendar or earns the most. It is a reference, not a guarantee.",
 
+  "data_q1_q": "Why was this scope selected?",
+  "data_q1_a": "It matches the case studied: a small apartment for a first-time host in central Madrid, so the listings are comparable. Requiring a review in the last year and 4 stars or more means the model learns from prices that work, not from empty or neglected listings. The consequence is that it describes what active, well-rated listings charge, not what a poor listing could charge.",
+  "data_q2_q": "Why are reviews, host history and exact coordinates not used?",
+  "data_q2_a": "A new host has no reviews or host history, so a model that relied on them could not be used by that person. Reviews only select which listings are kept; they are never features. The demo asks for the neighbourhood, not the exact address, and leaving out coordinates changed the cross-validation error only between 36.1 and 36.4 EUR.",
+
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }
