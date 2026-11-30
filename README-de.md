@@ -95,7 +95,8 @@ Die Tests verwenden kleine synthetische Daten (die echten Daten liegen nicht im 
 - `scripts/`: Hilfsskripte (Changelog-Generator)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, Ergebnisse der Kreuzvalidierung und des Tests
 - `app-streamlit/`: die Demo-App und ihre `requirements.txt`
-- `docs/`: Business- und Technik-Präsentationen auf Deutsch, Englisch und Spanisch (`business-deck-<Sprache>.pptx`, `technical-deck-<Sprache>.pptx`) und einen Business-Bericht ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
+- `docs/`: eine Präsentation (Business und Technik) auf Deutsch, Englisch und Spanisch (`presentation-<Sprache>.pptx`) und einen Business-Bericht ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
+- `site/`: einseitige Website auf Deutsch, Englisch und Spanisch mit dem ganzen Projekt (`python site/build.py` erzeugt sie neu; `site/index.html` öffnen)
 - `docs/tech-stack.md`: die verwendeten Werkzeuge und Bibliotheken (auf Englisch)
 
 ## Zitieren

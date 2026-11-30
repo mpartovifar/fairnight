@@ -2,7 +2,7 @@
 
 [English](report-en.md) | [Español](report-es.md) | **Deutsch**
 
-*Eine Zusammenfassung für den Geschäftsbereich. Die technischen Details stehen in der Technik-Präsentation und in den Notebooks.*
+*Eine Zusammenfassung für den Geschäftsbereich. Die technischen Details stehen in den technischen Folien der Präsentation und in den Notebooks.*
 
 ## Zusammenfassung
 
@@ -106,5 +106,5 @@ Die Ablehnung im dritten Fall ist gewollt. Das Werkzeug nennt nur dort einen Pre
 ## Wo es mehr gibt
 
 - `README-de.md`: wie das Projekt und die Demo ausgeführt werden.
-- `docs/`: Business- und Technik-Präsentationen in drei Sprachen.
+- `docs/`: eine Präsentation (Business und Technik) in drei Sprachen.
 - `notebooks/`: Datenquellen, explorative Analyse sowie Training und Auswertung, mit allen Zahlen hinter diesem Bericht.

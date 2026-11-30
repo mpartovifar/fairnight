@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+  <title>Madrid Nachtpreis-Helfer</title>
+  <meta name="description" content="Ein Machine-Learning-Projekt, das einen Preis pro Nacht und eine typische Spanne für eine kleine Wohnung im Zentrum von Madrid vorschlägt.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Madrid Nachtpreis-Helfer">
+  <meta property="og:description" content="Ein Machine-Learning-Projekt, das einen Preis pro Nacht und eine typische Spanne für eine kleine Wohnung im Zentrum von Madrid vorschlägt.">
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="alternate" hreflang="es" href="../es/index.html">
+  <link rel="alternate" hreflang="de" href="../de/index.html">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="skip" href="#content">Zum Inhalt springen</a>
+
+<div class="tools">
+  <details class="lang">
+    <summary class="lang-toggle" aria-label="Sprache" title="Sprache">DE</summary>
+    <ul class="lang-menu">
+      <li><a href="../index.html" hreflang="en" lang="en">English</a></li>
+      <li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li>
+      <li><a href="../de/index.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+    </ul>
+  </details>
+  <button class="theme-toggle" type="button" data-dark="Zum dunklen Design wechseln" data-light="Zum hellen Design wechseln" aria-label="Zum dunklen Design wechseln" title="Zum dunklen Design wechseln">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="site" href="#top">Madrid Nachtpreis-Helfer</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#problem">Problem</a>
+      <a href="#data">Daten</a>
+      <a href="#method">Methode</a>
+      <a href="#results">Ergebnisse</a>
+      <a href="#drivers">Einflüsse</a>
+      <a href="#demo">Demo</a>
+      <a href="#limits">Grenzen</a>
+      <a href="#downloads">Downloads</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="tick" aria-hidden="true"></span>
+      <h1 class="headline">Welchen Preis pro Nacht sollten neue Gastgebende verlangen?</h1>
+      <p class="tagline">Ein Modell, das einen Preis und eine typische Spanne für eine kleine Wohnung im Zentrum von Madrid vorschlägt, etwa 20 Gehminuten von der Puerta del Sol.</p>
+      <p class="tz"><span class="tz-dot" aria-hidden="true"></span><span>Individuelles Machine-Learning-Projekt · Madrid, Spanien</span></p>
+      <p class="cta"><a class="btn" href="https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/" rel="noopener" target="_blank">Live-Demo öffnen</a></p>
+    </div>
+  </section>
+
+  <div id="content" class="wrap">
+
+    <!-- 1. PROBLEM -->
+    <section id="problem">
+      <h2>Problem</h2>
+      <p>Wer zum ersten Mal eine Wohnung vermietet, hat keine Marktreferenz. Ein Preis nach Gefühl kann zu hoch sein, dann bleibt der Kalender leer, oder zu niedrig, dann gehen Einnahmen verloren.</p>
+      <p>Das Projekt sagt einen Preis pro Nacht aus den Merkmalen der Wohnung voraus und gibt eine typische Spanne darum an.</p>
+      <div class="track" role="img" aria-label="Zu niedrig / Vorhergesagter Preis / Zu hoch">
+        <div class="seg seg-side"><b>Zu niedrig</b><span>Entgangene Einnahmen</span></div>
+        <div class="seg seg-mid"><b>Vorhergesagter Preis</b><span>Aus den Daten geschätzt</span></div>
+        <div class="seg seg-side"><b>Zu hoch</b><span>Leerer Kalender</span></div>
+      </div>
+    </section>
+
+    <!-- 2. DATA -->
+    <section id="data">
+      <h2>Daten</h2>
+      <ul class="stats">
+        <li><b>23.109</b><span>Inserate in Madrid</span></li>
+        <li class="hot"><b>1.209</b><span>Inserate nach der Filterung</span></li>
+        <li><b>19</b><span>Merkmale</span></li>
+      </ul>
+      <p>Öffentliche Inserate für Madrid von Inside Airbnb, erhoben am 17. September 2026 (CC BY 4.0). Die Standorte der Metrostationen stammen von OpenStreetMap.</p>
+      <p>Die Inserate wurden auf ganze Wohnungen für bis zu 2 Gäste und höchstens 1 Schlafzimmer gefiltert, aktiv im letzten Jahr, mit mindestens 4 Sternen und innerhalb von 1,3 km um die Puerta del Sol.</p>
+      <p>Das Modell nutzt 19 Merkmale, die Neue kennen: Viertel, Gebietsbewertung, Größe, Mindestaufenthalt, Objekttyp und 10 Ausstattungsmerkmale. Bewertungen, Gastgeber-Historie und exakte Koordinaten werden nicht verwendet.</p>
+      <h3 class="group">So werden die 1.209 Inserate genutzt</h3>
+      <div class="split" role="img" aria-label="967 Training / 242 Test">
+        <div class="split-train" style="flex: 967">967 Training</div>
+        <div class="split-test" style="flex: 242">242 Test</div>
+      </div>
+    </section>
+
+    <!-- 3. METHOD -->
+    <section id="method">
+      <h2>Methode</h2>
+      <p>Sechs Modelle und eine Referenz wurden verglichen. Die Referenz sagt den Median des Viertels voraus.</p>
+      <ol class="steps">
+        <li><h4>Zuerst teilen</h4><p>80 % zum Lernen, 20 % bis zum Schluss zurückgehalten.</p></li>
+        <li><h4>Pipeline und 5-fach-CV</h4><p>Die gesamte Vorverarbeitung läuft in jedem Fold, es entsteht kein Datenleck.</p></li>
+        <li><h4>Sechs Modelle und eine Referenz</h4><p>Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM, jeweils mit Parametersuche.</p></li>
+        <li><h4>Test nur einmal</h4><p>LightGBM wurde per Kreuzvalidierung gewählt, bevor der Test genutzt wurde.</p></li>
+      </ol>
+      <p>KMeans diente als unüberwachter Teil (k = 2, Silhouette 0,19): die Segmente sind schwach. Die Kennzahl ist der mittlere absolute Fehler (MAE) in Euro pro Nacht.</p>
+    </section>
+
+    <!-- 4. RESULTS -->
+    <section id="results">
+      <h2>Ergebnisse</h2>
+      <p>Mittlerer absoluter Fehler bei 242 Inseraten, die weder für das Training noch für die Modellwahl genutzt wurden. Kleiner ist besser.</p>
+      <div class="bars">
+        <div class="bar "><span class="bar-label">XGBoost</span><span class="bar-track"><span class="bar-fill" style="width:50.6%"></span><span class="bar-val">32,7</span></span></div>
+        <div class="bar "><span class="bar-label">Random Forest</span><span class="bar-track"><span class="bar-fill" style="width:51.2%"></span><span class="bar-val">33,0</span></span></div>
+        <div class="bar "><span class="bar-label">Gradient Boosting</span><span class="bar-track"><span class="bar-fill" style="width:51.4%"></span><span class="bar-val">33,2</span></span></div>
+        <div class="bar red"><span class="bar-label">LightGBM</span><span class="bar-track"><span class="bar-fill" style="width:51.5%"></span><span class="bar-val">33,2</span></span></div>
+        <div class="bar "><span class="bar-label">Ridge</span><span class="bar-track"><span class="bar-fill" style="width:52.6%"></span><span class="bar-val">34,0</span></span></div>
+        <div class="bar "><span class="bar-label">KNN</span><span class="bar-track"><span class="bar-fill" style="width:55.2%"></span><span class="bar-val">35,6</span></span></div>
+        <div class="bar ink"><span class="bar-label">Referenz</span><span class="bar-track"><span class="bar-fill" style="width:56.1%"></span><span class="bar-val">36,2</span></span></div>
+      </div>
+      <ul class="stats">
+        <li class="hot"><b>33,2</b><span>Fehler LightGBM, EUR pro Nacht</span></li>
+        <li><b>36,2</b><span>Referenz: Median des Viertels</span></li>
+      </ul>
+      <p>LightGBM: 33,2 EUR (95-%-KI 30,0–36,8). Referenz: 36,2 EUR (95-%-KI 32,8–40,1). Der Unterschied beträgt 3,0 EUR (8,4 %), gepaarter Wilcoxon p = 0,008. R² liegt bei etwa 0,13.</p>
+      <p>Die sechs Modelle sind statistisch gleichauf: ihre Kreuzvalidierungsintervalle überlappen sich. XGBoost hat den niedrigsten Testfehler (32,7 EUR), aber LightGBM wurde per Kreuzvalidierung gewählt, bevor der Test genutzt wurde.</p>
+    </section>
+
+    <!-- 5. DRIVERS -->
+    <section id="drivers">
+      <h2>Einflüsse</h2>
+      <p>Permutationswichtigkeit im Test: um wie viel der Fehler (in EUR) wächst, wenn ein Merkmal durchmischt wird.</p>
+      <div class="bars">
+        <div class="bar red"><span class="bar-label">Geschirrspüler</span><span class="bar-track"><span class="bar-fill" style="width:50.1%"></span><span class="bar-val">2,8</span></span></div>
+        <div class="bar red"><span class="bar-label">Aufzug</span><span class="bar-track"><span class="bar-fill" style="width:35.9%"></span><span class="bar-val">2,0</span></span></div>
+        <div class="bar "><span class="bar-label">Mindestaufenthalt</span><span class="bar-track"><span class="bar-fill" style="width:21.2%"></span><span class="bar-val">1,2</span></span></div>
+        <div class="bar "><span class="bar-label">Gebietsbewertung</span><span class="bar-track"><span class="bar-fill" style="width:18.8%"></span><span class="bar-val">1,0</span></span></div>
+        <div class="bar "><span class="bar-label">Schlafzimmer</span><span class="bar-track"><span class="bar-fill" style="width:12.6%"></span><span class="bar-val">0,7</span></span></div>
+      </div>
+      <p class="note">Das sind Zusammenhänge, keine Ursachen. Geschirrspüler oder Aufzug deuten vermutlich auf ein besseres Gebäude hin.</p>
+    </section>
+
+    <!-- 6. DEMO -->
+    <section id="demo">
+      <h2>Demo</h2>
+      <p>Eine Streamlit-App auf Deutsch, Englisch und Spanisch. Außerhalb der sechs abgedeckten Viertel gibt sie keinen Preis aus.</p>
+      <p class="cta"><a class="btn" href="https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/" rel="noopener" target="_blank">Live-Demo öffnen</a></p>
+      <div class="ranges">
+        <div class="range"><span class="range-label">Studio in Embajadores, WLAN, Küche</span><span class="range-plot"><span class="range-line"></span><span class="range-bar" style="left:7.9%;width:62.1%"></span><span class="range-dot" style="left:35.8%"></span><span class="range-price" style="left:35.8%">148 EUR</span><span class="range-cap" style="left:38.9%">Spanne 95–213 EUR</span></span></div>
+        <div class="range"><span class="range-label">+ Geschirrspüler und Aufzug</span><span class="range-plot"><span class="range-line"></span><span class="range-bar" style="left:31.6%;width:61.6%"></span><span class="range-dot" style="left:58.9%"></span><span class="range-price" style="left:58.9%">192 EUR</span><span class="range-cap" style="left:62.4%">Spanne 140–257 EUR</span></span></div>
+        <div class="range"><span class="range-label">Anderswo in Madrid</span><span class="range-none">Kein Preis: außerhalb des abgedeckten Gebiets</span></div>
+      </div>
+      <p class="note">Zusammenhänge in früheren Inseraten, kein Versprechen, dass eine zusätzliche Ausstattung den Preis erhöht.</p>
+      <p>Aus dem Stammverzeichnis des Repositorys starten:</p>
+      <pre class="code"><code>streamlit run app-streamlit/app.py</code></pre>
+    </section>
+
+    <!-- 7. LIMITS -->
+    <section id="limits">
+      <h2>Grenzen</h2>
+      <h3 class="group first">Aktuelle Grenzen</h3>
+      <ul class="plain">
+        <li>R² liegt bei etwa 0,13: bescheidene Genauigkeit.</li>
+        <li>Die typische 80-%-Spanne ist etwa 118 EUR breit und deckte 85 % der Testinserate ab.</li>
+        <li>Nur Zentrum von Madrid, eine Momentaufnahme (September 2026), angezeigte Preise.</li>
+        <li>Günstige Inserate werden überschätzt, teure unterschätzt.</li>
+      </ul>
+      <h3 class="group">Nächste Schritte</h3>
+      <ul class="plain">
+        <li>Andere Städte und Bezirke.</li>
+        <li>Daten jedes Quartal aktualisieren.</li>
+        <li>Qualitätssignale wie Ausstattung und Inseratstext; Auslastung vorhersagen.</li>
+      </ul>
+    </section>
+
+    <!-- 8. DOWNLOADS -->
+    <section id="downloads">
+      <h2>Downloads</h2>
+      <p>Alles, was hinter dieser Seite steht.</p>
+      <ul class="downloads">
+        <li class="dl"><div><h4>Präsentation</h4><p>Folien mit Sprechernotizen (.pptx)</p></div><div class="dl-links"><a href="../downloads/presentation-en.pptx">EN</a><a href="../downloads/presentation-es.pptx">ES</a><a href="../downloads/presentation-de.pptx">DE</a></div></li>
+        <li class="dl"><div><h4>Bericht</h4><p>Zusammenfassung des Projekts (.md)</p></div><div class="dl-links"><a href="../downloads/report-en.md">EN</a><a href="../downloads/report-es.md">ES</a><a href="../downloads/report-de.md">DE</a></div></li>
+        <li class="dl"><div><h4>Fragen und Antworten</h4><p>Kurze Antworten auf mögliche Fragen (.md)</p></div><div class="dl-links"><a href="../downloads/qa-en.md">EN</a><a href="../downloads/qa-es.md">ES</a><a href="../downloads/qa-de.md">DE</a></div></li>
+        <li class="dl"><div><h4>Modellkarte</h4><p>Was das Modell tut, Einsatz und Grenzen (.md)</p></div><div class="dl-links"><a href="../downloads/MODEL_CARD.md">EN</a></div></li>
+        <li class="dl"><div><h4>README</h4><p>So lässt sich das Projekt ausführen (.md)</p></div><div class="dl-links"><a href="../downloads/README.md">EN</a><a href="../downloads/README-es.md">ES</a><a href="../downloads/README-de.md">DE</a></div></li>
+        <li class="dl"><div><h4>Quellcode</h4><p>Repository auf GitHub</p></div><div class="dl-links"><a href="https://github.com/mpartovifar/fairnight" rel="noopener" target="_blank">GitHub</a></div></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Michael Arman Partovifar. Alle Rechte vorbehalten.</span>
+    <a href="#top">Nach oben</a>
+  </div>
+  <div class="wrap legal">
+    <p>Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0.</p>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

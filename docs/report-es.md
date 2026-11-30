@@ -2,7 +2,7 @@
 
 [English](report-en.md) | **Español** | [Deutsch](report-de.md)
 
-*Un resumen para el ámbito de negocio. Los detalles técnicos están en la presentación técnica y en los notebooks.*
+*Un resumen para el ámbito de negocio. Los detalles técnicos están en las diapositivas técnicas de la presentación y en los notebooks.*
 
 ## Resumen
 
@@ -106,5 +106,5 @@ Más allá del producto, destaca una pregunta: **¿se puede hacer más fiable el
 ## Dónde encontrar más
 
 - `README-es.md`: cómo ejecutar el proyecto y la demo.
-- `docs/`: presentaciones de negocio y técnica en tres idiomas.
+- `docs/`: una presentación (negocio y técnica) en tres idiomas.
 - `notebooks/`: fuentes de datos, análisis exploratorio, y entrenamiento y evaluación, con todas las cifras de este informe.

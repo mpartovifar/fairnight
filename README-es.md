@@ -95,7 +95,8 @@ Las pruebas usan datos sintéticos pequeños (los datos reales no están en el r
 - `scripts/`: scripts auxiliares (generador del changelog)
 - `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, resultados de validación cruzada y de test
 - `app-streamlit/`: la app de demostración y su `requirements.txt`
-- `docs/`: presentaciones de negocio y técnica en español, inglés y alemán (`business-deck-<idioma>.pptx`, `technical-deck-<idioma>.pptx`) y un informe de negocio ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
+- `docs/`: una presentación (negocio y técnica) en español, inglés y alemán (`presentation-<idioma>.pptx`) y un informe de negocio ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
+- `site/`: sitio de una página en español, inglés y alemán con todo el proyecto (`python site/build.py` lo regenera; abre `site/index.html`)
 - `docs/tech-stack.md`: las herramientas y bibliotecas usadas (en inglés)
 
 ## Cita

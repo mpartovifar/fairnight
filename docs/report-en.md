@@ -2,7 +2,7 @@
 
 **English** | [Español](report-es.md) | [Deutsch](report-de.md)
 
-*A business summary. Technical details are in the technical deck and the notebooks.*
+*A business summary. Technical details are in the technical slides of the presentation and the notebooks.*
 
 ## Summary
 
@@ -106,5 +106,5 @@ Beyond the product, one question stands out: **can the typical range be made mor
 ## Where to find more
 
 - `README.md`: how to run the project and the demo.
-- `docs/`: business and technical presentations in three languages.
+- `docs/`: one presentation (business and technical) in three languages.
 - `notebooks/`: data sources, exploratory analysis, and training and evaluation, with all figures behind this report.
