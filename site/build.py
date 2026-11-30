@@ -196,7 +196,8 @@ def funnel_html(lang, t):
     return (
         f'<h4 class="funnel-title">{t["data_funnel_title"]}</h4>\n      <p>{t["data_funnel_lead"]}</p>\n'
         f'      <div class="funnel">{"".join(rows)}</div>\n'
-        f'      <p class="funnel-sum"><strong>{t["data_funnel_total"]} {thousands(total, lang)}.</strong> {legend}</p>\n'
+        f'      <p class="funnel-sum"><strong>{t["data_funnel_total"]} {thousands(total, lang)}.</strong>'
+        f' {legend}</p>\n'
         f'      <p class="note">{t["data_funnel_note"]}</p>'
     )
 
