@@ -103,8 +103,6 @@
   "dl_code": "Source code",
   "dl_code_d": "Repository on GitHub",
 
-  "nav_qa": "Q&amp;A",
-  "qa_intro": "Answers to questions about the data, the method and the results.",
   "problem_p3": "The scope is deliberately narrow: one type of apartment in one area, so that the listings are comparable. The training listings are active and well rated, so the model learns from prices that work and not from empty or neglected listings.",
   "glance_title": "At a glance",
   "glance_data_t": "Data",
@@ -119,7 +117,7 @@
   "glance_lim_v": "Central Madrid only, one snapshot from September 2026, quoted prices. The output is a reasonable region, not an exact price.",
 
   "nav_decisions": "Decisions",
-  "decisions_intro": "The main choices made before the model, each with its reason. More detail is in the Q&amp;A.",
+  "decisions_intro": "The main choices made before the model, each with its reason. Each one is explained in the section where it applies.",
   "dec1_l": "Scope",
   "dec1_t": "One apartment type, one area",
   "dec1_d": "Comparable listings: active, 4+ stars, near Puerta del Sol.",
@@ -138,6 +136,27 @@
   "dec6_l": "Reading",
   "dec6_t": "Associations, not causes",
   "dec6_d": "No price outside the covered area; no personal data.",
+
+  "glance_q1_q": "Why is the neighbourhood median the baseline?",
+  "glance_q1_a": "It is the simple reference anyone could get by looking at prices in the area, so a model has to beat it to add anything. The median is used because the metric is the mean absolute error, and the median is the constant that minimises it. It is also less affected than the mean by a few very expensive listings.",
+  "glance_q2_q": "Why an 80/20 split?",
+  "glance_q2_a": "It is the common default for a dataset of this size, not a tuned value: 80% (967 listings) to train and cross-validate, 20% (242) held out and used once. A smaller test set would make the comparison with the baseline noisier; a larger one would leave less data to train on. The split is random, with a fixed seed (42).",
+
+  "problem_q_q": "Does the model give the best price?",
+  "problem_q_a": "No. It estimates what comparable active, well-rated listings charged in the data (quoted prices, September 2026). The data has no bookings or income, so the model cannot say which price fills the calendar or earns the most. It is a reference, not a guarantee.",
+
+  "data_q1_q": "Why was this scope selected?",
+  "data_q1_a": "Of the 23,109 listings in Madrid, 1,209 remain after filtering. It matches the case studied: a small apartment for a first-time host in central Madrid, so the listings are comparable. Requiring a review in the last year and 4 stars or more means the model learns from prices that work, not from empty or neglected listings. The consequence is that it describes what active, well-rated listings charge, not what a poor listing could charge.",
+  "data_q2_q": "Why are reviews, host history and exact coordinates not used?",
+  "data_q2_a": "A new host has no reviews or host history, so a model that relied on them could not be used by that person. Reviews only select which listings are kept; they are never features. The demo asks for the neighbourhood, not the exact address, and leaving out coordinates changed the cross-validation error only between 36.1 and 36.4 EUR. Photos are not used either: they were not fetched, because they belong to the hosts and the platform's terms do not allow automated access.",
+
+  "method_q1_q": "Why were six models used?",
+  "method_q1_a": "They cover different families, to check whether the result depends on the type of model: linear (Ridge), distance-based (KNN), bagged trees (Random Forest) and boosting (Gradient Boosting, XGBoost, LightGBM). They ended up statistically tied, which suggests that the signal in the data, not the choice of model, limits the accuracy.",
+  "method_q2_q": "Why was LightGBM chosen by cross-validation before the test set?",
+  "method_q2_a": "Cross-validation compares the models on the training data only, so the test set stays untouched. LightGBM had the lowest cross-validation error (37.05 EUR). XGBoost scored 0.5 EUR lower on the test set, but that is within the noise (the intervals are about ±3 EUR wide), and picking the test winner afterwards would make the reported error look better than it is.",
+
+  "drivers_q_q": "How were the drivers analysed, and how was the conclusion reached?",
+  "drivers_q_a": "With permutation importance on the test set, using the final model: each feature is shuffled in turn (30 repeats) and the increase in mean absolute error is recorded. A larger increase means the model relies on that feature more. Shuffling the dishwasher feature raised the error by 2.8 EUR and the elevator by 2.0 EUR. This shows what the model uses, not what causes the price: both probably stand in for building quality, so the conclusion is an association. The spread across repeats is noticeable (for example ±0.7 EUR for the dishwasher), and a SHAP plot in the notebook shows the direction of the effects.",
 
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }

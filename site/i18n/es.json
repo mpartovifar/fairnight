@@ -103,8 +103,6 @@
   "dl_code": "Código fuente",
   "dl_code_d": "Repositorio en GitHub",
 
-  "nav_qa": "P&amp;R",
-  "qa_intro": "Respuestas a preguntas sobre los datos, el método y los resultados.",
   "problem_p3": "El alcance es estrecho a propósito: un tipo de apartamento en una zona, para que los anuncios sean comparables. Los anuncios de entrenamiento están activos y bien valorados, así que el modelo aprende de precios que funcionan y no de anuncios vacíos o descuidados.",
   "glance_title": "De un vistazo",
   "glance_data_t": "Datos",
@@ -119,7 +117,7 @@
   "glance_lim_v": "Solo el centro de Madrid, una captura de septiembre de 2026, precios cotizados. El resultado es una zona razonable, no un precio exacto.",
 
   "nav_decisions": "Decisiones",
-  "decisions_intro": "Las decisiones principales antes del modelo, cada una con su razón. Hay más detalle en las preguntas y respuestas.",
+  "decisions_intro": "Las decisiones principales antes del modelo, cada una con su razón. Cada una se explica en la sección donde se aplica.",
   "dec1_l": "Alcance",
   "dec1_t": "Un tipo de apartamento, una zona",
   "dec1_d": "Anuncios comparables: activos, 4+ estrellas, en el centro.",
@@ -138,6 +136,27 @@
   "dec6_l": "Lectura",
   "dec6_t": "Asociaciones, no causas",
   "dec6_d": "Sin precio fuera de la zona cubierta; sin datos personales.",
+
+  "glance_q1_q": "¿Por qué la mediana del barrio es la referencia?",
+  "glance_q1_a": "Es la referencia simple que cualquiera obtendría mirando los precios de la zona, así que un modelo tiene que superarla para aportar algo. Se usa la mediana porque la métrica es el error absoluto medio, y la mediana es la constante que lo minimiza. Además, le afectan menos que a la media unos pocos anuncios muy caros.",
+  "glance_q2_q": "¿Por qué una división 80/20?",
+  "glance_q2_a": "Es la opción habitual para un conjunto de este tamaño, no un valor ajustado: 80 % (967 anuncios) para entrenar y validar de forma cruzada, 20 % (242) reservado y usado una sola vez. Un test más pequeño haría más ruidosa la comparación con la referencia; uno más grande dejaría menos datos para entrenar. La división es aleatoria, con una semilla fija (42).",
+
+  "problem_q_q": "¿El modelo da el mejor precio?",
+  "problem_q_a": "No. Estima lo que cobraban anuncios comparables, activos y bien valorados, en los datos (precios cotizados, septiembre de 2026). Los datos no tienen reservas ni ingresos, así que el modelo no puede decir qué precio llena el calendario o rinde más. Es una referencia, no una garantía.",
+
+  "data_q1_q": "¿Por qué se eligió este alcance?",
+  "data_q1_a": "De los 23.109 anuncios de Madrid, quedan 1.209 tras el filtrado. Corresponde al caso estudiado: un apartamento pequeño para un anfitrión nuevo en el centro de Madrid, de modo que los anuncios sean comparables. Exigir una reseña en el último año y 4 estrellas o más hace que el modelo aprenda de precios que funcionan, no de anuncios vacíos o descuidados. La consecuencia es que describe lo que cobran anuncios activos y bien valorados, no lo que podría cobrar uno malo.",
+  "data_q2_q": "¿Por qué no se usan reseñas, historial del anfitrión ni coordenadas exactas?",
+  "data_q2_a": "Un anfitrión nuevo no tiene reseñas ni historial, así que un modelo que dependiera de ellos no le serviría. Las reseñas solo seleccionan qué anuncios se conservan; nunca son variables. La demo pide el barrio, no la dirección exacta, y quitar las coordenadas movió el error de validación cruzada solo entre 36,1 y 36,4 EUR. Tampoco se usan fotos: no se descargaron, porque pertenecen a los anfitriones y las condiciones de la plataforma no permiten el acceso automatizado.",
+
+  "method_q1_q": "¿Por qué se usaron seis modelos?",
+  "method_q1_a": "Cubren familias distintas, para comprobar si el resultado depende del tipo de modelo: lineal (Ridge), por distancia (KNN), bosques (Random Forest) y boosting (Gradient Boosting, XGBoost, LightGBM). Quedaron estadísticamente empatados, lo que sugiere que la señal de los datos, y no la elección del modelo, limita la precisión.",
+  "method_q2_q": "¿Por qué LightGBM se eligió por validación cruzada antes del test?",
+  "method_q2_a": "La validación cruzada compara los modelos solo con los datos de entrenamiento, así que el test queda intacto. LightGBM tuvo el menor error de validación cruzada (37,05 EUR). XGBoost sacó 0,5 EUR menos en el test, pero eso está dentro del ruido (los intervalos tienen unos ±3 EUR de ancho), y elegir después al ganador del test haría que el error informado pareciera mejor de lo que es.",
+
+  "drivers_q_q": "¿Cómo se analizaron los factores y cómo se llegó a la conclusión?",
+  "drivers_q_a": "Con importancia por permutación en el test, usando el modelo final: cada variable se mezcla por turnos (30 repeticiones) y se registra cuánto aumenta el error absoluto medio. Un aumento mayor significa que el modelo depende más de esa variable. Mezclar el lavavajillas subió el error 2,8 EUR y el ascensor 2,0 EUR. Esto muestra lo que usa el modelo, no lo que causa el precio: ambos probablemente representan la calidad del edificio, así que la conclusión es una asociación. La dispersión entre repeticiones es notable (por ejemplo ±0,7 EUR en el lavavajillas), y un gráfico SHAP en el notebook muestra la dirección de los efectos.",
 
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

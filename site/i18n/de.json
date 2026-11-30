@@ -103,8 +103,6 @@
   "dl_code": "Quellcode",
   "dl_code_d": "Repository auf GitHub",
 
-  "nav_qa": "F&amp;A",
-  "qa_intro": "Antworten auf Fragen zu den Daten, zur Methode und zu den Ergebnissen.",
   "problem_p3": "Der Umfang ist bewusst eng: ein Wohnungstyp in einem Gebiet, damit die Inserate vergleichbar sind. Die Trainingsinserate sind aktiv und gut bewertet, das Modell lernt also von Preisen, die funktionieren, und nicht von leeren oder vernachlässigten Inseraten.",
   "glance_title": "Auf einen Blick",
   "glance_data_t": "Daten",
@@ -119,7 +117,7 @@
   "glance_lim_v": "Nur Zentrum von Madrid, eine Momentaufnahme vom September 2026, angezeigte Preise. Die Ausgabe ist ein sinnvoller Bereich, kein genauer Preis.",
 
   "nav_decisions": "Entscheidungen",
-  "decisions_intro": "Die wichtigsten Entscheidungen vor dem Modell, jeweils mit Begründung. Mehr Details stehen in den Fragen und Antworten.",
+  "decisions_intro": "Die wichtigsten Entscheidungen vor dem Modell, jeweils mit Begründung. Jede wird in dem Abschnitt erklärt, in dem sie gilt.",
   "dec1_l": "Umfang",
   "dec1_t": "Ein Wohnungstyp, ein Gebiet",
   "dec1_d": "Vergleichbare Inserate: aktiv, ab 4 Sternen, nahe Puerta del Sol.",
@@ -138,6 +136,27 @@
   "dec6_l": "Deutung",
   "dec6_t": "Zusammenhänge, keine Ursachen",
   "dec6_d": "Kein Preis außerhalb des Gebiets; keine personenbezogenen Daten.",
+
+  "glance_q1_q": "Warum ist der Median des Viertels die Referenz?",
+  "glance_q1_a": "Er ist die einfache Referenz, die jeder durch einen Blick auf die Preise im Gebiet erhält, ein Modell muss sie also schlagen, um etwas beizutragen. Der Median wird genutzt, weil die Kennzahl der mittlere absolute Fehler ist und der Median die Konstante ist, die ihn minimiert. Außerdem beeinflussen ihn einige sehr teure Inserate weniger als den Mittelwert.",
+  "glance_q2_q": "Warum eine 80/20-Aufteilung?",
+  "glance_q2_a": "Sie ist der übliche Standard für einen Datensatz dieser Größe, kein abgestimmter Wert: 80 % (967 Inserate) zum Trainieren und für die Kreuzvalidierung, 20 % (242) zurückgehalten und nur einmal genutzt. Ein kleinerer Test würde den Vergleich mit der Referenz ungenauer machen; ein größerer ließe weniger Daten zum Trainieren. Die Aufteilung ist zufällig, mit festem Seed (42).",
+
+  "problem_q_q": "Liefert das Modell den besten Preis?",
+  "problem_q_a": "Nein. Es schätzt, was vergleichbare aktive, gut bewertete Inserate in den Daten verlangten (angezeigte Preise, September 2026). Die Daten enthalten weder Buchungen noch Einnahmen, das Modell kann also nicht sagen, welcher Preis den Kalender füllt oder am meisten einbringt. Es ist eine Referenz, keine Garantie.",
+
+  "data_q1_q": "Warum wurde dieser Umfang gewählt?",
+  "data_q1_a": "Von den 23.109 Inseraten in Madrid bleiben nach der Filterung 1.209 übrig. Er entspricht dem untersuchten Fall: eine kleine Wohnung für neue Gastgebende im Zentrum von Madrid, damit die Inserate vergleichbar sind. Eine Bewertung im letzten Jahr und mindestens 4 Sterne sorgen dafür, dass das Modell von Preisen lernt, die funktionieren, nicht von leeren oder vernachlässigten Inseraten. Die Folge: Es beschreibt, was aktive, gut bewertete Inserate verlangen, nicht was ein schlechtes verlangen könnte.",
+  "data_q2_q": "Warum werden Bewertungen, Gastgeber-Historie und exakte Koordinaten nicht genutzt?",
+  "data_q2_a": "Neue Gastgebende haben weder Bewertungen noch Historie, ein Modell, das sich darauf stützt, wäre für sie nicht nutzbar. Bewertungen wählen nur aus, welche Inserate behalten werden; sie sind nie Merkmale. Die Demo fragt nach dem Viertel, nicht nach der genauen Adresse, und ohne Koordinaten bewegte sich der Kreuzvalidierungsfehler nur zwischen 36,1 und 36,4 EUR. Fotos werden ebenfalls nicht genutzt: Sie wurden nicht abgerufen, weil sie den Gastgebenden gehören und die Bedingungen der Plattform keinen automatisierten Zugriff erlauben.",
+
+  "method_q1_q": "Warum wurden sechs Modelle verwendet?",
+  "method_q1_a": "Sie decken verschiedene Familien ab, um zu prüfen, ob das Ergebnis vom Modelltyp abhängt: linear (Ridge), abstandsbasiert (KNN), Wälder (Random Forest) und Boosting (Gradient Boosting, XGBoost, LightGBM). Sie sind statistisch gleichauf, was nahelegt, dass das Signal in den Daten und nicht die Modellwahl die Genauigkeit begrenzt.",
+  "method_q2_q": "Warum wurde LightGBM per Kreuzvalidierung gewählt, bevor der Test genutzt wurde?",
+  "method_q2_a": "Die Kreuzvalidierung vergleicht die Modelle nur auf den Trainingsdaten, der Test bleibt unberührt. LightGBM hatte den niedrigsten Kreuzvalidierungsfehler (37,05 EUR). XGBoost lag im Test 0,5 EUR niedriger, aber das liegt im Rauschen (die Intervalle sind etwa ±3 EUR breit), und den Testsieger nachträglich zu wählen, ließe den berichteten Fehler besser aussehen, als er ist.",
+
+  "drivers_q_q": "Wie wurden die Einflüsse analysiert, und wie kam die Schlussfolgerung zustande?",
+  "drivers_q_a": "Mit Permutationswichtigkeit im Test, mit dem Endmodell: Jedes Merkmal wird nacheinander durchmischt (30 Wiederholungen) und der Anstieg des mittleren absoluten Fehlers festgehalten. Ein größerer Anstieg bedeutet, dass das Modell stärker auf dieses Merkmal setzt. Das Durchmischen des Geschirrspülers erhöhte den Fehler um 2,8 EUR, das des Aufzugs um 2,0 EUR. Das zeigt, was das Modell nutzt, nicht was den Preis verursacht: beide stehen vermutlich für die Gebäudequalität, die Schlussfolgerung ist also ein Zusammenhang. Die Streuung über die Wiederholungen ist spürbar (etwa ±0,7 EUR beim Geschirrspüler), und ein SHAP-Diagramm im Notebook zeigt die Richtung der Effekte.",
 
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }
