@@ -161,8 +161,8 @@
   "qa_label": "Questions on this section",
 
   "data_ref_title": "Data used",
-  "data_ref_intro": "Inside Airbnb, Madrid, snapshot dated 17 September 2026 (the last_scraped values in the file are 19 to 22 September 2026). Download the files below and compare.",
-  "data_files_title": "Source files",
+  "data_ref_intro": "Inside Airbnb, Madrid, snapshot dated 17 September 2026 (the last_scraped values in the file are 19 to 22 September 2026). The files are not hosted here: the links below go to Inside Airbnb. Download them there and compare.",
+  "data_files_title": "Source files (links go to Inside Airbnb)",
   "data_file1": "Listings, prices and features",
   "data_file2": "Review dates only: exploration and consistency check",
   "data_file3": "Neighbourhood boundaries",
