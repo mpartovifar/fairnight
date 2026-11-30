@@ -27,6 +27,8 @@ DATA_FILES = [
 ]
 # Listings left after each filter (printed by src/data_processing.py, notebook 02)
 FUNNEL = [23109, 16182, 4716, 3864, 2879, 2674, 2674, 2437, 2368, 1209]
+# Kind of each filter, in the order of FUNNEL[1:]: scope (what listing), valid price, quality
+FUNNEL_GROUPS = ["scope", "scope", "price", "price", "price", "price", "quality", "quality", "scope"]
 
 # numbers shown on the page (same source as the models/ result files and the notebook)
 MODELS = [  # name, test MAE (EUR per night), style
@@ -153,20 +155,50 @@ def data_ref(lang, t):
         f'<tr><td><a href="{OSM_URL}" rel="noopener" target="_blank">OpenStreetMap</a></td>'
         f'<td>{t["data_file5"]}</td></tr>'
     )
-    steps = [
-        f'<tr><td>{t[f"data_f{i}"]}</td><td class="num">{thousands(n, lang)}</td></tr>'
-        for i, n in enumerate(FUNNEL, start=1)
-    ]
     link = f'<a href="{POLICY_URL}" rel="noopener" target="_blank">{t["data_terms"]}</a>'
     parts = [
         f'<h3 class="group">{t["data_ref_title"]}</h3>',
         f'<p>{t["data_ref_intro"]}</p>',
         f'<table class="ref"><caption>{t["data_files_title"]}</caption><tbody>{"".join(rows)}</tbody></table>',
         f'<p class="note">{link}</p>',
-        f'<table class="ref"><caption>{t["data_funnel_title"]}</caption><tbody>{"".join(steps)}</tbody></table>',
-        f'<p class="note">{t["data_funnel_note"]}</p>',
+        funnel_html(lang, t),
     ]
     return "\n      ".join(parts)
+
+
+def funnel_html(lang, t):
+    """One row per filter: a bar sized to the listings left, the number removed, and why."""
+    rows, removed = [], {"scope": 0, "price": 0, "quality": 0}
+    for i, left in enumerate(FUNNEL, start=1):
+        width = left / FUNNEL[0] * 100
+        if i == 1:
+            tail = f'<span class="fn-left">{thousands(left, lang)}</span>'
+            group, extra = "start", ""
+        else:
+            gone = FUNNEL[i - 2] - left
+            group = FUNNEL_GROUPS[i - 2]
+            removed[group] += gone
+            tail = (
+                f'<span class="fn-left">{thousands(left, lang)}</span>'
+                f'<span class="fn-gone">&minus;{thousands(gone, lang)}</span>'
+            )
+            extra = f'<span class="fn-why">{t[f"data_r{i}"]}</span>'
+        cls = "final" if i == len(FUNNEL) else group
+        rows.append(
+            f'<div class="fn {cls}"><span class="fn-label">{t[f"data_f{i}"]}</span>'
+            f'<span class="fn-bar"><span style="width:{max(width, 1.2):.1f}%"></span></span>'
+            f'<span class="fn-nums">{tail}</span>{extra}</div>'
+        )
+    legend = "".join(
+        f'<span class="lg {key}">{t[f"data_g_{key}"]} {thousands(removed[key], lang)}</span>' for key in removed
+    )
+    total = sum(removed.values())
+    return (
+        f'<h4 class="funnel-title">{t["data_funnel_title"]}</h4>\n      <p>{t["data_funnel_lead"]}</p>\n'
+        f'      <div class="funnel">{"".join(rows)}</div>\n'
+        f'      <p class="funnel-sum"><strong>{t["data_funnel_total"]} {thousands(total, lang)}.</strong> {legend}</p>\n'
+        f'      <p class="note">{t["data_funnel_note"]}</p>'
+    )
 
 
 def copy_downloads():
