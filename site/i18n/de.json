@@ -161,8 +161,8 @@
   "qa_label": "Fragen zu diesem Abschnitt",
 
   "data_ref_title": "Verwendete Daten",
-  "data_ref_intro": "Inside Airbnb, Madrid, Datenstand vom 17. September 2026 (die last_scraped-Werte in der Datei liegen zwischen dem 19. und 22. September 2026). Laden Sie die Dateien herunter und vergleichen Sie.",
-  "data_files_title": "Quelldateien",
+  "data_ref_intro": "Inside Airbnb, Madrid, Datenstand vom 17. September 2026 (die last_scraped-Werte in der Datei liegen zwischen dem 19. und 22. September 2026). Die Dateien liegen nicht hier: Die Links unten führen zu Inside Airbnb. Laden Sie sie dort herunter und vergleichen Sie.",
+  "data_files_title": "Quelldateien (die Links führen zu Inside Airbnb)",
   "data_file1": "Inserate, Preise und Merkmale",
   "data_file2": "Nur Bewertungsdaten: Exploration und Konsistenzprüfung",
   "data_file3": "Viertelgrenzen",

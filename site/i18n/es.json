@@ -161,8 +161,8 @@
   "qa_label": "Preguntas sobre esta sección",
 
   "data_ref_title": "Datos utilizados",
-  "data_ref_intro": "Inside Airbnb, Madrid, captura fechada el 17 de septiembre de 2026 (los valores last_scraped del archivo van del 19 al 22 de septiembre de 2026). Descarga los archivos y compara.",
-  "data_files_title": "Archivos de origen",
+  "data_ref_intro": "Inside Airbnb, Madrid, captura fechada el 17 de septiembre de 2026 (los valores last_scraped del archivo van del 19 al 22 de septiembre de 2026). Los archivos no están alojados aquí: los enlaces de abajo llevan a Inside Airbnb. Descárgalos allí y compara.",
+  "data_files_title": "Archivos de origen (los enlaces llevan a Inside Airbnb)",
   "data_file1": "Anuncios, precios y variables",
   "data_file2": "Solo fechas de reseñas: exploración y comprobación de coherencia",
   "data_file3": "Límites de los barrios",
