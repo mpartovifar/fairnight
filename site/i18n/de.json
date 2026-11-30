@@ -1,7 +1,7 @@
 {
   "_note": "Deutscher Text. Die Werte sind HTML (&amp; für &).",
   "lang_name": "Deutsch",
-  "meta_title": "Madrid Nachtpreis-Helfer",
+  "meta_title": "Madrid Nachtpreis-Modell",
   "meta_description": "Ein Machine-Learning-Projekt, das einen Preis pro Nacht und eine typische Spanne für eine kleine Wohnung im Zentrum von Madrid vorschlägt.",
   "skip": "Zum Inhalt springen",
   "nav_label": "Hauptmenü",
@@ -76,7 +76,7 @@
   "demo_range": "Spanne {a}–{b} EUR",
   "demo_none": "Kein Preis: außerhalb des abgedeckten Gebiets",
   "demo_note": "Zusammenhänge in früheren Inseraten, kein Versprechen, dass eine zusätzliche Ausstattung den Preis erhöht.",
-  "demo_open": "Live-Demo öffnen",
+  "demo_open": "Demo-App (Streamlit)",
   "demo_run": "Aus dem Stammverzeichnis des Repositorys starten:",
 
   "limits_title": "Aktuelle Grenzen",
