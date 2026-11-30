@@ -40,6 +40,7 @@
     <nav aria-label="Hauptmenü">
       <a href="#problem">Problem</a>
       <a href="#data">Daten</a>
+      <a href="#decisions">Entscheidungen</a>
       <a href="#method">Methode</a>
       <a href="#results">Ergebnisse</a>
       <a href="#drivers">Einflüsse</a>
@@ -106,7 +107,21 @@
       </div>
     </section>
 
-    <!-- 3. METHOD -->
+    <!-- 3. DECISIONS -->
+    <section id="decisions">
+      <h2>Entscheidungen</h2>
+      <p>Die wichtigsten Entscheidungen vor dem Modell, jeweils mit Begründung. Mehr Details stehen in den Fragen und Antworten.</p>
+      <div class="decisions">
+        <div class="decision"><span>Umfang</span><h4>Ein Wohnungstyp, ein Gebiet</h4><p>Vergleichbare Inserate: aktiv, ab 4 Sternen, nahe Puerta del Sol.</p></div>
+        <div class="decision"><span>Preis</span><h4>Angebote bis 14 Nächte</h4><p>Längere Aufenthalte haben Rabatte und bleiben draußen.</p></div>
+        <div class="decision"><span>Merkmale</span><h4>Keine Bewertungen, keine Koordinaten</h4><p>Neue haben sie nicht; das vermeidet auch Datenlecks.</p></div>
+        <div class="decision"><span>Kennzahl</span><h4>MAE in EUR, gegen eine Referenz</h4><p>Pro Nacht lesbar; Vergleich mit dem Median des Viertels.</p></div>
+        <div class="decision"><span>Test</span><h4>Test nur einmal genutzt</h4><p>LightGBM wurde per Kreuzvalidierung gewählt; die sechs Modelle sind gleichauf.</p></div>
+        <div class="decision"><span>Deutung</span><h4>Zusammenhänge, keine Ursachen</h4><p>Kein Preis außerhalb des Gebiets; keine personenbezogenen Daten.</p></div>
+      </div>
+    </section>
+
+    <!-- 4. METHOD -->
     <section id="method">
       <h2>Methode</h2>
       <p>Sechs Modelle und eine Referenz wurden verglichen. Die Referenz sagt den Median des Viertels voraus.</p>

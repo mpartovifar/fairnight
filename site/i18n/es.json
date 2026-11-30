@@ -118,5 +118,26 @@
   "glance_lim_t": "Límites",
   "glance_lim_v": "Solo el centro de Madrid, una captura de septiembre de 2026, precios cotizados. El resultado es una zona razonable, no un precio exacto.",
 
+  "nav_decisions": "Decisiones",
+  "decisions_intro": "Las decisiones principales antes del modelo, cada una con su razón. Hay más detalle en las preguntas y respuestas.",
+  "dec1_l": "Alcance",
+  "dec1_t": "Un tipo de apartamento, una zona",
+  "dec1_d": "Anuncios comparables: activos, 4+ estrellas, en el centro.",
+  "dec2_l": "Precio",
+  "dec2_t": "Cotizaciones de hasta 14 noches",
+  "dec2_d": "Las estancias largas llevan descuento y se dejan fuera.",
+  "dec3_l": "Variables",
+  "dec3_t": "Sin reseñas ni coordenadas",
+  "dec3_d": "Un anfitrión nuevo no las tiene; así se evita la fuga de información.",
+  "dec4_l": "Métrica",
+  "dec4_t": "MAE en EUR, frente a una referencia",
+  "dec4_d": "Legible por noche; se juzga frente a la mediana del barrio.",
+  "dec5_l": "Prueba",
+  "dec5_t": "Test usado una sola vez",
+  "dec5_d": "LightGBM se eligió por validación cruzada; los seis modelos están empatados.",
+  "dec6_l": "Lectura",
+  "dec6_t": "Asociaciones, no causas",
+  "dec6_d": "Sin precio fuera de la zona cubierta; sin datos personales.",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }
