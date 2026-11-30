@@ -158,5 +158,7 @@
   "drivers_q_q": "¿Cómo se analizaron los factores y cómo se llegó a la conclusión?",
   "drivers_q_a": "Con importancia por permutación en el test, usando el modelo final: cada variable se mezcla por turnos (30 repeticiones) y se registra cuánto aumenta el error absoluto medio. Un aumento mayor significa que el modelo depende más de esa variable. Mezclar el lavavajillas subió el error 2,8 EUR y el ascensor 2,0 EUR. Esto muestra lo que usa el modelo, no lo que causa el precio: ambos probablemente representan la calidad del edificio, así que la conclusión es una asociación. La dispersión entre repeticiones es notable (por ejemplo ±0,7 EUR en el lavavajillas), y un gráfico SHAP en el notebook muestra la dirección de los efectos.",
 
+  "qa_label": "Preguntas sobre esta sección",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

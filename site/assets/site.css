@@ -168,9 +168,9 @@ section p { color: var(--soft); }
 /* questions: one card per question, the same look in every section */
 details.qa { margin: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); transition: border-color .2s; }
 details.qa + details.qa { margin-top: 10px; }
-#content :not(details) + details.qa { margin-top: 24px; }
-#content details.qa + :not(details) { margin-top: 24px; }
 .glance-qa { margin-top: 14px; }
+.qa-group { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); }
+.qa-label { margin: 0 0 14px !important; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 details.qa summary { position: relative; cursor: pointer; list-style: none; padding: 14px 56px 14px 18px; font-weight: 600; line-height: 1.45; border-radius: 8px; }
 details.qa summary::-webkit-details-marker { display: none; }
 details.qa summary:hover { background: color-mix(in srgb, var(--text) 5%, var(--card)); }

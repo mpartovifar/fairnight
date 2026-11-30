@@ -158,5 +158,7 @@
   "drivers_q_q": "Wie wurden die Einflüsse analysiert, und wie kam die Schlussfolgerung zustande?",
   "drivers_q_a": "Mit Permutationswichtigkeit im Test, mit dem Endmodell: Jedes Merkmal wird nacheinander durchmischt (30 Wiederholungen) und der Anstieg des mittleren absoluten Fehlers festgehalten. Ein größerer Anstieg bedeutet, dass das Modell stärker auf dieses Merkmal setzt. Das Durchmischen des Geschirrspülers erhöhte den Fehler um 2,8 EUR, das des Aufzugs um 2,0 EUR. Das zeigt, was das Modell nutzt, nicht was den Preis verursacht: beide stehen vermutlich für die Gebäudequalität, die Schlussfolgerung ist also ein Zusammenhang. Die Streuung über die Wiederholungen ist spürbar (etwa ±0,7 EUR beim Geschirrspüler), und ein SHAP-Diagramm im Notebook zeigt die Richtung der Effekte.",
 
+  "qa_label": "Fragen zu diesem Abschnitt",
+
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }

@@ -86,8 +86,11 @@
         <div class="seg seg-mid"><b>{{track_mid}}</b><span>{{track_mid_cap}}</span></div>
         <div class="seg seg-side"><b>{{track_high}}</b><span>{{track_high_cap}}</span></div>
       </div>
-      {{qa_1}}
-      <details class="qa"><summary>{{problem_q_q}}</summary><p>{{problem_q_a}}</p></details>
+      <div class="qa-group">
+        <h3 class="qa-label">{{qa_label}}</h3>
+        {{qa_1}}
+        <details class="qa"><summary>{{problem_q_q}}</summary><p>{{problem_q_a}}</p></details>
+      </div>
     </section>
 
     <!-- 2. DATA -->
@@ -99,17 +102,20 @@
         <li><b>{{n_features}}</b><span>{{stat_features}}</span></li>
       </ul>
       <p>{{data_p1}}</p>
-      {{qa_2}}
       <p>{{data_p2}}</p>
-      <details class="qa"><summary>{{data_q1_q}}</summary><p>{{data_q1_a}}</p></details>
-      {{qa_4}}
-      {{qa_5}}
       <p>{{data_p3}}</p>
-      <details class="qa"><summary>{{data_q2_q}}</summary><p>{{data_q2_a}}</p></details>
       <h3 class="group">{{split_title}}</h3>
       <div class="split" role="img" aria-label="{{split_train}} / {{split_test}}">
         <div class="split-train" style="flex: 967">{{split_train}}</div>
         <div class="split-test" style="flex: 242">{{split_test}}</div>
+      </div>
+      <div class="qa-group">
+        <h3 class="qa-label">{{qa_label}}</h3>
+        {{qa_2}}
+        <details class="qa"><summary>{{data_q1_q}}</summary><p>{{data_q1_a}}</p></details>
+        {{qa_4}}
+        {{qa_5}}
+        <details class="qa"><summary>{{data_q2_q}}</summary><p>{{data_q2_a}}</p></details>
       </div>
     </section>
 
@@ -131,20 +137,23 @@
     <section id="method">
       <h2>{{nav_method}}</h2>
       <p>{{method_p1}}</p>
-      <details class="qa"><summary>{{method_q1_q}}</summary><p>{{method_q1_a}}</p></details>
-      {{qa_7}}
       <ol class="steps">
         <li><h4>{{step1_t}}</h4><p>{{step1_d}}</p></li>
         <li><h4>{{step2_t}}</h4><p>{{step2_d}}</p></li>
         <li><h4>{{step3_t}}</h4><p>{{step3_d}}</p></li>
         <li><h4>{{step4_t}}</h4><p>{{step4_d}}</p></li>
       </ol>
-      {{qa_6}}
-      <details class="qa"><summary>{{method_q2_q}}</summary><p>{{method_q2_a}}</p></details>
-      {{qa_10}}
       <p>{{method_p2}}</p>
-      {{qa_11}}
-      {{qa_12}}
+      <div class="qa-group">
+        <h3 class="qa-label">{{qa_label}}</h3>
+        <details class="qa"><summary>{{method_q1_q}}</summary><p>{{method_q1_a}}</p></details>
+        {{qa_7}}
+        {{qa_6}}
+        <details class="qa"><summary>{{method_q2_q}}</summary><p>{{method_q2_a}}</p></details>
+        {{qa_10}}
+        {{qa_11}}
+        {{qa_12}}
+      </div>
     </section>
 
     <!-- 4. RESULTS -->
@@ -160,12 +169,15 @@
       </ul>
       <p>{{results_p1}}</p>
       <p>{{results_p2}}</p>
-      {{qa_13}}
-      {{qa_14}}
-      {{qa_15}}
-      {{qa_16}}
-      {{qa_17}}
-      {{qa_19}}
+      <div class="qa-group">
+        <h3 class="qa-label">{{qa_label}}</h3>
+        {{qa_13}}
+        {{qa_14}}
+        {{qa_15}}
+        {{qa_16}}
+        {{qa_17}}
+        {{qa_19}}
+      </div>
     </section>
 
     <!-- 5. DRIVERS -->
@@ -176,8 +188,11 @@
 {{drivers_bars}}
       </div>
       <p class="note">{{drivers_note}}</p>
-      <details class="qa"><summary>{{drivers_q_q}}</summary><p>{{drivers_q_a}}</p></details>
-      {{qa_18}}
+      <div class="qa-group">
+        <h3 class="qa-label">{{qa_label}}</h3>
+        <details class="qa"><summary>{{drivers_q_q}}</summary><p>{{drivers_q_a}}</p></details>
+        {{qa_18}}
+      </div>
     </section>
 
     <!-- 6. DEMO -->
@@ -191,8 +206,11 @@
       <p class="note">{{demo_note}}</p>
       <p>{{demo_run}}</p>
       <pre class="code"><code>streamlit run app-streamlit/app.py</code></pre>
-      {{qa_20}}
-      {{qa_23}}
+      <div class="qa-group">
+        <h3 class="qa-label">{{qa_label}}</h3>
+        {{qa_20}}
+        {{qa_23}}
+      </div>
     </section>
 
     <!-- 7. LIMITS -->
@@ -205,15 +223,18 @@
         <li>{{limit3}}</li>
         <li>{{limit4}}</li>
       </ul>
-      {{qa_25}}
-      {{qa_22}}
       <h3 class="group">{{next_title}}</h3>
       <ul class="plain">
         <li>{{next1}}</li>
         <li>{{next2}}</li>
         <li>{{next3}}</li>
       </ul>
-      {{qa_24}}
+      <div class="qa-group">
+        <h3 class="qa-label">{{qa_label}}</h3>
+        {{qa_25}}
+        {{qa_22}}
+        {{qa_24}}
+      </div>
     </section>
 
     <!-- 8. DOWNLOADS -->

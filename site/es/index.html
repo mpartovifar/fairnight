@@ -90,8 +90,11 @@
         <div class="seg seg-mid"><b>Precio predicho</b><span>Estimado a partir de los datos</span></div>
         <div class="seg seg-side"><b>Demasiado alto</b><span>Calendario vacío</span></div>
       </div>
-      <details class="qa"><summary>¿Por qué es útil este problema?</summary><p><strong>Un anfitrión nuevo no conoce el mercado, y un precio equivocado cuesta reservas (si es alto) o ingresos (si es bajo).</strong> La herramienta le da una referencia antes de publicar.</p></details>
-      <details class="qa"><summary>¿El modelo da el mejor precio?</summary><p>No. Estima lo que cobraban anuncios comparables, activos y bien valorados, en los datos (precios cotizados, septiembre de 2026). Los datos no tienen reservas ni ingresos, así que el modelo no puede decir qué precio llena el calendario o rinde más. Es una referencia, no una garantía.</p></details>
+      <div class="qa-group">
+        <h3 class="qa-label">Preguntas sobre esta sección</h3>
+        <details class="qa"><summary>¿Por qué es útil este problema?</summary><p><strong>Un anfitrión nuevo no conoce el mercado, y un precio equivocado cuesta reservas (si es alto) o ingresos (si es bajo).</strong> La herramienta le da una referencia antes de publicar.</p></details>
+        <details class="qa"><summary>¿El modelo da el mejor precio?</summary><p>No. Estima lo que cobraban anuncios comparables, activos y bien valorados, en los datos (precios cotizados, septiembre de 2026). Los datos no tienen reservas ni ingresos, así que el modelo no puede decir qué precio llena el calendario o rinde más. Es una referencia, no una garantía.</p></details>
+      </div>
     </section>
 
     <!-- 2. DATA -->
@@ -103,17 +106,20 @@
         <li><b>19</b><span>variables</span></li>
       </ul>
       <p>Anuncios públicos de Madrid de Inside Airbnb, recogidos el 17 de septiembre de 2026 (CC BY 4.0). Las ubicaciones de las estaciones de metro vienen de OpenStreetMap.</p>
-      <details class="qa"><summary>¿De dónde salen los datos y puedes usarlos?</summary><p>De Inside Airbnb, Madrid, recogidos el 17 de septiembre de 2026, licencia CC BY 4.0. Cito la fuente y no republico los datos, así que <code>data/</code> no está en el repositorio y el README explica cómo descargarlos.</p></details>
       <p>Los anuncios se filtraron a viviendas enteras para hasta 2 huéspedes y como máximo 1 dormitorio, activas en el último año, con valoración de 4 estrellas o más y a menos de 1,3 km de la Puerta del Sol.</p>
-      <details class="qa"><summary>¿Por qué se eligió este alcance?</summary><p>De los 23.109 anuncios de Madrid, quedan 1.209 tras el filtrado. Corresponde al caso estudiado: un apartamento pequeño para un anfitrión nuevo en el centro de Madrid, de modo que los anuncios sean comparables. Exigir una reseña en el último año y 4 estrellas o más hace que el modelo aprenda de precios que funcionan, no de anuncios vacíos o descuidados. La consecuencia es que describe lo que cobran anuncios activos y bien valorados, no lo que podría cobrar uno malo.</p></details>
-      <details class="qa"><summary>¿Filtrar por valoración y actividad introduce un sesgo?</summary><p>Sí, y es deliberado: <strong>quiero que la herramienta aprenda de precios que funcionan, no de anuncios vacíos o descuidados.</strong> El límite es que dice lo que cobran anuncios activos y bien valorados, no lo que podría cobrar uno malo. Las reseñas eligen las filas; nunca son variables del modelo.</p></details>
-      <details class="qa"><summary>¿Por qué limitaste las cotizaciones a 14 noches?</summary><p>Un precio es la cotización de una estancia concreta. Las estancias largas suelen llevar descuento, así que mantuve cotizaciones de hasta 14 noches. El precio cotizado no es el precio realmente pagado; es un límite que declaro.</p></details>
       <p>El modelo usa 19 variables que conoce un anfitrión nuevo: barrio, valoración de la zona, tamaño, noches mínimas, tipo de propiedad y 10 servicios. No se usan reseñas, historial del anfitrión ni coordenadas exactas.</p>
-      <details class="qa"><summary>¿Por qué no se usan reseñas, historial del anfitrión ni coordenadas exactas?</summary><p>Un anfitrión nuevo no tiene reseñas ni historial, así que un modelo que dependiera de ellos no le serviría. Las reseñas solo seleccionan qué anuncios se conservan; nunca son variables. La demo pide el barrio, no la dirección exacta, y quitar las coordenadas movió el error de validación cruzada solo entre 36,1 y 36,4 EUR. Tampoco se usan fotos: no se descargaron, porque pertenecen a los anfitriones y las condiciones de la plataforma no permiten el acceso automatizado.</p></details>
       <h3 class="group">Cómo se usan los 1.209 anuncios</h3>
       <div class="split" role="img" aria-label="967 entrenamiento / 242 test">
         <div class="split-train" style="flex: 967">967 entrenamiento</div>
         <div class="split-test" style="flex: 242">242 test</div>
+      </div>
+      <div class="qa-group">
+        <h3 class="qa-label">Preguntas sobre esta sección</h3>
+        <details class="qa"><summary>¿De dónde salen los datos y puedes usarlos?</summary><p>De Inside Airbnb, Madrid, recogidos el 17 de septiembre de 2026, licencia CC BY 4.0. Cito la fuente y no republico los datos, así que <code>data/</code> no está en el repositorio y el README explica cómo descargarlos.</p></details>
+        <details class="qa"><summary>¿Por qué se eligió este alcance?</summary><p>De los 23.109 anuncios de Madrid, quedan 1.209 tras el filtrado. Corresponde al caso estudiado: un apartamento pequeño para un anfitrión nuevo en el centro de Madrid, de modo que los anuncios sean comparables. Exigir una reseña en el último año y 4 estrellas o más hace que el modelo aprenda de precios que funcionan, no de anuncios vacíos o descuidados. La consecuencia es que describe lo que cobran anuncios activos y bien valorados, no lo que podría cobrar uno malo.</p></details>
+        <details class="qa"><summary>¿Filtrar por valoración y actividad introduce un sesgo?</summary><p>Sí, y es deliberado: <strong>quiero que la herramienta aprenda de precios que funcionan, no de anuncios vacíos o descuidados.</strong> El límite es que dice lo que cobran anuncios activos y bien valorados, no lo que podría cobrar uno malo. Las reseñas eligen las filas; nunca son variables del modelo.</p></details>
+        <details class="qa"><summary>¿Por qué limitaste las cotizaciones a 14 noches?</summary><p>Un precio es la cotización de una estancia concreta. Las estancias largas suelen llevar descuento, así que mantuve cotizaciones de hasta 14 noches. El precio cotizado no es el precio realmente pagado; es un límite que declaro.</p></details>
+        <details class="qa"><summary>¿Por qué no se usan reseñas, historial del anfitrión ni coordenadas exactas?</summary><p>Un anfitrión nuevo no tiene reseñas ni historial, así que un modelo que dependiera de ellos no le serviría. Las reseñas solo seleccionan qué anuncios se conservan; nunca son variables. La demo pide el barrio, no la dirección exacta, y quitar las coordenadas movió el error de validación cruzada solo entre 36,1 y 36,4 EUR. Tampoco se usan fotos: no se descargaron, porque pertenecen a los anfitriones y las condiciones de la plataforma no permiten el acceso automatizado.</p></details>
       </div>
     </section>
 
@@ -135,20 +141,23 @@
     <section id="method">
       <h2>Método</h2>
       <p>Se compararon seis modelos y una referencia. La referencia predice la mediana de precio del barrio.</p>
-      <details class="qa"><summary>¿Por qué se usaron seis modelos?</summary><p>Cubren familias distintas, para comprobar si el resultado depende del tipo de modelo: lineal (Ridge), por distancia (KNN), bosques (Random Forest) y boosting (Gradient Boosting, XGBoost, LightGBM). Quedaron estadísticamente empatados, lo que sugiere que la señal de los datos, y no la elección del modelo, limita la precisión.</p></details>
-      <details class="qa"><summary>¿Por qué regresión y por qué MAE?</summary><p>El objetivo es un precio en euros, por eso regresión. <strong>El MAE está en euros por noche, que un anfitrión entiende directamente.</strong> RMSE y R2 se dan como métricas secundarias.</p></details>
       <ol class="steps">
         <li><h4>Dividir primero</h4><p>80 % para aprender, 20 % guardado hasta el final.</p></li>
         <li><h4>Pipeline y CV de 5 pliegues</h4><p>Todo el preprocesado ocurre dentro de cada pliegue, así que no hay fuga de información.</p></li>
         <li><h4>Seis modelos y una referencia</h4><p>Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM, cada uno con búsqueda de parámetros.</p></li>
         <li><h4>Test una sola vez</h4><p>LightGBM se eligió por validación cruzada antes de usar el test.</p></li>
       </ol>
-      <details class="qa"><summary>¿Comprobaste que no hay fuga de información?</summary><p>Sí. <strong>Se excluyen las reseñas, el historial del anfitrión y las columnas de cotización del precio.</strong> La imputación, el escalado y la codificación ocurren dentro de cada pliegue de validación cruzada, y el test se usó una sola vez, al final.</p></details>
-      <details class="qa"><summary>¿Por qué LightGBM se eligió por validación cruzada antes del test?</summary><p>La validación cruzada compara los modelos solo con los datos de entrenamiento, así que el test queda intacto. LightGBM tuvo el menor error de validación cruzada (37,05 EUR). XGBoost sacó 0,5 EUR menos en el test, pero eso está dentro del ruido (los intervalos tienen unos ±3 EUR de ancho), y elegir después al ganador del test haría que el error informado pareciera mejor de lo que es.</p></details>
-      <details class="qa"><summary>¿Cómo sabes que no hay sobreajuste?</summary><p>Validación cruzada dentro de un Pipeline, búsqueda de hiperparámetros solo con los datos de entrenamiento y un test (242 anuncios) usado una vez. El error en test (33,2) está en el mismo rango que el de CV (37,1; con solo 242 anuncios de test esa estimación es ruidosa), y el modelo supera a la referencia en ambos.</p></details>
       <p>KMeans se usó como parte no supervisada (k = 2, silueta 0,19): los segmentos son débiles. La métrica es el error absoluto medio (MAE) en euros por noche.</p>
-      <details class="qa"><summary>¿Qué aportó KMeans?</summary><p>Es la parte no supervisada. <strong>k = 2 con una silueta de 0,19, es decir, segmentos débiles.</strong> Lo cuento con honestidad: el mercado no se separa en grupos claros.</p></details>
-      <details class="qa"><summary>¿Probaste deep learning?</summary><p>No. Con unos 970 registros y variables tabulares, los modelos lineales y de árboles son la opción habitual, y no cabe esperar que una red neuronal ayude.</p></details>
+      <div class="qa-group">
+        <h3 class="qa-label">Preguntas sobre esta sección</h3>
+        <details class="qa"><summary>¿Por qué se usaron seis modelos?</summary><p>Cubren familias distintas, para comprobar si el resultado depende del tipo de modelo: lineal (Ridge), por distancia (KNN), bosques (Random Forest) y boosting (Gradient Boosting, XGBoost, LightGBM). Quedaron estadísticamente empatados, lo que sugiere que la señal de los datos, y no la elección del modelo, limita la precisión.</p></details>
+        <details class="qa"><summary>¿Por qué regresión y por qué MAE?</summary><p>El objetivo es un precio en euros, por eso regresión. <strong>El MAE está en euros por noche, que un anfitrión entiende directamente.</strong> RMSE y R2 se dan como métricas secundarias.</p></details>
+        <details class="qa"><summary>¿Comprobaste que no hay fuga de información?</summary><p>Sí. <strong>Se excluyen las reseñas, el historial del anfitrión y las columnas de cotización del precio.</strong> La imputación, el escalado y la codificación ocurren dentro de cada pliegue de validación cruzada, y el test se usó una sola vez, al final.</p></details>
+        <details class="qa"><summary>¿Por qué LightGBM se eligió por validación cruzada antes del test?</summary><p>La validación cruzada compara los modelos solo con los datos de entrenamiento, así que el test queda intacto. LightGBM tuvo el menor error de validación cruzada (37,05 EUR). XGBoost sacó 0,5 EUR menos en el test, pero eso está dentro del ruido (los intervalos tienen unos ±3 EUR de ancho), y elegir después al ganador del test haría que el error informado pareciera mejor de lo que es.</p></details>
+        <details class="qa"><summary>¿Cómo sabes que no hay sobreajuste?</summary><p>Validación cruzada dentro de un Pipeline, búsqueda de hiperparámetros solo con los datos de entrenamiento y un test (242 anuncios) usado una vez. El error en test (33,2) está en el mismo rango que el de CV (37,1; con solo 242 anuncios de test esa estimación es ruidosa), y el modelo supera a la referencia en ambos.</p></details>
+        <details class="qa"><summary>¿Qué aportó KMeans?</summary><p>Es la parte no supervisada. <strong>k = 2 con una silueta de 0,19, es decir, segmentos débiles.</strong> Lo cuento con honestidad: el mercado no se separa en grupos claros.</p></details>
+        <details class="qa"><summary>¿Probaste deep learning?</summary><p>No. Con unos 970 registros y variables tabulares, los modelos lineales y de árboles son la opción habitual, y no cabe esperar que una red neuronal ayude.</p></details>
+      </div>
     </section>
 
     <!-- 4. RESULTS -->
@@ -170,12 +179,15 @@
       </ul>
       <p>LightGBM: 33,2 EUR (IC 95 % 30,0–36,8). Referencia: 36,2 EUR (IC 95 % 32,8–40,1). La diferencia es de 3,0 EUR (8,4 %), Wilcoxon pareado p = 0,008. R² es de aproximadamente 0,13.</p>
       <p>Los seis modelos están estadísticamente empatados: sus intervalos de validación cruzada se solapan. XGBoost tiene el menor error en test (32,7 EUR), pero LightGBM se eligió por validación cruzada antes de usar el test.</p>
-      <details class="qa"><summary>La mejora es de solo 3 EUR. ¿Merece la pena?</summary><p>La mejora es modesta. <strong>El modelo da una referencia de mercado y un rango habitual; no da precisión al euro.</strong> La cifra de retorno es solo una ilustración (10 EUR de error de precio en unas 180 noches son unos 1.800 EUR al año); no he medido cuánto se equivocan por su cuenta los anfitriones nuevos.</p></details>
-      <details class="qa"><summary>¿La mejora de 3 EUR es real o ruido?</summary><p><strong>Una prueba de Wilcoxon pareada da p = 0,008.</strong> Los dos intervalos del 95 % se solapan, pero la prueba pareada compara ambos modelos sobre los mismos anuncios, que es la comparación correcta.</p></details>
-      <details class="qa"><summary>¿Por qué R2 es solo 0,13?</summary><p>Gran parte del precio depende de cosas que la herramienta no ve: fotos, acabados, la calle exacta y el servicio del anfitrión. La señal en los datos es débil (todas las correlaciones con el precio son menores de 0,25), así que juzgo el modelo frente a una referencia, no frente a una puntuación perfecta.</p></details>
-      <details class="qa"><summary>¿Qué significa el rango de precio?</summary><p>Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento: de -53 a +65 EUR. <strong>Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test.</strong> Es una zona razonable, no un precio exacto.</p></details>
-      <details class="qa"><summary>¿Dónde lo hace peor el modelo?</summary><p>Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. La cobertura del rango baja del 89 % en los baratos al 80 % en los caros, así que es más débil para apartamentos premium. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.</p></details>
-      <details class="qa"><summary>¿El resultado se mantiene si cambias la selección?</summary><p>Comprobé los anuncios con valoración 4,5 o más: misma conclusión, todos los modelos superan la referencia. Con las coordenadas exactas, que la demo no puede usar, el error de CV solo se movió entre 36,1 y 36,4 EUR.</p></details>
+      <div class="qa-group">
+        <h3 class="qa-label">Preguntas sobre esta sección</h3>
+        <details class="qa"><summary>La mejora es de solo 3 EUR. ¿Merece la pena?</summary><p>La mejora es modesta. <strong>El modelo da una referencia de mercado y un rango habitual; no da precisión al euro.</strong> La cifra de retorno es solo una ilustración (10 EUR de error de precio en unas 180 noches son unos 1.800 EUR al año); no he medido cuánto se equivocan por su cuenta los anfitriones nuevos.</p></details>
+        <details class="qa"><summary>¿La mejora de 3 EUR es real o ruido?</summary><p><strong>Una prueba de Wilcoxon pareada da p = 0,008.</strong> Los dos intervalos del 95 % se solapan, pero la prueba pareada compara ambos modelos sobre los mismos anuncios, que es la comparación correcta.</p></details>
+        <details class="qa"><summary>¿Por qué R2 es solo 0,13?</summary><p>Gran parte del precio depende de cosas que la herramienta no ve: fotos, acabados, la calle exacta y el servicio del anfitrión. La señal en los datos es débil (todas las correlaciones con el precio son menores de 0,25), así que juzgo el modelo frente a una referencia, no frente a una puntuación perfecta.</p></details>
+        <details class="qa"><summary>¿Qué significa el rango de precio?</summary><p>Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento: de -53 a +65 EUR. <strong>Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test.</strong> Es una zona razonable, no un precio exacto.</p></details>
+        <details class="qa"><summary>¿Dónde lo hace peor el modelo?</summary><p>Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. La cobertura del rango baja del 89 % en los baratos al 80 % en los caros, así que es más débil para apartamentos premium. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.</p></details>
+        <details class="qa"><summary>¿El resultado se mantiene si cambias la selección?</summary><p>Comprobé los anuncios con valoración 4,5 o más: misma conclusión, todos los modelos superan la referencia. Con las coordenadas exactas, que la demo no puede usar, el error de CV solo se movió entre 36,1 y 36,4 EUR.</p></details>
+      </div>
     </section>
 
     <!-- 5. DRIVERS -->
@@ -190,8 +202,11 @@
         <div class="bar "><span class="bar-label">Dormitorios</span><span class="bar-track"><span class="bar-fill" style="width:12.6%"></span><span class="bar-val">0,7</span></span></div>
       </div>
       <p class="note">Son asociaciones, no causas. Un lavavajillas o un ascensor probablemente señala un edificio mejor.</p>
-      <details class="qa"><summary>¿Cómo se analizaron los factores y cómo se llegó a la conclusión?</summary><p>Con importancia por permutación en el test, usando el modelo final: cada variable se mezcla por turnos (30 repeticiones) y se registra cuánto aumenta el error absoluto medio. Un aumento mayor significa que el modelo depende más de esa variable. Mezclar el lavavajillas subió el error 2,8 EUR y el ascensor 2,0 EUR. Esto muestra lo que usa el modelo, no lo que causa el precio: ambos probablemente representan la calidad del edificio, así que la conclusión es una asociación. La dispersión entre repeticiones es notable (por ejemplo ±0,7 EUR en el lavavajillas), y un gráfico SHAP en el notebook muestra la dirección de los efectos.</p></details>
-      <details class="qa"><summary>¿Un lavavajillas y un ascensor suben el precio?</summary><p><strong>No, es una asociación, no una causa.</strong> Probablemente señalan un edificio mejor o reformado. Añadir uno no tiene por qué subir tu precio, y la demo lo avisa.</p></details>
+      <div class="qa-group">
+        <h3 class="qa-label">Preguntas sobre esta sección</h3>
+        <details class="qa"><summary>¿Cómo se analizaron los factores y cómo se llegó a la conclusión?</summary><p>Con importancia por permutación en el test, usando el modelo final: cada variable se mezcla por turnos (30 repeticiones) y se registra cuánto aumenta el error absoluto medio. Un aumento mayor significa que el modelo depende más de esa variable. Mezclar el lavavajillas subió el error 2,8 EUR y el ascensor 2,0 EUR. Esto muestra lo que usa el modelo, no lo que causa el precio: ambos probablemente representan la calidad del edificio, así que la conclusión es una asociación. La dispersión entre repeticiones es notable (por ejemplo ±0,7 EUR en el lavavajillas), y un gráfico SHAP en el notebook muestra la dirección de los efectos.</p></details>
+        <details class="qa"><summary>¿Un lavavajillas y un ascensor suben el precio?</summary><p><strong>No, es una asociación, no una causa.</strong> Probablemente señalan un edificio mejor o reformado. Añadir uno no tiene por qué subir tu precio, y la demo lo avisa.</p></details>
+      </div>
     </section>
 
     <!-- 6. DEMO -->
@@ -207,8 +222,11 @@
       <p class="note">Asociaciones en anuncios pasados, no una promesa de que un servicio extra suba el precio.</p>
       <p>Ejecútala desde la raíz del repositorio:</p>
       <pre class="code"><code>streamlit run app-streamlit/app.py</code></pre>
-      <details class="qa"><summary>¿Por qué la demo se niega a dar precio en "En otra zona de Madrid"?</summary><p><strong>Porque la herramienta solo da un precio donde tiene evidencia.</strong> Cubre seis barrios del centro; fuera de ellos estaría adivinando.</p></details>
-      <details class="qa"><summary>¿Se puede desplegar?</summary><p>Funciona como app de Streamlit en un portátil, sin coste de licencias. El alojamiento en línea es posible, pero no lo he probado. En producción actualizaría los datos cada trimestre para que los precios sigan al mercado.</p></details>
+      <div class="qa-group">
+        <h3 class="qa-label">Preguntas sobre esta sección</h3>
+        <details class="qa"><summary>¿Por qué la demo se niega a dar precio en "En otra zona de Madrid"?</summary><p><strong>Porque la herramienta solo da un precio donde tiene evidencia.</strong> Cubre seis barrios del centro; fuera de ellos estaría adivinando.</p></details>
+        <details class="qa"><summary>¿Se puede desplegar?</summary><p>Funciona como app de Streamlit en un portátil, sin coste de licencias. El alojamiento en línea es posible, pero no lo he probado. En producción actualizaría los datos cada trimestre para que los precios sigan al mercado.</p></details>
+      </div>
     </section>
 
     <!-- 7. LIMITS -->
@@ -221,15 +239,18 @@
         <li>Solo el centro de Madrid, una captura (septiembre de 2026), precios cotizados.</li>
         <li>Se sobreestiman los anuncios baratos y se subestiman los caros.</li>
       </ul>
-      <details class="qa"><summary>¿Cuál es la mayor limitación?</summary><p><strong>Precisión modesta, con un conjunto de datos pequeño, de una sola captura, con precios cotizados y solo para el centro de Madrid.</strong> Es una referencia para un anfitrión nuevo, no una garantía.</p></details>
-      <details class="qa"><summary>¿Hay riesgo ético o de equidad?</summary><p>Decidí no valorar los barrios según quién vive en ellos: sería perfilar por origen y no es una medida válida de seguridad ni de calidad. El modelo usa solo características del anuncio, sin datos personales. La ficha del modelo enumera los usos fuera de alcance, como fijar precios automáticamente sin que una persona lo revise.</p></details>
       <h3 class="group">Próximos pasos</h3>
       <ul class="plain">
         <li>Otras ciudades y distritos.</li>
         <li>Actualizar los datos cada trimestre.</li>
         <li>Señales de calidad como acabados y texto del anuncio; predecir la ocupación.</li>
       </ul>
-      <details class="qa"><summary>¿Qué harías con más tiempo?</summary><p>Ampliar a otras ciudades y distritos periféricos, actualizar los datos cada trimestre, añadir señales de calidad (acabados, texto del anuncio; fotos con permiso), predecir la ocupación además del precio y hacer que el rango se adapte al nivel de precio. También medir cuánto se equivocan los anfitriones nuevos por su cuenta, para cuantificar el beneficio real.</p></details>
+      <div class="qa-group">
+        <h3 class="qa-label">Preguntas sobre esta sección</h3>
+        <details class="qa"><summary>¿Cuál es la mayor limitación?</summary><p><strong>Precisión modesta, con un conjunto de datos pequeño, de una sola captura, con precios cotizados y solo para el centro de Madrid.</strong> Es una referencia para un anfitrión nuevo, no una garantía.</p></details>
+        <details class="qa"><summary>¿Hay riesgo ético o de equidad?</summary><p>Decidí no valorar los barrios según quién vive en ellos: sería perfilar por origen y no es una medida válida de seguridad ni de calidad. El modelo usa solo características del anuncio, sin datos personales. La ficha del modelo enumera los usos fuera de alcance, como fijar precios automáticamente sin que una persona lo revise.</p></details>
+        <details class="qa"><summary>¿Qué harías con más tiempo?</summary><p>Ampliar a otras ciudades y distritos periféricos, actualizar los datos cada trimestre, añadir señales de calidad (acabados, texto del anuncio; fotos con permiso), predecir la ocupación además del precio y hacer que el rango se adapte al nivel de precio. También medir cuánto se equivocan los anfitriones nuevos por su cuenta, para cuantificar el beneficio real.</p></details>
+      </div>
     </section>
 
     <!-- 8. DOWNLOADS -->
