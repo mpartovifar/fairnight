@@ -132,12 +132,14 @@
     <section id="method">
       <h2>Method</h2>
       <p>Six models and a baseline were compared. The baseline predicts the median price of the neighbourhood.</p>
+      <details class="qa"><summary>Why were six models used?</summary><p>They cover different families, to check whether the result depends on the type of model: linear (Ridge), distance-based (KNN), bagged trees (Random Forest) and boosting (Gradient Boosting, XGBoost, LightGBM). They ended up statistically tied, which suggests that the signal in the data, not the choice of model, limits the accuracy.</p></details>
       <ol class="steps">
         <li><h4>Split first</h4><p>80% to learn, 20% kept aside until the end.</p></li>
         <li><h4>Pipeline and 5-fold CV</h4><p>All preprocessing runs inside each fold, so nothing leaks.</p></li>
         <li><h4>Six models and a baseline</h4><p>Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM, each with a grid search.</p></li>
         <li><h4>Test once</h4><p>LightGBM was chosen by cross-validation before the test set was used.</p></li>
       </ol>
+      <details class="qa"><summary>Why was LightGBM chosen by cross-validation before the test set?</summary><p>Cross-validation compares the models on the training data only, so the test set stays untouched. LightGBM had the lowest cross-validation error (37.05 EUR). XGBoost scored 0.5 EUR lower on the test set, but that is within the noise (the intervals are about ±3 EUR wide), and picking the test winner afterwards would make the reported error look better than it is.</p></details>
       <p>KMeans was used as the unsupervised part (k = 2, silhouette 0.19): the segments are weak. The metric is the mean absolute error (MAE) in euros per night.</p>
     </section>
 

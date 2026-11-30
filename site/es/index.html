@@ -132,12 +132,14 @@
     <section id="method">
       <h2>Método</h2>
       <p>Se compararon seis modelos y una referencia. La referencia predice la mediana de precio del barrio.</p>
+      <details class="qa"><summary>¿Por qué se usaron seis modelos?</summary><p>Cubren familias distintas, para comprobar si el resultado depende del tipo de modelo: lineal (Ridge), por distancia (KNN), bosques (Random Forest) y boosting (Gradient Boosting, XGBoost, LightGBM). Quedaron estadísticamente empatados, lo que sugiere que la señal de los datos, y no la elección del modelo, limita la precisión.</p></details>
       <ol class="steps">
         <li><h4>Dividir primero</h4><p>80 % para aprender, 20 % guardado hasta el final.</p></li>
         <li><h4>Pipeline y CV de 5 pliegues</h4><p>Todo el preprocesado ocurre dentro de cada pliegue, así que no hay fuga de información.</p></li>
         <li><h4>Seis modelos y una referencia</h4><p>Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM, cada uno con búsqueda de parámetros.</p></li>
         <li><h4>Test una sola vez</h4><p>LightGBM se eligió por validación cruzada antes de usar el test.</p></li>
       </ol>
+      <details class="qa"><summary>¿Por qué LightGBM se eligió por validación cruzada antes del test?</summary><p>La validación cruzada compara los modelos solo con los datos de entrenamiento, así que el test queda intacto. LightGBM tuvo el menor error de validación cruzada (37,05 EUR). XGBoost sacó 0,5 EUR menos en el test, pero eso está dentro del ruido (los intervalos tienen unos ±3 EUR de ancho), y elegir después al ganador del test haría que el error informado pareciera mejor de lo que es.</p></details>
       <p>KMeans se usó como parte no supervisada (k = 2, silueta 0,19): los segmentos son débiles. La métrica es el error absoluto medio (MAE) en euros por noche.</p>
     </section>
 

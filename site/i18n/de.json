@@ -152,5 +152,10 @@
   "data_q2_q": "Warum werden Bewertungen, Gastgeber-Historie und exakte Koordinaten nicht genutzt?",
   "data_q2_a": "Neue Gastgebende haben weder Bewertungen noch Historie, ein Modell, das sich darauf stützt, wäre für sie nicht nutzbar. Bewertungen wählen nur aus, welche Inserate behalten werden; sie sind nie Merkmale. Die Demo fragt nach dem Viertel, nicht nach der genauen Adresse, und ohne Koordinaten bewegte sich der Kreuzvalidierungsfehler nur zwischen 36,1 und 36,4 EUR.",
 
+  "method_q1_q": "Warum wurden sechs Modelle verwendet?",
+  "method_q1_a": "Sie decken verschiedene Familien ab, um zu prüfen, ob das Ergebnis vom Modelltyp abhängt: linear (Ridge), abstandsbasiert (KNN), Wälder (Random Forest) und Boosting (Gradient Boosting, XGBoost, LightGBM). Sie sind statistisch gleichauf, was nahelegt, dass das Signal in den Daten und nicht die Modellwahl die Genauigkeit begrenzt.",
+  "method_q2_q": "Warum wurde LightGBM per Kreuzvalidierung gewählt, bevor der Test genutzt wurde?",
+  "method_q2_a": "Die Kreuzvalidierung vergleicht die Modelle nur auf den Trainingsdaten, der Test bleibt unberührt. LightGBM hatte den niedrigsten Kreuzvalidierungsfehler (37,05 EUR). XGBoost lag im Test 0,5 EUR niedriger, aber das liegt im Rauschen (die Intervalle sind etwa ±3 EUR breit), und den Testsieger nachträglich zu wählen, ließe den berichteten Fehler besser aussehen, als er ist.",
+
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }

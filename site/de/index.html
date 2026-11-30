@@ -132,12 +132,14 @@
     <section id="method">
       <h2>Methode</h2>
       <p>Sechs Modelle und eine Referenz wurden verglichen. Die Referenz sagt den Median des Viertels voraus.</p>
+      <details class="qa"><summary>Warum wurden sechs Modelle verwendet?</summary><p>Sie decken verschiedene Familien ab, um zu prüfen, ob das Ergebnis vom Modelltyp abhängt: linear (Ridge), abstandsbasiert (KNN), Wälder (Random Forest) und Boosting (Gradient Boosting, XGBoost, LightGBM). Sie sind statistisch gleichauf, was nahelegt, dass das Signal in den Daten und nicht die Modellwahl die Genauigkeit begrenzt.</p></details>
       <ol class="steps">
         <li><h4>Zuerst teilen</h4><p>80 % zum Lernen, 20 % bis zum Schluss zurückgehalten.</p></li>
         <li><h4>Pipeline und 5-fach-CV</h4><p>Die gesamte Vorverarbeitung läuft in jedem Fold, es entsteht kein Datenleck.</p></li>
         <li><h4>Sechs Modelle und eine Referenz</h4><p>Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM, jeweils mit Parametersuche.</p></li>
         <li><h4>Test nur einmal</h4><p>LightGBM wurde per Kreuzvalidierung gewählt, bevor der Test genutzt wurde.</p></li>
       </ol>
+      <details class="qa"><summary>Warum wurde LightGBM per Kreuzvalidierung gewählt, bevor der Test genutzt wurde?</summary><p>Die Kreuzvalidierung vergleicht die Modelle nur auf den Trainingsdaten, der Test bleibt unberührt. LightGBM hatte den niedrigsten Kreuzvalidierungsfehler (37,05 EUR). XGBoost lag im Test 0,5 EUR niedriger, aber das liegt im Rauschen (die Intervalle sind etwa ±3 EUR breit), und den Testsieger nachträglich zu wählen, ließe den berichteten Fehler besser aussehen, als er ist.</p></details>
       <p>KMeans diente als unüberwachter Teil (k = 2, Silhouette 0,19): die Segmente sind schwach. Die Kennzahl ist der mittlere absolute Fehler (MAE) in Euro pro Nacht.</p>
     </section>
 

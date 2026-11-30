@@ -152,5 +152,10 @@
   "data_q2_q": "¿Por qué no se usan reseñas, historial del anfitrión ni coordenadas exactas?",
   "data_q2_a": "Un anfitrión nuevo no tiene reseñas ni historial, así que un modelo que dependiera de ellos no le serviría. Las reseñas solo seleccionan qué anuncios se conservan; nunca son variables. La demo pide el barrio, no la dirección exacta, y quitar las coordenadas movió el error de validación cruzada solo entre 36,1 y 36,4 EUR.",
 
+  "method_q1_q": "¿Por qué se usaron seis modelos?",
+  "method_q1_a": "Cubren familias distintas, para comprobar si el resultado depende del tipo de modelo: lineal (Ridge), por distancia (KNN), bosques (Random Forest) y boosting (Gradient Boosting, XGBoost, LightGBM). Quedaron estadísticamente empatados, lo que sugiere que la señal de los datos, y no la elección del modelo, limita la precisión.",
+  "method_q2_q": "¿Por qué LightGBM se eligió por validación cruzada antes del test?",
+  "method_q2_a": "La validación cruzada compara los modelos solo con los datos de entrenamiento, así que el test queda intacto. LightGBM tuvo el menor error de validación cruzada (37,05 EUR). XGBoost sacó 0,5 EUR menos en el test, pero eso está dentro del ruido (los intervalos tienen unos ±3 EUR de ancho), y elegir después al ganador del test haría que el error informado pareciera mejor de lo que es.",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

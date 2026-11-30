@@ -152,5 +152,10 @@
   "data_q2_q": "Why are reviews, host history and exact coordinates not used?",
   "data_q2_a": "A new host has no reviews or host history, so a model that relied on them could not be used by that person. Reviews only select which listings are kept; they are never features. The demo asks for the neighbourhood, not the exact address, and leaving out coordinates changed the cross-validation error only between 36.1 and 36.4 EUR.",
 
+  "method_q1_q": "Why were six models used?",
+  "method_q1_a": "They cover different families, to check whether the result depends on the type of model: linear (Ridge), distance-based (KNN), bagged trees (Random Forest) and boosting (Gradient Boosting, XGBoost, LightGBM). They ended up statistically tied, which suggests that the signal in the data, not the choice of model, limits the accuracy.",
+  "method_q2_q": "Why was LightGBM chosen by cross-validation before the test set?",
+  "method_q2_a": "Cross-validation compares the models on the training data only, so the test set stays untouched. LightGBM had the lowest cross-validation error (37.05 EUR). XGBoost scored 0.5 EUR lower on the test set, but that is within the noise (the intervals are about ±3 EUR wide), and picking the test winner afterwards would make the reported error look better than it is.",
+
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }
