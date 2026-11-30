@@ -63,7 +63,7 @@ No. With about 970 rows and tabular features, linear and tree-based models are t
 ## About the results
 
 **13. The gain is only 3 EUR. Is it worth it?**
-It is modest and I say so. **The value is not accuracy to the euro: it is a market reference and a range for someone who has none.** The ROI figure is only an illustration (10 EUR of mispricing on about 180 nights is about 1,800 EUR a year); I did not measure how wrong first-time hosts' own guesses are.
+The gain is modest. **The model gives a market reference and a typical range; it does not give accuracy to the euro.** The ROI figure is only an illustration (10 EUR of mispricing on about 180 nights is about 1,800 EUR a year); I did not measure how wrong first-time hosts' own guesses are.
 
 **14. Is the 3 EUR gain real or just noise?**
 **A paired Wilcoxon test gives p = 0.008.** The two 95% intervals overlap, but the paired test compares the two models on the same listings, which is the right comparison.

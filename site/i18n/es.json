@@ -103,5 +103,20 @@
   "dl_code": "Código fuente",
   "dl_code_d": "Repositorio en GitHub",
 
+  "nav_qa": "P&amp;R",
+  "qa_intro": "Respuestas a preguntas sobre los datos, el método y los resultados.",
+  "problem_p3": "El alcance es estrecho a propósito: un tipo de apartamento en una zona, para que los anuncios sean comparables. Los anuncios de entrenamiento están activos y bien valorados, así que el modelo aprende de precios que funcionan y no de anuncios vacíos o descuidados.",
+  "glance_title": "De un vistazo",
+  "glance_data_t": "Datos",
+  "glance_data_v": "1.209 anuncios públicos de Inside Airbnb del centro de Madrid: 967 para entrenar y 242 reservados para el test.",
+  "glance_model_t": "Qué hace el modelo",
+  "glance_model_v": "Sugiere un precio por noche y un rango habitual del 80 % a partir de 19 variables del apartamento.",
+  "glance_base_t": "Referencia",
+  "glance_base_v": "La mediana de precio del barrio.",
+  "glance_res_t": "Resultado",
+  "glance_res_v": "Error en test de 33,2 EUR por noche frente a 36,2 EUR de la referencia: 3,0 EUR (8,4 %) menos, Wilcoxon pareado p = 0,008. R² es de aproximadamente 0,13. Se compararon seis modelos y están estadísticamente empatados.",
+  "glance_lim_t": "Límites",
+  "glance_lim_v": "Solo el centro de Madrid, una captura de septiembre de 2026, precios cotizados. El resultado es una zona razonable, no un precio exacto.",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }
