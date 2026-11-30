@@ -26,7 +26,7 @@ Lernnotizen für die Präsentation. Alle Zahlen stammen aus den Projektdateien (
 **Neue Gastgebende kennen den Markt nicht, und ein falscher Preis kostet Buchungen (zu hoch) oder Einnahmen (zu niedrig).** Das Werkzeug gibt vor der Veröffentlichung eine Referenz.
 
 **2. Woher stammen die Daten, und dürfen Sie sie nutzen?**
-Von Inside Airbnb, Madrid, erhoben am 17. September 2026, Lizenz CC BY 4.0. Ich nenne die Quelle und veröffentliche die Daten nicht erneut; deshalb liegt `data/` nicht im Repository, und das README erklärt den Download.
+Von Inside Airbnb, Madrid, Datenstand vom 17. September 2026, Lizenz CC BY 4.0. Ich nenne die Quelle und veröffentliche die Daten nicht erneut; deshalb liegt `data/` nicht im Repository, und das README erklärt den Download.
 
 **3. Warum nur 1.209 von 23.109 Inseraten?**
 **Ich habe nur die Gruppe behalten, für die das Werkzeug gedacht ist:** ganze Wohnungen für bis zu 2 Gäste und höchstens 1 Schlafzimmer, aktiv (eine Bewertung im letzten Jahr), mit mindestens 4 Sternen, innerhalb von 1,3 km um die Puerta del Sol und mit einem Preisangebot für bis zu 14 Nächte.
@@ -81,7 +81,7 @@ Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwisc
 **Nein, das ist ein Zusammenhang, keine Ursache.** Sie deuten vermutlich auf ein besseres oder saniertes Gebäude hin. Ein zusätzliches Merkmal erhöht Ihren Preis nicht unbedingt, und die Demo weist darauf hin.
 
 **19. Hält das Ergebnis, wenn Sie die Auswahl ändern?**
-Ich habe Inserate mit Bewertung ab 4,5 geprüft: gleiche Schlussfolgerung, jedes Modell schlägt die Referenz. Bei den exakten Koordinaten, die die Demo nicht nutzen kann, bewegte sich der CV-Fehler nur zwischen 36,1 und 36,4 EUR.
+**Die Schlussfolgerung hält, aber das beste Modell wechselt.** Mit einem strengeren Filter (Bewertung ab 4,5, 1.032 Inserate) schlägt weiterhin jedes Modell die Referenz in der Kreuzvalidierung (39,9 EUR), aber das beste Modell ist nun der Random Forest (35,9 EUR), ein weiteres Zeichen, dass die Modelle gleichauf sind. Im Test dieser Tabelle liegt KNN gleichauf mit der Referenz (36,4 gegenüber 36,3 EUR).
 
 ## Zu Demo, Umfang und Ethik
 
@@ -89,7 +89,7 @@ Ich habe Inserate mit Bewertung ab 4,5 geprüft: gleiche Schlussfolgerung, jedes
 **Weil das Werkzeug nur dort einen Preis nennt, wo es Belege hat.** Es deckt sechs zentrale Viertel ab; außerhalb würde es raten.
 
 **21. Warum nutzen Sie keine Koordinaten, Bewertungen oder Fotos?**
-Neue Gastgebende haben keine Bewertungen, und die Demo kennt nur das Viertel, nicht die genaue Adresse. Fotos nutze ich nicht, weil ich sie nicht abgerufen habe: Sie gehören den Gastgebenden, und die Bedingungen von Airbnb erlauben keinen automatisierten Zugriff. Fotos sind ein möglicher nächster Schritt, nur mit Erlaubnis.
+Neue Gastgebende haben keine Bewertungen, und die Demo kennt nur das Viertel, nicht die genaue Adresse. Fotos nutze ich nicht, weil ich sie nicht abgerufen habe: Sie gehören den Gastgebenden, und die Bedingungen von Airbnb erlauben keinen automatisierten Zugriff. Fotos sind ein möglicher nächster Schritt, nur mit Erlaubnis. Das Ersetzen exakter Koordinaten, Distanzen und Dichte durch die Lage auf Viertelebene erhöhte den Kreuzvalidierungsfehler des Random Forest nur um etwa 0,3 EUR (36,07 auf 36,38; Rauschen etwa 2,2 EUR).
 
 **22. Gibt es ein ethisches oder Fairness-Risiko?**
 Ich habe entschieden, Viertel nicht danach zu bewerten, wer dort wohnt: Das wäre Profiling nach Herkunft und kein gültiges Maß für Sicherheit oder Qualität. Das Modell nutzt nur Merkmale des Inserats, keine personenbezogenen Daten. Die Modellkarte nennt Verwendungen außerhalb des Umfangs, etwa automatische Preisgestaltung ohne Kontrolle durch einen Menschen.

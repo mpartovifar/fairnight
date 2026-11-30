@@ -45,7 +45,7 @@ Evaluated once on 242 listings not used for training or model choice. Error is t
 
 | | |
 |---|---|
-| Source | [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, collected 17 September 2026 |
+| Source | [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, snapshot dated 17 September 2026 (`last_scraped` values in the file: 19 to 22 September 2026) |
 | Licence | Creative Commons Attribution 4.0 (CC BY 4.0) |
 | Size | 23,109 listings, filtered to 1,209 (967 train, 242 test) |
 | Selection | Entire homes for up to 2 guests and at most 1 bedroom, active in the last year, rated 4 stars or more, within 1.3 km of Puerta del Sol |
@@ -54,10 +54,25 @@ Evaluated once on 242 listings not used for training or model choice. Error is t
 
 The data must not be republished, so it is **not stored in this repository**. Download these files from Inside Airbnb and put them in `data/raw/`:
 
-- `listings.csv.gz` (detailed listings)
-- `reviews.csv.gz` (detailed reviews)
-- `neighbourhoods.geojson`
-- `calendar.csv.gz` (optional, not used)
+- [`listings.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/listings.csv.gz) (detailed listings)
+- [`reviews.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/reviews.csv.gz) (detailed reviews)
+- [`neighbourhoods.geojson`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/visualisations/neighbourhoods.geojson)
+- [`calendar.csv.gz`](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17/data/calendar.csv.gz) (optional, not used)
+
+**Filter funnel.** `python -m src.data_processing` prints these counts (so does notebook 02); compare them with your download. Terms of use: [Inside Airbnb data policies](https://insideairbnb.com/data-policies/).
+
+| Step | Listings |
+|---|---:|
+| Listings in Madrid (raw) | 23,109 |
+| Entire homes | 16,182 |
+| Up to 2 guests and at most 1 bedroom | 4,716 |
+| With a price | 3,864 |
+| Price quoted for a stay of up to 14 nights | 2,879 |
+| Price between 20 and 300 EUR | 2,674 |
+| After removing duplicate ids | 2,674 |
+| At least 1 review in the last year | 2,437 |
+| Guest rating 4.0 or higher | 2,368 |
+| Within 1.3 km of Puerta del Sol (final) | 1,209 |
 
 Metro station coordinates come from OpenStreetMap contributors (ODbL), downloaded with the Overpass API:
 

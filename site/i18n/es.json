@@ -33,7 +33,7 @@
   "track_mid_cap": "Estimado a partir de los datos",
   "track_high_cap": "Calendario vacío",
 
-  "data_p1": "Anuncios públicos de Madrid de Inside Airbnb, recogidos el 17 de septiembre de 2026 (CC BY 4.0). Las ubicaciones de las estaciones de metro vienen de OpenStreetMap.",
+  "data_p1": "Anuncios públicos de Madrid de Inside Airbnb, captura fechada el 17 de septiembre de 2026 (CC BY 4.0). Las ubicaciones de las estaciones de metro vienen de OpenStreetMap.",
   "data_p2": "Los anuncios se filtraron a viviendas enteras para hasta 2 huéspedes y como máximo 1 dormitorio, activas en el último año, con valoración de 4 estrellas o más y a menos de 1,3 km de la Puerta del Sol.",
   "data_p3": "El modelo usa 19 variables que conoce un anfitrión nuevo: barrio, valoración de la zona, tamaño, noches mínimas, tipo de propiedad y 10 servicios. No se usan reseñas, historial del anfitrión ni coordenadas exactas.",
   "stat_raw": "anuncios en Madrid",
@@ -148,7 +148,7 @@
   "data_q1_q": "¿Por qué se eligió este alcance?",
   "data_q1_a": "De los 23.109 anuncios de Madrid, quedan 1.209 tras el filtrado. Corresponde al caso estudiado: un apartamento pequeño para un anfitrión nuevo en el centro de Madrid, de modo que los anuncios sean comparables. Exigir una reseña en el último año y 4 estrellas o más hace que el modelo aprenda de precios que funcionan, no de anuncios vacíos o descuidados. La consecuencia es que describe lo que cobran anuncios activos y bien valorados, no lo que podría cobrar uno malo.",
   "data_q2_q": "¿Por qué no se usan reseñas, historial del anfitrión ni coordenadas exactas?",
-  "data_q2_a": "Un anfitrión nuevo no tiene reseñas ni historial, así que un modelo que dependiera de ellos no le serviría. Las reseñas solo seleccionan qué anuncios se conservan; nunca son variables. La demo pide el barrio, no la dirección exacta, y quitar las coordenadas movió el error de validación cruzada solo entre 36,1 y 36,4 EUR. Tampoco se usan fotos: no se descargaron, porque pertenecen a los anfitriones y las condiciones de la plataforma no permiten el acceso automatizado.",
+  "data_q2_a": "Un anfitrión nuevo no tiene reseñas ni historial, así que un modelo que dependiera de ellos no le serviría. Las reseñas solo seleccionan qué anuncios se conservan; nunca son variables. La demo pide el barrio, no la dirección exacta, y sustituir las coordenadas exactas, las distancias y la densidad por la ubicación a nivel de barrio subió el error de validación cruzada del random forest solo unos 0,3 EUR (de 36,07 a 36,38; ruido de unos 2,2 EUR). Tampoco se usan fotos: no se descargaron, porque pertenecen a los anfitriones y las condiciones de la plataforma no permiten el acceso automatizado.",
 
   "method_q1_q": "¿Por qué se usaron seis modelos?",
   "method_q1_a": "Cubren familias distintas, para comprobar si el resultado depende del tipo de modelo: lineal (Ridge), por distancia (KNN), bosques (Random Forest) y boosting (Gradient Boosting, XGBoost, LightGBM). Quedaron estadísticamente empatados, lo que sugiere que la señal de los datos, y no la elección del modelo, limita la precisión.",
@@ -159,6 +159,28 @@
   "drivers_q_a": "Con importancia por permutación en el test, usando el modelo final: cada variable se mezcla por turnos (30 repeticiones) y se registra cuánto aumenta el error absoluto medio. Un aumento mayor significa que el modelo depende más de esa variable. Mezclar el lavavajillas subió el error 2,8 EUR y el ascensor 2,0 EUR. Esto muestra lo que usa el modelo, no lo que causa el precio: ambos probablemente representan la calidad del edificio, así que la conclusión es una asociación. La dispersión entre repeticiones es notable (por ejemplo ±0,7 EUR en el lavavajillas), y un gráfico SHAP en el notebook muestra la dirección de los efectos.",
 
   "qa_label": "Preguntas sobre esta sección",
+
+  "data_ref_title": "Datos utilizados",
+  "data_ref_intro": "Inside Airbnb, Madrid, captura fechada el 17 de septiembre de 2026 (los valores last_scraped del archivo van del 19 al 22 de septiembre de 2026). Descarga los archivos y compara.",
+  "data_files_title": "Archivos de origen",
+  "data_file1": "Anuncios, precios y variables",
+  "data_file2": "Solo fechas de reseñas: exploración y comprobación de coherencia",
+  "data_file3": "Límites de los barrios",
+  "data_file4": "No se usa",
+  "data_file5": "Estaciones de metro de OpenStreetMap (Overpass): solo análisis exploratorio",
+  "data_terms": "Condiciones de uso: políticas de datos de Inside Airbnb",
+  "data_funnel_title": "De 23.109 anuncios a 1.209",
+  "data_f1": "Anuncios en Madrid (sin filtrar)",
+  "data_f2": "Viviendas enteras",
+  "data_f3": "Hasta 2 huéspedes y como máximo 1 dormitorio",
+  "data_f4": "Con precio",
+  "data_f5": "Precio cotizado para una estancia de hasta 14 noches",
+  "data_f6": "Precio entre 20 y 300 EUR",
+  "data_f7": "Tras eliminar ids duplicados",
+  "data_f8": "Al menos 1 reseña en el último año",
+  "data_f9": "Valoración de 4,0 o más",
+  "data_f10": "A menos de 1,3 km de la Puerta del Sol (final)",
+  "data_funnel_note": "Lo imprimen python -m src.data_processing y el notebook 02. Ejecútalo con los archivos descargados para comprobar los recuentos.",
 
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

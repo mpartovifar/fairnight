@@ -15,6 +15,18 @@ ROOT = SITE.parent
 LANGS = ["en", "es", "de"]  # first one is served at the site root
 REPO_URL = "https://github.com/mpartovifar/fairnight"
 DEMO_URL = "https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/"
+DATA_BASE = "https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17"
+POLICY_URL = "https://insideairbnb.com/data-policies/"
+OSM_URL = "https://www.openstreetmap.org/copyright"
+# Source files: (name shown, link, i18n key of the description)
+DATA_FILES = [
+    ("listings.csv.gz", f"{DATA_BASE}/data/listings.csv.gz", "data_file1"),
+    ("reviews.csv.gz", f"{DATA_BASE}/data/reviews.csv.gz", "data_file2"),
+    ("neighbourhoods.geojson", f"{DATA_BASE}/visualisations/neighbourhoods.geojson", "data_file3"),
+    ("calendar.csv.gz", f"{DATA_BASE}/data/calendar.csv.gz", "data_file4"),
+]
+# Listings left after each filter (printed by src/data_processing.py, notebook 02)
+FUNNEL = [23109, 16182, 4716, 3864, 2879, 2674, 2674, 2437, 2368, 1209]
 
 # numbers shown on the page (same source as the models/ result files and the notebook)
 MODELS = [  # name, test MAE (EUR per night), style
@@ -131,6 +143,32 @@ def qa_items(lang):
     }
 
 
+def data_ref(lang, t):
+    """The files used and the filter funnel, as two small tables."""
+    rows = [
+        f'<tr><td><a href="{url}" rel="noopener" target="_blank">{name}</a></td><td>{t[key]}</td></tr>'
+        for name, url, key in DATA_FILES
+    ]
+    rows.append(
+        f'<tr><td><a href="{OSM_URL}" rel="noopener" target="_blank">OpenStreetMap</a></td>'
+        f'<td>{t["data_file5"]}</td></tr>'
+    )
+    steps = [
+        f'<tr><td>{t[f"data_f{i}"]}</td><td class="num">{thousands(n, lang)}</td></tr>'
+        for i, n in enumerate(FUNNEL, start=1)
+    ]
+    link = f'<a href="{POLICY_URL}" rel="noopener" target="_blank">{t["data_terms"]}</a>'
+    parts = [
+        f'<h3 class="group">{t["data_ref_title"]}</h3>',
+        f'<p>{t["data_ref_intro"]}</p>',
+        f'<table class="ref"><caption>{t["data_files_title"]}</caption><tbody>{"".join(rows)}</tbody></table>',
+        f'<p class="note">{link}</p>',
+        f'<table class="ref"><caption>{t["data_funnel_title"]}</caption><tbody>{"".join(steps)}</tbody></table>',
+        f'<p class="note">{t["data_funnel_note"]}</p>',
+    ]
+    return "\n      ".join(parts)
+
+
 def copy_downloads():
     dest = SITE / "downloads"
     dest.mkdir(exist_ok=True)
@@ -181,7 +219,8 @@ def build():
             n_raw=thousands(23109, lang), n_used=thousands(1209, lang), n_features="19",
             big_lgbm=num(33.2, lang), big_base=num(36.2, lang),
             results_bars=bars(MODELS, lang, t, vmax=40), drivers_bars=bars(DRIVERS, lang, t, vmax=3.4),
-            demo_ranges=ranges(lang, t), downloads=downloads(lang, t, base), **qa_items(lang),
+            demo_ranges=ranges(lang, t), downloads=downloads(lang, t, base),
+            data_ref=data_ref(lang, t), **qa_items(lang),
         )
         html = fill(template, ctx)
         out = SITE / page_path(lang)
