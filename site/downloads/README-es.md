@@ -2,45 +2,64 @@
 
 [English](README.md) | **Español** | [Deutsch](README-de.md)
 
-![CI](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml/badge.svg)](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml)
+[![Pages](https://github.com/mpartovifar/fairnight/actions/workflows/pages.yml/badge.svg)](https://mpartovifar.github.io/fairnight/)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+![Licencia del código](https://img.shields.io/badge/c%C3%B3digo-MIT-green)
+![Licencia de los documentos](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)
 
-**Pregunta:** soy anfitrión por primera vez con un estudio pequeño o un apartamento de un dormitorio para hasta 2 huéspedes en el centro de Madrid (a unos 20 minutos a pie de la Puerta del Sol). ¿Qué precio por noche debería cobrar para competir con los anuncios bien valorados?
+Un proyecto de aprendizaje automático que sugiere un precio por noche, con un rango habitual, para un apartamento pequeño del centro de Madrid.
 
-Un proyecto de aprendizaje automático que sugiere un precio por noche basado en datos (con un rango habitual) para que los anfitriones nuevos no pongan un precio demasiado alto ni demasiado bajo. Incluye una demo en Streamlit en español, inglés y alemán.
+| | |
+|---|---|
+| **Sitio del proyecto** | <https://mpartovifar.github.io/fairnight/es/index.html> (español, inglés, alemán) |
+| **Demo en directo** | <https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/> |
+| **Presentación** | [Español](docs/presentation-es.pptx) · [English](docs/presentation-en.pptx) · [Deutsch](docs/presentation-de.pptx) |
+| **Ficha del modelo** | [MODEL_CARD.md](MODEL_CARD.md) (en inglés) |
 
 *Un proyecto independiente, sin afiliación, respaldo ni patrocinio de Airbnb ni de Inside Airbnb (véase [DATA_NOTICE.md](DATA_NOTICE.md), en inglés).*
 
-## Resultados
+## Resumen
 
-Entrenado con unos 970 apartamentos pequeños activos y bien valorados (4+ estrellas); evaluado una sola vez con 242 anuncios no vistos.
+**Pregunta.** Un anfitrión nuevo tiene un estudio pequeño o un apartamento de un dormitorio para hasta 2 huéspedes en el centro de Madrid, a unos 20 minutos a pie de la Puerta del Sol. ¿Qué precio por noche debería cobrar para competir con los anuncios bien valorados?
+
+**Enfoque.** Se filtran los anuncios públicos de Inside Airbnb (Madrid, 17 de septiembre de 2026) a este caso, y quedan 1.209 anuncios: 967 para entrenar y 242 reservados para una única prueba final. Se comparan seis modelos de regresión y una referencia con búsqueda de parámetros y validación cruzada. El modelo final es LightGBM, elegido por validación cruzada antes de usar el conjunto de test.
+
+**Hallazgo.** El modelo mejora a la referencia (la mediana de precio del barrio) de forma modesta pero real. Su resultado es una zona razonable, no un precio exacto.
+
+## Resultados principales
+
+Evaluado una sola vez con 242 anuncios que no se usaron para entrenar ni para elegir el modelo. El error es el error absoluto medio (MAE) en EUR por noche; menor es mejor.
 
 | | MAE por noche en test |
 |---|---|
 | Modelo final (LightGBM) | **33,2 EUR** (IC 95 % 30,0-36,8) |
 | Referencia (mediana de precio del barrio) | 36,2 EUR (IC 95 % 32,8-40,1) |
 
-- El modelo mejora a la referencia en unos **3,0 EUR (8,4 %)** (Wilcoxon pareado p = 0,008); el R2 ronda 0,13.
-- Seis modelos (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) están estadísticamente empatados; LightGBM se eligió por validación cruzada antes de mirar el conjunto de test.
-- Un lavavajillas y un ascensor son las señales más fuertes (probablemente indicadores de la calidad del edificio, no causas).
-- El rango del 80 % es amplio (unos 118 EUR): hay que leer el resultado como una zona razonable, no como un precio exacto.
-
-## Limitaciones
-
-- Solo el centro de Madrid (a unos 1,3 km de la Puerta del Sol); otras ciudades y distritos periféricos quedan para más adelante. La demo se niega a dar un precio fuera de los seis barrios cubiertos.
-- Unas 970 filas de entrenamiento, una sola captura de septiembre de 2026, precios cotizados (no realizados), sin fotos ni texto de reseñas.
-- Las reseñas y valoraciones se usan para seleccionar los anuncios de entrenamiento y en el análisis exploratorio, nunca como variables del modelo (un anfitrión nuevo no tiene ninguna).
+- El modelo mejora a la referencia en unos **3,0 EUR (8,4 %)** (Wilcoxon pareado p = 0,008); el R² ronda 0,13.
+- Seis modelos (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) están estadísticamente empatados; sus intervalos de validación cruzada se solapan. XGBoost tiene el menor error en test (32,7 EUR), pero LightGBM se eligió antes por validación cruzada.
+- Un lavavajillas y un ascensor son las señales más fuertes (importancia por permutación). Probablemente representan la calidad del edificio; son asociaciones, no causas.
+- El rango habitual del 80 % tiene unos 118 EUR de ancho y cubrió el 85 % de los anuncios de test.
 
 ## Datos
 
-Fuente: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, captura del 17 de septiembre de 2026. Licencia: Creative Commons Atribución 4.0 (CC BY 4.0); cita a Inside Airbnb como fuente, con la ubicación y la fecha de recogida. Los datos no deben republicarse, por eso no se guardan en este repositorio. Las condiciones de uso están en [DATA_NOTICE.md](DATA_NOTICE.md) (en inglés).
+| | |
+|---|---|
+| Fuente | [Inside Airbnb](https://insideairbnb.com/get-the-data/), Madrid, recogidos el 17 de septiembre de 2026 |
+| Licencia | Creative Commons Atribución 4.0 (CC BY 4.0) |
+| Tamaño | 23.109 anuncios, filtrados a 1.209 (967 entrenamiento, 242 test) |
+| Selección | Viviendas enteras para hasta 2 huéspedes y como máximo 1 dormitorio, activas en el último año, con 4 estrellas o más, a menos de 1,3 km de la Puerta del Sol |
+| Variables | 19: barrio, valoración de la zona, tamaño, noches mínimas, tipo de propiedad, 10 servicios |
+| No se usan como variables | Reseñas, historial del anfitrión, coordenadas exactas, fotos, texto |
 
-Los datos no se guardan en este repositorio. Descarga estos archivos y colócalos en `data/raw/`:
+Los datos no deben republicarse, por eso **no se guardan en este repositorio**. Descarga estos archivos de Inside Airbnb y colócalos en `data/raw/`:
+
 - `listings.csv.gz` (anuncios detallados)
 - `reviews.csv.gz` (reseñas detalladas)
 - `neighbourhoods.geojson`
 - `calendar.csv.gz` (opcional, no se usa)
 
-Coordenadas de las estaciones de metro: colaboradores de OpenStreetMap (ODbL), descargadas con la API Overpass en `data/raw/metro-stations/stations.json`:
+Las coordenadas de las estaciones de metro vienen de los colaboradores de OpenStreetMap (ODbL), descargadas con la API Overpass:
 
 ```
 mkdir -p data/raw/metro-stations
@@ -49,9 +68,20 @@ curl -A "ml-study-project" -o data/raw/metro-stations/stations.json \
   https://overpass-api.de/api/interpreter
 ```
 
-## Instalación
+Cita a Inside Airbnb como fuente, con la ubicación y la fecha de recogida. Condiciones de uso: [DATA_NOTICE.md](DATA_NOTICE.md) (en inglés).
 
-Python 3.12.
+## Método
+
+1. **Dividir primero:** 80 % entrenamiento, 20 % test (semilla 42). El test se usa una sola vez, al final.
+2. **Pipeline:** la imputación, el escalado y la codificación ocurren dentro de cada pliegue de validación cruzada, así que no hay fuga de información.
+3. **Modelos:** Ridge, KNN, Random Forest, Gradient Boosting, XGBoost y LightGBM, cada uno con `GridSearchCV` (5 pliegues, puntuado con MAE), más una referencia que predice la mediana del barrio. KMeans es la parte no supervisada (k = 2, silueta 0,19: segmentos débiles).
+4. **Evaluación:** MAE, RMSE y R² en el test reservado, intervalos de confianza por bootstrap, una prueba de Wilcoxon pareada frente a la referencia, resultados por grupo e importancia por permutación.
+
+Los detalles y todas las figuras están en los notebooks y en la [ficha del modelo](MODEL_CARD.md) (en inglés).
+
+## Reproducir
+
+Python 3.12. Las versiones de las dependencias están fijadas en `requirements.txt`.
 
 ```
 python3 -m venv .venv
@@ -59,50 +89,81 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Ejecución
-
-Desde la raíz del repositorio:
+Con los datos en `data/raw/` (véase Datos), desde la raíz del repositorio:
 
 ```
 python -m src.data_processing   # data/raw -> data/processed
 python -m src.training          # entrena los modelos, escribe data/train, data/test y models/
-python -m src.evaluation        # evalúa los modelos con data/test
+python -m src.evaluation        # puntúa los modelos con data/test
 streamlit run app-streamlit/app.py
 ```
 
-Los modelos entrenados ya están en `models/`, así que la app funciona sin reentrenar (solo necesita `models/`, no `data/`).
+Los modelos entrenados ya están en `models/`, así que la demo funciona sin reentrenar. Solo necesita `models/`, no `data/`. Ejecuta `make help` para ver todos los atajos.
 
-## Pruebas
+### Pruebas
 
 ```
 pip install -r requirements-dev.txt
-ruff check .
-bandit -q -r src app-streamlit scripts -ll
-pytest --cov=src
+make check          # ruff, bandit, comprobación de privacidad y pytest con cobertura
 ```
 
-O todo de una vez: `make check` (`make help` lista todos los objetivos: `data`, `train`, `evaluate`, `app`, `test`, `lint`, `security`, `privacy`, `changelog`).
+Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de parámetros. Las mismas comprobaciones se ejecutan en GitHub Actions en cada push.
 
-Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. La cobertura la muestra `pytest --cov=src` y el registro del CI. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de hiperparámetros. Las mismas comprobaciones se ejecutan en GitHub Actions con cada push (`.github/workflows/ci.yml`).
+## Estructura del repositorio
 
-## Estructura
+```
+data/            raw, processed, train, test (el contenido está en .gitignore)
+notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
+src/             data_processing.py, training.py, evaluation.py, baseline.py
+models/          trained-model-<n>.pkl, final-model.pkl, resultados de validación cruzada y de test
+app-streamlit/   la app de demostración y su requirements.txt
+tests/           pruebas automáticas (pytest)
+scripts/         scripts auxiliares (generador del changelog, comprobación de privacidad)
+docs/            presentación (en, es, de), informe, notas de preguntas y respuestas, tech stack
+site/            sitio de una página del proyecto (python site/build.py lo regenera)
+.github/         CI y el workflow de GitHub Pages
+```
 
-- `data/`: `raw`, `processed`, `train`, `test` (contenido ignorado por git)
-- `notebooks/`: `01-data-sources`, `02-cleaning-eda`, `03-training-evaluation`
-- `src/`: `data_processing.py`, `training.py`, `evaluation.py`, `baseline.py`
-- `tests/`: pruebas automáticas (pytest)
-- `MODEL_CARD.md`: qué hace el modelo, su uso previsto, resultados por grupos y sus límites (en inglés)
-- `scripts/`: scripts auxiliares (generador del changelog)
-- `models/`: `trained-model-<n>.pkl`, `final-model.pkl`, resultados de validación cruzada y de test
-- `app-streamlit/`: la app de demostración y su `requirements.txt`
-- `docs/`: una presentación (negocio y técnica) en español, inglés y alemán (`presentation-<idioma>.pptx`) y un informe de negocio ([English](docs/report-en.md), [Español](docs/report-es.md), [Deutsch](docs/report-de.md))
-- `site/`: sitio de una página en español, inglés y alemán con todo el proyecto (`python site/build.py` lo regenera; abre `site/index.html`)
-- `docs/tech-stack.md`: las herramientas y bibliotecas usadas (en inglés)
+## Limitaciones y ética
 
-## Cita
+- Solo el centro de Madrid (a unos 1,3 km de la Puerta del Sol). La demo no da precio fuera de los seis barrios cubiertos.
+- Unas 970 filas de entrenamiento, una sola captura de septiembre de 2026, precios cotizados (no realizados), sin fotos ni texto de reseñas.
+- Se sobreestiman los anuncios baratos y se subestiman los caros; el modelo es más débil para apartamentos premium.
+- Las reseñas y valoraciones seleccionan los anuncios de entrenamiento, pero nunca son variables del modelo, porque un anfitrión nuevo no tiene ninguna.
+- No se usan datos personales. A propósito no se valoraron los barrios según quién vive en ellos.
 
-Véase `CITATION.cff` (GitHub muestra un botón "Cite this repository"). Cita también el conjunto de datos de Inside Airbnb; el modelo se describe en [MODEL_CARD.md](MODEL_CARD.md) (en inglés); las fuentes y las condiciones de uso están en [DATA_NOTICE.md](DATA_NOTICE.md) (en inglés). El registro de cambios está en [CHANGELOG.md](CHANGELOG.md).
+El uso previsto, los usos fuera de alcance y los resultados por grupo están en la [ficha del modelo](MODEL_CARD.md) (en inglés).
+
+## Documentación
+
+| | |
+|---|---|
+| [Sitio del proyecto](https://mpartovifar.github.io/fairnight/es/index.html) | Todo el proyecto en una página |
+| [Informe](docs/report-es.md) | Resumen del proyecto ([English](docs/report-en.md), [Deutsch](docs/report-de.md)) |
+| [Preguntas y respuestas](docs/qa-es.md) | Respuestas cortas a posibles preguntas ([English](docs/qa-en.md), [Deutsch](docs/qa-de.md)) |
+| [Ficha del modelo](MODEL_CARD.md) | Qué hace el modelo, su uso y sus límites (en inglés) |
+| [Aviso sobre los datos](DATA_NOTICE.md) | Fuentes, licencias y condiciones de uso (en inglés) |
+| [Tech stack](docs/tech-stack.md) | Herramientas y bibliotecas (en inglés) |
+| [Changelog](CHANGELOG.md) | Historial de cambios |
+
+## Cómo citar
+
+Véase [CITATION.cff](CITATION.cff); GitHub muestra un botón «Cite this repository». Cita también el conjunto de datos de Inside Airbnb.
+
+```bibtex
+@software{partovifar_fairnight_2026,
+  author  = {Partovifar, Michael Arman},
+  title   = {Madrid Airbnb Price Helper},
+  year    = {2026},
+  url     = {https://github.com/mpartovifar/fairnight},
+  license = {MIT}
+}
+```
 
 ## Licencia
 
-El código se publica bajo la licencia MIT (véase `LICENSE`). Los documentos (READMEs, informes, presentaciones, figuras) se publican bajo CC BY 4.0 (véase `LICENSE-DOCS.md`). Los datos no forman parte de este repositorio y conservan su propia licencia (véase Datos y `DATA_NOTICE.md`).
+El código se publica bajo la licencia MIT (véase [LICENSE](LICENSE)). Los documentos (READMEs, informes, presentaciones, figuras) se publican bajo CC BY 4.0 (véase [LICENSE-DOCS.md](LICENSE-DOCS.md)). Los datos no forman parte de este repositorio y conservan su propia licencia (véase Datos y [DATA_NOTICE.md](DATA_NOTICE.md)).
+
+## Autor
+
+Michael Arman Partovifar · [GitHub](https://github.com/mpartovifar)
