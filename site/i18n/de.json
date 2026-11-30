@@ -139,5 +139,10 @@
   "dec6_t": "Zusammenhänge, keine Ursachen",
   "dec6_d": "Kein Preis außerhalb des Gebiets; keine personenbezogenen Daten.",
 
+  "glance_q1_q": "Warum ist der Median des Viertels die Referenz?",
+  "glance_q1_a": "Er ist die einfache Referenz, die jeder durch einen Blick auf die Preise im Gebiet erhält, ein Modell muss sie also schlagen, um etwas beizutragen. Der Median wird genutzt, weil die Kennzahl der mittlere absolute Fehler ist und der Median die Konstante ist, die ihn minimiert. Außerdem beeinflussen ihn einige sehr teure Inserate weniger als den Mittelwert.",
+  "glance_q2_q": "Warum eine 80/20-Aufteilung?",
+  "glance_q2_a": "Sie ist der übliche Standard für einen Datensatz dieser Größe, kein abgestimmter Wert: 80 % (967 Inserate) zum Trainieren und für die Kreuzvalidierung, 20 % (242) zurückgehalten und nur einmal genutzt. Ein kleinerer Test würde den Vergleich mit der Referenz ungenauer machen; ein größerer ließe weniger Daten zum Trainieren. Die Aufteilung ist zufällig, mit festem Seed (42).",
+
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }

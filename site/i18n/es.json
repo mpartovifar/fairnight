@@ -139,5 +139,10 @@
   "dec6_t": "Asociaciones, no causas",
   "dec6_d": "Sin precio fuera de la zona cubierta; sin datos personales.",
 
+  "glance_q1_q": "¿Por qué la mediana del barrio es la referencia?",
+  "glance_q1_a": "Es la referencia simple que cualquiera obtendría mirando los precios de la zona, así que un modelo tiene que superarla para aportar algo. Se usa la mediana porque la métrica es el error absoluto medio, y la mediana es la constante que lo minimiza. Además, le afectan menos que a la media unos pocos anuncios muy caros.",
+  "glance_q2_q": "¿Por qué una división 80/20?",
+  "glance_q2_a": "Es la opción habitual para un conjunto de este tamaño, no un valor ajustado: 80 % (967 anuncios) para entrenar y validar de forma cruzada, 20 % (242) reservado y usado una sola vez. Un test más pequeño haría más ruidosa la comparación con la referencia; uno más grande dejaría menos datos para entrenar. La división es aleatoria, con una semilla fija (42).",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

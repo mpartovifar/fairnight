@@ -139,5 +139,10 @@
   "dec6_t": "Associations, not causes",
   "dec6_d": "No price outside the covered area; no personal data.",
 
+  "glance_q1_q": "Why is the neighbourhood median the baseline?",
+  "glance_q1_a": "It is the simple reference anyone could get by looking at prices in the area, so a model has to beat it to add anything. The median is used because the metric is the mean absolute error, and the median is the constant that minimises it. It is also less affected than the mean by a few very expensive listings.",
+  "glance_q2_q": "Why an 80/20 split?",
+  "glance_q2_a": "It is the common default for a dataset of this size, not a tuned value: 80% (967 listings) to train and cross-validate, 20% (242) held out and used once. A smaller test set would make the comparison with the baseline noisier; a larger one would leave less data to train on. The split is random, with a fixed seed (42).",
+
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }

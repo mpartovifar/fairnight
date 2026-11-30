@@ -154,6 +154,9 @@ section p { color: var(--soft); }
 .glance dd { margin: 0; color: var(--soft); font-size: .96rem; line-height: 1.6; }
 @media (max-width: 600px) { .glance dl > div { grid-template-columns: 1fr; } }
 
+.glance-qa { margin-top: 12px; border-top: 1px solid var(--line); }
+.glance-qa details.qa p { color: var(--soft); }
+
 /* decisions */
 .decisions { display: grid; gap: 12px; margin-top: 22px; }
 @media (min-width: 640px) { .decisions { grid-template-columns: 1fr 1fr; } }

@@ -71,6 +71,10 @@
           <div><dt>Grenzen</dt><dd>Nur Zentrum von Madrid, eine Momentaufnahme vom September 2026, angezeigte Preise. Die Ausgabe ist ein sinnvoller Bereich, kein genauer Preis.</dd></div>
         </dl>
       </div>
+      <div class="glance-qa">
+        <details class="qa"><summary>Warum ist der Median des Viertels die Referenz?</summary><p>Er ist die einfache Referenz, die jeder durch einen Blick auf die Preise im Gebiet erhält, ein Modell muss sie also schlagen, um etwas beizutragen. Der Median wird genutzt, weil die Kennzahl der mittlere absolute Fehler ist und der Median die Konstante ist, die ihn minimiert. Außerdem beeinflussen ihn einige sehr teure Inserate weniger als den Mittelwert.</p></details>
+        <details class="qa"><summary>Warum eine 80/20-Aufteilung?</summary><p>Sie ist der übliche Standard für einen Datensatz dieser Größe, kein abgestimmter Wert: 80 % (967 Inserate) zum Trainieren und für die Kreuzvalidierung, 20 % (242) zurückgehalten und nur einmal genutzt. Ein kleinerer Test würde den Vergleich mit der Referenz ungenauer machen; ein größerer ließe weniger Daten zum Trainieren. Die Aufteilung ist zufällig, mit festem Seed (42).</p></details>
+      </div>
     </div>
   </section>
 

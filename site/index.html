@@ -71,6 +71,10 @@
           <div><dt>Limits</dt><dd>Central Madrid only, one snapshot from September 2026, quoted prices. The output is a reasonable region, not an exact price.</dd></div>
         </dl>
       </div>
+      <div class="glance-qa">
+        <details class="qa"><summary>Why is the neighbourhood median the baseline?</summary><p>It is the simple reference anyone could get by looking at prices in the area, so a model has to beat it to add anything. The median is used because the metric is the mean absolute error, and the median is the constant that minimises it. It is also less affected than the mean by a few very expensive listings.</p></details>
+        <details class="qa"><summary>Why an 80/20 split?</summary><p>It is the common default for a dataset of this size, not a tuned value: 80% (967 listings) to train and cross-validate, 20% (242) held out and used once. A smaller test set would make the comparison with the baseline noisier; a larger one would leave less data to train on. The split is random, with a fixed seed (42).</p></details>
+      </div>
     </div>
   </section>
 

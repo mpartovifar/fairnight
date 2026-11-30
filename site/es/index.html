@@ -71,6 +71,10 @@
           <div><dt>Límites</dt><dd>Solo el centro de Madrid, una captura de septiembre de 2026, precios cotizados. El resultado es una zona razonable, no un precio exacto.</dd></div>
         </dl>
       </div>
+      <div class="glance-qa">
+        <details class="qa"><summary>¿Por qué la mediana del barrio es la referencia?</summary><p>Es la referencia simple que cualquiera obtendría mirando los precios de la zona, así que un modelo tiene que superarla para aportar algo. Se usa la mediana porque la métrica es el error absoluto medio, y la mediana es la constante que lo minimiza. Además, le afectan menos que a la media unos pocos anuncios muy caros.</p></details>
+        <details class="qa"><summary>¿Por qué una división 80/20?</summary><p>Es la opción habitual para un conjunto de este tamaño, no un valor ajustado: 80 % (967 anuncios) para entrenar y validar de forma cruzada, 20 % (242) reservado y usado una sola vez. Un test más pequeño haría más ruidosa la comparación con la referencia; uno más grande dejaría menos datos para entrenar. La división es aleatoria, con una semilla fija (42).</p></details>
+      </div>
     </div>
   </section>
 
