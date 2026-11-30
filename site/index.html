@@ -40,6 +40,7 @@
     <nav aria-label="Main">
       <a href="#problem">Problem</a>
       <a href="#data">Data</a>
+      <a href="#decisions">Decisions</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#drivers">Drivers</a>
@@ -106,7 +107,21 @@
       </div>
     </section>
 
-    <!-- 3. METHOD -->
+    <!-- 3. DECISIONS -->
+    <section id="decisions">
+      <h2>Decisions</h2>
+      <p>The main choices made before the model, each with its reason. More detail is in the Q&amp;A.</p>
+      <div class="decisions">
+        <div class="decision"><span>Scope</span><h4>One apartment type, one area</h4><p>Comparable listings: active, 4+ stars, near Puerta del Sol.</p></div>
+        <div class="decision"><span>Target</span><h4>Quotes of up to 14 nights</h4><p>Longer stays carry discounts, so they are left out.</p></div>
+        <div class="decision"><span>Features</span><h4>No reviews, no coordinates</h4><p>A new host has none; this also avoids leakage.</p></div>
+        <div class="decision"><span>Metric</span><h4>MAE in EUR, against a baseline</h4><p>Readable per night; judged against the neighbourhood median.</p></div>
+        <div class="decision"><span>Testing</span><h4>Test set used once</h4><p>LightGBM was chosen by cross-validation; the six models are tied.</p></div>
+        <div class="decision"><span>Reading</span><h4>Associations, not causes</h4><p>No price outside the covered area; no personal data.</p></div>
+      </div>
+    </section>
+
+    <!-- 4. METHOD -->
     <section id="method">
       <h2>Method</h2>
       <p>Six models and a baseline were compared. The baseline predicts the median price of the neighbourhood.</p>

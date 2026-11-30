@@ -40,6 +40,7 @@
     <nav aria-label="Principal">
       <a href="#problem">Problema</a>
       <a href="#data">Datos</a>
+      <a href="#decisions">Decisiones</a>
       <a href="#method">Método</a>
       <a href="#results">Resultados</a>
       <a href="#drivers">Factores</a>
@@ -106,7 +107,21 @@
       </div>
     </section>
 
-    <!-- 3. METHOD -->
+    <!-- 3. DECISIONS -->
+    <section id="decisions">
+      <h2>Decisiones</h2>
+      <p>Las decisiones principales antes del modelo, cada una con su razón. Hay más detalle en las preguntas y respuestas.</p>
+      <div class="decisions">
+        <div class="decision"><span>Alcance</span><h4>Un tipo de apartamento, una zona</h4><p>Anuncios comparables: activos, 4+ estrellas, en el centro.</p></div>
+        <div class="decision"><span>Precio</span><h4>Cotizaciones de hasta 14 noches</h4><p>Las estancias largas llevan descuento y se dejan fuera.</p></div>
+        <div class="decision"><span>Variables</span><h4>Sin reseñas ni coordenadas</h4><p>Un anfitrión nuevo no las tiene; así se evita la fuga de información.</p></div>
+        <div class="decision"><span>Métrica</span><h4>MAE en EUR, frente a una referencia</h4><p>Legible por noche; se juzga frente a la mediana del barrio.</p></div>
+        <div class="decision"><span>Prueba</span><h4>Test usado una sola vez</h4><p>LightGBM se eligió por validación cruzada; los seis modelos están empatados.</p></div>
+        <div class="decision"><span>Lectura</span><h4>Asociaciones, no causas</h4><p>Sin precio fuera de la zona cubierta; sin datos personales.</p></div>
+      </div>
+    </section>
+
+    <!-- 4. METHOD -->
     <section id="method">
       <h2>Método</h2>
       <p>Se compararon seis modelos y una referencia. La referencia predice la mediana de precio del barrio.</p>

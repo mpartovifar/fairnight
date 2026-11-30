@@ -118,5 +118,26 @@
   "glance_lim_t": "Limits",
   "glance_lim_v": "Central Madrid only, one snapshot from September 2026, quoted prices. The output is a reasonable region, not an exact price.",
 
+  "nav_decisions": "Decisions",
+  "decisions_intro": "The main choices made before the model, each with its reason. More detail is in the Q&amp;A.",
+  "dec1_l": "Scope",
+  "dec1_t": "One apartment type, one area",
+  "dec1_d": "Comparable listings: active, 4+ stars, near Puerta del Sol.",
+  "dec2_l": "Target",
+  "dec2_t": "Quotes of up to 14 nights",
+  "dec2_d": "Longer stays carry discounts, so they are left out.",
+  "dec3_l": "Features",
+  "dec3_t": "No reviews, no coordinates",
+  "dec3_d": "A new host has none; this also avoids leakage.",
+  "dec4_l": "Metric",
+  "dec4_t": "MAE in EUR, against a baseline",
+  "dec4_d": "Readable per night; judged against the neighbourhood median.",
+  "dec5_l": "Testing",
+  "dec5_t": "Test set used once",
+  "dec5_d": "LightGBM was chosen by cross-validation; the six models are tied.",
+  "dec6_l": "Reading",
+  "dec6_t": "Associations, not causes",
+  "dec6_d": "No price outside the covered area; no personal data.",
+
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }
