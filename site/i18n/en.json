@@ -144,5 +144,8 @@
   "glance_q2_q": "Why an 80/20 split?",
   "glance_q2_a": "It is the common default for a dataset of this size, not a tuned value: 80% (967 listings) to train and cross-validate, 20% (242) held out and used once. A smaller test set would make the comparison with the baseline noisier; a larger one would leave less data to train on. The split is random, with a fixed seed (42).",
 
+  "problem_q_q": "Does the model give the best price?",
+  "problem_q_a": "No. It estimates what comparable active, well-rated listings charged in the data (quoted prices, September 2026). The data has no bookings or income, so the model cannot say which price fills the calendar or earns the most. It is a reference, not a guarantee.",
+
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }

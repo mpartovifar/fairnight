@@ -144,5 +144,8 @@
   "glance_q2_q": "¿Por qué una división 80/20?",
   "glance_q2_a": "Es la opción habitual para un conjunto de este tamaño, no un valor ajustado: 80 % (967 anuncios) para entrenar y validar de forma cruzada, 20 % (242) reservado y usado una sola vez. Un test más pequeño haría más ruidosa la comparación con la referencia; uno más grande dejaría menos datos para entrenar. La división es aleatoria, con una semilla fija (42).",
 
+  "problem_q_q": "¿El modelo da el mejor precio?",
+  "problem_q_a": "No. Estima lo que cobraban anuncios comparables, activos y bien valorados, en los datos (precios cotizados, septiembre de 2026). Los datos no tienen reservas ni ingresos, así que el modelo no puede decir qué precio llena el calendario o rinde más. Es una referencia, no una garantía.",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

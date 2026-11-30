@@ -144,5 +144,8 @@
   "glance_q2_q": "Warum eine 80/20-Aufteilung?",
   "glance_q2_a": "Sie ist der übliche Standard für einen Datensatz dieser Größe, kein abgestimmter Wert: 80 % (967 Inserate) zum Trainieren und für die Kreuzvalidierung, 20 % (242) zurückgehalten und nur einmal genutzt. Ein kleinerer Test würde den Vergleich mit der Referenz ungenauer machen; ein größerer ließe weniger Daten zum Trainieren. Die Aufteilung ist zufällig, mit festem Seed (42).",
 
+  "problem_q_q": "Liefert das Modell den besten Preis?",
+  "problem_q_a": "Nein. Es schätzt, was vergleichbare aktive, gut bewertete Inserate in den Daten verlangten (angezeigte Preise, September 2026). Die Daten enthalten weder Buchungen noch Einnahmen, das Modell kann also nicht sagen, welcher Preis den Kalender füllt oder am meisten einbringt. Es ist eine Referenz, keine Garantie.",
+
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }

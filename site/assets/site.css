@@ -157,6 +157,8 @@ section p { color: var(--soft); }
 .glance-qa { margin-top: 12px; border-top: 1px solid var(--line); }
 .glance-qa details.qa p { color: var(--soft); }
 
+#problem details.qa { margin-top: 26px; border-top: 1px solid var(--line); }
+
 /* decisions */
 .decisions { display: grid; gap: 12px; margin-top: 22px; }
 @media (min-width: 640px) { .decisions { grid-template-columns: 1fr 1fr; } }
