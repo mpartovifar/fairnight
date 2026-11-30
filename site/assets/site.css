@@ -154,12 +154,8 @@ section p { color: var(--soft); }
 .glance dd { margin: 0; color: var(--soft); font-size: .96rem; line-height: 1.6; }
 @media (max-width: 600px) { .glance dl > div { grid-template-columns: 1fr; } }
 
-.glance-qa { margin-top: 12px; border-top: 1px solid var(--line); }
-.glance-qa details.qa p { color: var(--soft); }
 
 
-#content :not(details) + details.qa { margin-top: 20px; border-top: 1px solid var(--line); }
-#content details.qa + :not(details) { margin-top: 20px; }
 
 /* decisions */
 .decisions { display: grid; gap: 12px; margin-top: 22px; }
@@ -169,14 +165,20 @@ section p { color: var(--soft); }
 .decision h4 { margin: 4px 0 6px; font-size: 1.05rem; line-height: 1.3; }
 .decision p { margin: 0 !important; font-size: .92rem; color: var(--muted); }
 
-/* questions and answers */
-details.qa { border-bottom: 1px solid var(--line); }
-details.qa summary { cursor: pointer; list-style: none; padding: 14px 32px 14px 0; position: relative; font-weight: 600; line-height: 1.45; }
+/* questions: one card per question, the same look in every section */
+details.qa { margin: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); transition: border-color .2s; }
+details.qa + details.qa { margin-top: 10px; }
+#content :not(details) + details.qa { margin-top: 24px; }
+#content details.qa + :not(details) { margin-top: 24px; }
+.glance-qa { margin-top: 14px; }
+details.qa summary { position: relative; cursor: pointer; list-style: none; padding: 14px 56px 14px 18px; font-weight: 600; line-height: 1.45; border-radius: 8px; }
 details.qa summary::-webkit-details-marker { display: none; }
-details.qa summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 1.3rem; font-weight: 400; color: var(--red); }
-details.qa[open] summary::after { content: "\2212"; }
-details.qa p { margin: 0 0 16px; padding-right: 32px; }
-section details.qa p + p { margin-top: 0; }
+details.qa summary:hover { background: color-mix(in srgb, var(--text) 5%, var(--card)); }
+details.qa summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--red); border-radius: 50%; color: var(--red); font-size: 1.1rem; font-weight: 400; line-height: 1; }
+details.qa[open] { border-color: var(--red); }
+details.qa[open] summary { border-bottom: 1px solid var(--line); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+details.qa[open] summary::after { content: "\2212"; background: var(--red); color: var(--on-red); }
+details.qa p { margin: 0; padding: 14px 56px 18px 18px; color: var(--soft); }
 
 /* lists */
 .plain { list-style: none; padding: 0; display: grid; gap: 10px; }
