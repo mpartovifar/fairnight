@@ -182,5 +182,20 @@
   "data_f10": "Within 1.3 km of Puerta del Sol (final)",
   "data_funnel_note": "Printed by python -m src.data_processing and in notebook 02. Run it on the downloaded files to check the counts.",
 
+  "data_r2": "private rooms, shared rooms and hotel rooms",
+  "data_r3": "larger apartments",
+  "data_r4": "no valid price",
+  "data_r5": "long-stay quotes (they carry discounts) or no quote dates",
+  "data_r6": "extreme prices",
+  "data_r7": "none removed",
+  "data_r8": "no review in the last 12 months",
+  "data_r9": "rated below 4.0 or not rated",
+  "data_r10": "outside the central area",
+  "data_g_scope": "Scope",
+  "data_g_price": "Valid price",
+  "data_g_quality": "Quality",
+  "data_funnel_lead": "Most listings were removed by scope (size and location). The price, activity and rating filters removed far fewer.",
+  "data_funnel_total": "Removed in total:",
+
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }

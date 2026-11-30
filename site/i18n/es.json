@@ -182,5 +182,20 @@
   "data_f10": "A menos de 1,3 km de la Puerta del Sol (final)",
   "data_funnel_note": "Lo imprimen python -m src.data_processing y el notebook 02. Ejecútalo con los archivos descargados para comprobar los recuentos.",
 
+  "data_r2": "habitaciones privadas, compartidas y de hotel",
+  "data_r3": "apartamentos más grandes",
+  "data_r4": "sin precio válido",
+  "data_r5": "cotizaciones de estancias largas (llevan descuento) o sin fechas de cotización",
+  "data_r6": "precios extremos",
+  "data_r7": "ninguno eliminado",
+  "data_r8": "sin reseñas en los últimos 12 meses",
+  "data_r9": "con valoración inferior a 4,0 o sin valoración",
+  "data_r10": "fuera de la zona céntrica",
+  "data_g_scope": "Alcance",
+  "data_g_price": "Precio válido",
+  "data_g_quality": "Calidad",
+  "data_funnel_lead": "La mayoría de los anuncios se eliminó por alcance (tamaño y ubicación). Los filtros de precio, actividad y valoración eliminaron muchos menos.",
+  "data_funnel_total": "Eliminados en total:",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

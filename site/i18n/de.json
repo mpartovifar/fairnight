@@ -182,5 +182,20 @@
   "data_f10": "Innerhalb von 1,3 km um die Puerta del Sol (final)",
   "data_funnel_note": "Ausgegeben von python -m src.data_processing und im Notebook 02. Mit den heruntergeladenen Dateien ausführen, um die Zahlen zu prüfen.",
 
+  "data_r2": "Privatzimmer, Mehrbettzimmer und Hotelzimmer",
+  "data_r3": "größere Wohnungen",
+  "data_r4": "kein gültiger Preis",
+  "data_r5": "Angebote für lange Aufenthalte (mit Rabatt) oder ohne Angebotsdaten",
+  "data_r6": "extreme Preise",
+  "data_r7": "keine entfernt",
+  "data_r8": "keine Bewertung in den letzten 12 Monaten",
+  "data_r9": "Bewertung unter 4,0 oder ohne Bewertung",
+  "data_r10": "außerhalb des zentralen Gebiets",
+  "data_g_scope": "Umfang",
+  "data_g_price": "Gültiger Preis",
+  "data_g_quality": "Qualität",
+  "data_funnel_lead": "Die meisten Inserate wurden durch den Umfang entfernt (Größe und Lage). Die Filter für Preis, Aktivität und Bewertung entfernten weit weniger.",
+  "data_funnel_total": "Insgesamt entfernt:",
+
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }
