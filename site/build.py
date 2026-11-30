@@ -4,6 +4,7 @@ Run from anywhere:  python site/build.py
 It also copies the files listed under "downloads" from the repository into site/downloads/.
 No dependencies beyond the Python standard library.
 """
+import html
 import json
 import re
 import shutil
@@ -103,6 +104,40 @@ def downloads(lang, t, prefix):
     return "\n".join(items)
 
 
+def inline(text):
+    """Escape HTML, then turn **bold** and `code` into tags."""
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+
+
+def qa_html(lang):
+    """Render docs/qa-<lang>.md as grouped <details> items (only the numbered questions)."""
+    lines = (ROOT / "docs" / f"qa-{lang}.md").read_text(encoding="utf-8").splitlines()
+    groups, current, question = [], None, None
+    for line in lines:
+        if line.startswith("## "):
+            current = {"title": line[3:].strip(), "items": []}
+            groups.append(current)
+            question = None
+        elif current is not None and (m := re.match(r"^\*\*\d+\.\s+(.+?)\*\*\s*$", line)):
+            question = {"q": m.group(1), "a": []}
+            current["items"].append(question)
+        elif question is not None and line.strip():
+            question["a"].append(line.strip())
+    out = []
+    for g in groups:
+        if not g["items"]:
+            continue  # e.g. the "numbers to know" table: study aid, not shown on the site
+        out.append(f'      <h3 class="group">{inline(g["title"])}</h3>')
+        for it in g["items"]:
+            out.append(
+                f'      <details class="qa"><summary>{inline(it["q"])}</summary>'
+                f'<p>{inline(" ".join(it["a"]))}</p></details>'
+            )
+    return "\n".join(out)
+
+
 def copy_downloads():
     dest = SITE / "downloads"
     dest.mkdir(exist_ok=True)
@@ -153,7 +188,7 @@ def build():
             n_raw=thousands(23109, lang), n_used=thousands(1209, lang), n_features="19",
             big_lgbm=num(33.2, lang), big_base=num(36.2, lang),
             results_bars=bars(MODELS, lang, t, vmax=40), drivers_bars=bars(DRIVERS, lang, t, vmax=3.4),
-            demo_ranges=ranges(lang, t), downloads=downloads(lang, t, base),
+            demo_ranges=ranges(lang, t), downloads=downloads(lang, t, base), qa_html=qa_html(lang),
         )
         html = fill(template, ctx)
         out = SITE / page_path(lang)

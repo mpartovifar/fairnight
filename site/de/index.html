@@ -45,6 +45,7 @@
       <a href="#drivers">Einflüsse</a>
       <a href="#demo">Demo</a>
       <a href="#limits">Grenzen</a>
+      <a href="#qa">F&amp;A</a>
       <a href="#downloads">Downloads</a>
     </nav>
   </div>
@@ -59,6 +60,16 @@
       <h1 class="headline">Welchen Preis pro Nacht sollten neue Gastgebende verlangen?</h1>
       <p class="tagline">Ein Modell, das einen Preis und eine typische Spanne für eine kleine Wohnung im Zentrum von Madrid vorschlägt, etwa 20 Gehminuten von der Puerta del Sol.</p>
       <p class="tz"><span class="tz-dot" aria-hidden="true"></span><span>Individuelles Machine-Learning-Projekt · Madrid, Spanien</span></p>
+      <div class="glance">
+        <h2 class="glance-title">Auf einen Blick</h2>
+        <dl>
+          <div><dt>Daten</dt><dd>1.209 öffentliche Inserate von Inside Airbnb für das Zentrum von Madrid: 967 zum Trainieren, 242 für den Test zurückgehalten.</dd></div>
+          <div><dt>Was das Modell tut</dt><dd>Schlägt einen Preis pro Nacht und eine typische 80-%-Spanne aus 19 Merkmalen der Wohnung vor.</dd></div>
+          <div><dt>Referenz</dt><dd>Der Median des Viertels.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Testfehler 33,2 EUR pro Nacht gegenüber 36,2 EUR bei der Referenz: 3,0 EUR (8,4 %) niedriger, gepaarter Wilcoxon p = 0,008. R² liegt bei etwa 0,13. Sechs Modelle wurden verglichen und sind statistisch gleichauf.</dd></div>
+          <div><dt>Grenzen</dt><dd>Nur Zentrum von Madrid, eine Momentaufnahme vom September 2026, angezeigte Preise. Die Ausgabe ist ein sinnvoller Bereich, kein genauer Preis.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -69,6 +80,7 @@
       <h2>Problem</h2>
       <p>Wer zum ersten Mal eine Wohnung vermietet, hat keine Marktreferenz. Ein Preis nach Gefühl kann zu hoch sein, dann bleibt der Kalender leer, oder zu niedrig, dann gehen Einnahmen verloren.</p>
       <p>Das Projekt sagt einen Preis pro Nacht aus den Merkmalen der Wohnung voraus und gibt eine typische Spanne darum an.</p>
+      <p>Der Umfang ist bewusst eng: ein Wohnungstyp in einem Gebiet, damit die Inserate vergleichbar sind. Die Trainingsinserate sind aktiv und gut bewertet, das Modell lernt also von Preisen, die funktionieren, und nicht von leeren oder vernachlässigten Inseraten.</p>
       <div class="track" role="img" aria-label="Zu niedrig / Vorhergesagter Preis / Zu hoch">
         <div class="seg seg-side"><b>Zu niedrig</b><span>Entgangene Einnahmen</span></div>
         <div class="seg seg-mid"><b>Vorhergesagter Preis</b><span>Aus den Daten geschätzt</span></div>
@@ -175,7 +187,43 @@
       </ul>
     </section>
 
-    <!-- 8. DOWNLOADS -->
+    <!-- 8. Q&A -->
+    <section id="qa">
+      <h2>F&amp;A</h2>
+      <p>Antworten auf Fragen zu den Daten, zur Methode und zu den Ergebnissen.</p>
+      <h3 class="group">Zum Problem und zu den Daten</h3>
+      <details class="qa"><summary>Warum ist dieses Problem nützlich?</summary><p><strong>Neue Gastgebende kennen den Markt nicht, und ein falscher Preis kostet Buchungen (zu hoch) oder Einnahmen (zu niedrig).</strong> Das Werkzeug gibt vor der Veröffentlichung eine Referenz.</p></details>
+      <details class="qa"><summary>Woher stammen die Daten, und dürfen Sie sie nutzen?</summary><p>Von Inside Airbnb, Madrid, erhoben am 17. September 2026, Lizenz CC BY 4.0. Ich nenne die Quelle und veröffentliche die Daten nicht erneut; deshalb liegt <code>data/</code> nicht im Repository, und das README erklärt den Download.</p></details>
+      <details class="qa"><summary>Warum nur 1.209 von 23.109 Inseraten?</summary><p><strong>Ich habe nur die Gruppe behalten, für die das Werkzeug gedacht ist:</strong> ganze Wohnungen für bis zu 2 Gäste und höchstens 1 Schlafzimmer, aktiv (eine Bewertung im letzten Jahr), mit mindestens 4 Sternen, innerhalb von 1,3 km um die Puerta del Sol und mit einem Preisangebot für bis zu 14 Nächte.</p></details>
+      <details class="qa"><summary>Ist die Auswahl nach Bewertung und Aktivität eine Verzerrung?</summary><p>Ja, und sie ist gewollt: <strong>Das Werkzeug soll von Preisen lernen, die funktionieren, nicht von leeren oder vernachlässigten Inseraten.</strong> Die Grenze: Es sagt, was aktive, gut bewertete Inserate verlangen, nicht was ein schlechtes verlangen könnte. Bewertungen wählen die Zeilen aus; sie sind nie Merkmale des Modells.</p></details>
+      <details class="qa"><summary>Warum haben Sie die Preisangebote auf 14 Nächte begrenzt?</summary><p>Ein Preis ist das Angebot für einen bestimmten Aufenthalt. Längere Aufenthalte haben oft einen Rabatt, deshalb habe ich Angebote bis 14 Nächte behalten. Der angezeigte Preis ist nicht der tatsächlich gezahlte Preis; das ist eine genannte Grenze.</p></details>
+      <details class="qa"><summary>Haben Sie auf Datenlecks geprüft?</summary><p>Ja. <strong>Bewertungen, Gastgeber-Historie und die Spalten des Preisangebots sind ausgeschlossen.</strong> Imputation, Skalierung und Kodierung laufen in jedem Fold der Kreuzvalidierung, und der Test wurde nur einmal am Ende genutzt.</p></details>
+      <h3 class="group">Zur Methode</h3>
+      <details class="qa"><summary>Warum Regression, und warum MAE?</summary><p>Das Ziel ist ein Preis in Euro, also Regression. <strong>Der MAE ist in Euro pro Nacht, das versteht jeder Gastgebende direkt.</strong> RMSE und R2 sind ergänzende Kennzahlen.</p></details>
+      <details class="qa"><summary>Welche Modelle haben Sie getestet, und warum diese?</summary><p>Ridge und KNN (einfach, linear und abstandsbasiert), Random Forest und Gradient Boosting (Bäume), XGBoost und LightGBM (modernes Boosting), dazu eine Referenz (Median des Viertels). Sechs überwachte Modelle, mehr als das Minimum von fünf. Alle nutzen eine Pipeline und GridSearchCV mit 5 Folds.</p></details>
+      <details class="qa"><summary>Warum LightGBM, wenn XGBoost im Test besser war?</summary><p><strong>Ich habe LightGBM per Kreuzvalidierung gewählt, bevor ich den Test geöffnet habe.</strong> Danach den Testsieger zu nehmen, wäre Rosinenpickerei. Die sechs Modelle sind statistisch gleichauf (die CV-Intervalle überlappen sich), die Wahl ändert praktisch wenig.</p></details>
+      <details class="qa"><summary>Woher wissen Sie, dass es kein Overfitting gibt?</summary><p>Kreuzvalidierung innerhalb einer Pipeline, Hyperparametersuche nur auf den Trainingsdaten und ein Test (242 Inserate), der einmal genutzt wurde. Der Testfehler (33,2) liegt im gleichen Bereich wie der CV-Fehler (37,1; bei nur 242 Testinseraten ist diese Schätzung ungenau), und das Modell schlägt in beiden die Referenz.</p></details>
+      <details class="qa"><summary>Was hat KMeans gebracht?</summary><p>Es ist der unüberwachte Teil. <strong>k = 2 mit einer Silhouette von 0,19, also schwache Segmente.</strong> Ich berichte das ehrlich: Der Markt teilt sich nicht in klare Gruppen.</p></details>
+      <details class="qa"><summary>Haben Sie Deep Learning probiert?</summary><p>Nein. Bei etwa 970 Zeilen und tabellarischen Merkmalen sind lineare und baumbasierte Modelle die übliche Wahl, ein neuronales Netz würde voraussichtlich nicht helfen.</p></details>
+      <h3 class="group">Zu den Ergebnissen</h3>
+      <details class="qa"><summary>Der Gewinn beträgt nur 3 EUR. Lohnt sich das?</summary><p>Der Gewinn ist bescheiden. <strong>Das Modell liefert eine Marktreferenz und eine typische Spanne; es liefert keine Genauigkeit auf den Euro.</strong> Die Renditezahl ist nur eine Veranschaulichung (10 EUR Fehlpreis bei etwa 180 Nächten sind rund 1.800 EUR pro Jahr); ich habe nicht gemessen, wie weit neue Gastgebende mit eigenen Schätzungen danebenliegen.</p></details>
+      <details class="qa"><summary>Ist der Gewinn von 3 EUR echt oder Zufall?</summary><p><strong>Ein gepaarter Wilcoxon-Test ergibt p = 0,008.</strong> Die beiden 95-%-Intervalle überlappen sich, aber der gepaarte Test vergleicht beide Modelle auf denselben Inseraten, und das ist der richtige Vergleich.</p></details>
+      <details class="qa"><summary>Warum ist R2 nur 0,13?</summary><p>Ein großer Teil des Preises hängt von Dingen ab, die das Werkzeug nicht sieht: Fotos, Ausstattungsqualität, die genaue Straße und der Service der Gastgebenden. Das Signal in den Daten ist schwach (alle Korrelationen mit dem Preis liegen unter 0,25), deshalb messe ich das Modell an einer Referenz und nicht an einem perfekten Wert.</p></details>
+      <details class="qa"><summary>Was bedeutet die Preisspanne?</summary><p>Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. <strong>Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab.</strong> Sie ist ein sinnvoller Bereich, kein genauer Preis.</p></details>
+      <details class="qa"><summary>Wo ist das Modell schwächer?</summary><p>Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Die Abdeckung der Spanne sinkt von 89 % bei günstigen auf 80 % bei teuren Inseraten, es ist also für Premium-Wohnungen schwächer. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.</p></details>
+      <details class="qa"><summary>Erhöhen Geschirrspüler und Aufzug den Preis?</summary><p><strong>Nein, das ist ein Zusammenhang, keine Ursache.</strong> Sie deuten vermutlich auf ein besseres oder saniertes Gebäude hin. Ein zusätzliches Merkmal erhöht Ihren Preis nicht unbedingt, und die Demo weist darauf hin.</p></details>
+      <details class="qa"><summary>Hält das Ergebnis, wenn Sie die Auswahl ändern?</summary><p>Ich habe Inserate mit Bewertung ab 4,5 geprüft: gleiche Schlussfolgerung, jedes Modell schlägt die Referenz. Bei den exakten Koordinaten, die die Demo nicht nutzen kann, bewegte sich der CV-Fehler nur zwischen 36,1 und 36,4 EUR.</p></details>
+      <h3 class="group">Zu Demo, Umfang und Ethik</h3>
+      <details class="qa"><summary>Warum gibt die Demo für "Anderswo in Madrid" keinen Preis aus?</summary><p><strong>Weil das Werkzeug nur dort einen Preis nennt, wo es Belege hat.</strong> Es deckt sechs zentrale Viertel ab; außerhalb würde es raten.</p></details>
+      <details class="qa"><summary>Warum nutzen Sie keine Koordinaten, Bewertungen oder Fotos?</summary><p>Neue Gastgebende haben keine Bewertungen, und die Demo kennt nur das Viertel, nicht die genaue Adresse. Fotos nutze ich nicht, weil ich sie nicht abgerufen habe: Sie gehören den Gastgebenden, und die Bedingungen von Airbnb erlauben keinen automatisierten Zugriff. Fotos sind ein möglicher nächster Schritt, nur mit Erlaubnis.</p></details>
+      <details class="qa"><summary>Gibt es ein ethisches oder Fairness-Risiko?</summary><p>Ich habe entschieden, Viertel nicht danach zu bewerten, wer dort wohnt: Das wäre Profiling nach Herkunft und kein gültiges Maß für Sicherheit oder Qualität. Das Modell nutzt nur Merkmale des Inserats, keine personenbezogenen Daten. Die Modellkarte nennt Verwendungen außerhalb des Umfangs, etwa automatische Preisgestaltung ohne Kontrolle durch einen Menschen.</p></details>
+      <details class="qa"><summary>Lässt sich das einsetzen?</summary><p>Es läuft als Streamlit-App auf einem Laptop, ohne Lizenzkosten. Online-Hosting ist möglich, aber noch nicht getestet. Im Betrieb würde ich die Daten jedes Quartal aktualisieren, damit die Preise dem Markt folgen.</p></details>
+      <h3 class="group">Zur Zukunft</h3>
+      <details class="qa"><summary>Was würden Sie mit mehr Zeit tun?</summary><p>Auf andere Städte und äußere Bezirke erweitern, die Daten jedes Quartal aktualisieren, Qualitätssignale ergänzen (Ausstattung, Text; Fotos mit Erlaubnis), neben dem Preis auch die Auslastung vorhersagen und die Spanne an das Preisniveau anpassen. Außerdem messen, wie weit neue Gastgebende mit eigenen Schätzungen danebenliegen, um den echten Nutzen zu beziffern.</p></details>
+      <details class="qa"><summary>Was ist die größte Einschränkung?</summary><p><strong>Bescheidene Genauigkeit bei einem kleinen Datensatz aus einer einzigen Momentaufnahme mit angezeigten Preisen, nur für das Zentrum von Madrid.</strong> Es ist eine Referenz für neue Gastgebende, keine Garantie.</p></details>
+    </section>
+
+    <!-- 9. DOWNLOADS -->
     <section id="downloads">
       <h2>Downloads</h2>
       <p>Alles, was hinter dieser Seite steht.</p>

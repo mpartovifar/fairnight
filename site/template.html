@@ -41,6 +41,7 @@
       <a href="#drivers">{{nav_drivers}}</a>
       <a href="#demo">{{nav_demo}}</a>
       <a href="#limits">{{nav_limits}}</a>
+      <a href="#qa">{{nav_qa}}</a>
       <a href="#downloads">{{nav_downloads}}</a>
     </nav>
   </div>
@@ -55,6 +56,16 @@
       <h1 class="headline">{{headline}}</h1>
       <p class="tagline">{{tagline}}</p>
       <p class="tz"><span class="tz-dot" aria-hidden="true"></span><span>{{location}}</span></p>
+      <div class="glance">
+        <h2 class="glance-title">{{glance_title}}</h2>
+        <dl>
+          <div><dt>{{glance_data_t}}</dt><dd>{{glance_data_v}}</dd></div>
+          <div><dt>{{glance_model_t}}</dt><dd>{{glance_model_v}}</dd></div>
+          <div><dt>{{glance_base_t}}</dt><dd>{{glance_base_v}}</dd></div>
+          <div><dt>{{glance_res_t}}</dt><dd>{{glance_res_v}}</dd></div>
+          <div><dt>{{glance_lim_t}}</dt><dd>{{glance_lim_v}}</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -65,6 +76,7 @@
       <h2>{{nav_problem}}</h2>
       <p>{{problem_p1}}</p>
       <p>{{problem_p2}}</p>
+      <p>{{problem_p3}}</p>
       <div class="track" role="img" aria-label="{{track_low}} / {{track_mid}} / {{track_high}}">
         <div class="seg seg-side"><b>{{track_low}}</b><span>{{track_low_cap}}</span></div>
         <div class="seg seg-mid"><b>{{track_mid}}</b><span>{{track_mid_cap}}</span></div>
@@ -159,7 +171,14 @@
       </ul>
     </section>
 
-    <!-- 8. DOWNLOADS -->
+    <!-- 8. Q&A -->
+    <section id="qa">
+      <h2>{{nav_qa}}</h2>
+      <p>{{qa_intro}}</p>
+{{qa_html}}
+    </section>
+
+    <!-- 9. DOWNLOADS -->
     <section id="downloads">
       <h2>{{nav_downloads}}</h2>
       <p>{{dl_intro}}</p>

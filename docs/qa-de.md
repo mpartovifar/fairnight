@@ -63,7 +63,7 @@ Nein. Bei etwa 970 Zeilen und tabellarischen Merkmalen sind lineare und baumbasi
 ## Zu den Ergebnissen
 
 **13. Der Gewinn beträgt nur 3 EUR. Lohnt sich das?**
-Er ist bescheiden, und das sage ich. **Der Wert liegt nicht in der Genauigkeit auf den Euro, sondern in einer Marktreferenz und einer Spanne für jemanden, der keine hat.** Die Renditezahl ist nur eine Veranschaulichung (10 EUR Fehlpreis bei etwa 180 Nächten sind rund 1.800 EUR pro Jahr); ich habe nicht gemessen, wie weit neue Gastgebende mit eigenen Schätzungen danebenliegen.
+Der Gewinn ist bescheiden. **Das Modell liefert eine Marktreferenz und eine typische Spanne; es liefert keine Genauigkeit auf den Euro.** Die Renditezahl ist nur eine Veranschaulichung (10 EUR Fehlpreis bei etwa 180 Nächten sind rund 1.800 EUR pro Jahr); ich habe nicht gemessen, wie weit neue Gastgebende mit eigenen Schätzungen danebenliegen.
 
 **14. Ist der Gewinn von 3 EUR echt oder Zufall?**
 **Ein gepaarter Wilcoxon-Test ergibt p = 0,008.** Die beiden 95-%-Intervalle überlappen sich, aber der gepaarte Test vergleicht beide Modelle auf denselben Inseraten, und das ist der richtige Vergleich.

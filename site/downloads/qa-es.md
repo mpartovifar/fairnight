@@ -63,7 +63,7 @@ No. Con unos 970 registros y variables tabulares, los modelos lineales y de árb
 ## Sobre los resultados
 
 **13. La mejora es de solo 3 EUR. ¿Merece la pena?**
-Es modesta y lo digo. **El valor no es la precisión al euro: es una referencia de mercado y un rango para quien no tiene ninguna.** La cifra de retorno es solo una ilustración (10 EUR de error de precio en unas 180 noches son unos 1.800 EUR al año); no he medido cuánto se equivocan por su cuenta los anfitriones nuevos.
+La mejora es modesta. **El modelo da una referencia de mercado y un rango habitual; no da precisión al euro.** La cifra de retorno es solo una ilustración (10 EUR de error de precio en unas 180 noches son unos 1.800 EUR al año); no he medido cuánto se equivocan por su cuenta los anfitriones nuevos.
 
 **14. ¿La mejora de 3 EUR es real o ruido?**
 **Una prueba de Wilcoxon pareada da p = 0,008.** Los dos intervalos del 95 % se solapan, pero la prueba pareada compara ambos modelos sobre los mismos anuncios, que es la comparación correcta.
