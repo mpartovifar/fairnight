@@ -157,5 +157,8 @@
   "method_q2_q": "¿Por qué LightGBM se eligió por validación cruzada antes del test?",
   "method_q2_a": "La validación cruzada compara los modelos solo con los datos de entrenamiento, así que el test queda intacto. LightGBM tuvo el menor error de validación cruzada (37,05 EUR). XGBoost sacó 0,5 EUR menos en el test, pero eso está dentro del ruido (los intervalos tienen unos ±3 EUR de ancho), y elegir después al ganador del test haría que el error informado pareciera mejor de lo que es.",
 
+  "drivers_q_q": "¿Cómo se analizaron los factores y cómo se llegó a la conclusión?",
+  "drivers_q_a": "Con importancia por permutación en el test, usando el modelo final: cada variable se mezcla por turnos (30 repeticiones) y se registra cuánto aumenta el error absoluto medio. Un aumento mayor significa que el modelo depende más de esa variable. Mezclar el lavavajillas subió el error 2,8 EUR y el ascensor 2,0 EUR. Esto muestra lo que usa el modelo, no lo que causa el precio: ambos probablemente representan la calidad del edificio, así que la conclusión es una asociación. La dispersión entre repeticiones es notable (por ejemplo ±0,7 EUR en el lavavajillas), y un gráfico SHAP en el notebook muestra la dirección de los efectos.",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

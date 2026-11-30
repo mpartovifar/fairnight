@@ -176,6 +176,7 @@
         <div class="bar "><span class="bar-label">Dormitorios</span><span class="bar-track"><span class="bar-fill" style="width:12.6%"></span><span class="bar-val">0,7</span></span></div>
       </div>
       <p class="note">Son asociaciones, no causas. Un lavavajillas o un ascensor probablemente señala un edificio mejor.</p>
+      <details class="qa"><summary>¿Cómo se analizaron los factores y cómo se llegó a la conclusión?</summary><p>Con importancia por permutación en el test, usando el modelo final: cada variable se mezcla por turnos (30 repeticiones) y se registra cuánto aumenta el error absoluto medio. Un aumento mayor significa que el modelo depende más de esa variable. Mezclar el lavavajillas subió el error 2,8 EUR y el ascensor 2,0 EUR. Esto muestra lo que usa el modelo, no lo que causa el precio: ambos probablemente representan la calidad del edificio, así que la conclusión es una asociación. La dispersión entre repeticiones es notable (por ejemplo ±0,7 EUR en el lavavajillas), y un gráfico SHAP en el notebook muestra la dirección de los efectos.</p></details>
     </section>
 
     <!-- 6. DEMO -->

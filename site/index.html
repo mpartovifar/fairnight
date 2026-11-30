@@ -176,6 +176,7 @@
         <div class="bar "><span class="bar-label">Bedrooms</span><span class="bar-track"><span class="bar-fill" style="width:12.6%"></span><span class="bar-val">0.7</span></span></div>
       </div>
       <p class="note">These are associations, not causes. A dishwasher or an elevator probably signals a better building.</p>
+      <details class="qa"><summary>How were the drivers analysed, and how was the conclusion reached?</summary><p>With permutation importance on the test set, using the final model: each feature is shuffled in turn (30 repeats) and the increase in mean absolute error is recorded. A larger increase means the model relies on that feature more. Shuffling the dishwasher feature raised the error by 2.8 EUR and the elevator by 2.0 EUR. This shows what the model uses, not what causes the price: both probably stand in for building quality, so the conclusion is an association. The spread across repeats is noticeable (for example ±0.7 EUR for the dishwasher), and a SHAP plot in the notebook shows the direction of the effects.</p></details>
     </section>
 
     <!-- 6. DEMO -->

@@ -157,5 +157,8 @@
   "method_q2_q": "Warum wurde LightGBM per Kreuzvalidierung gewählt, bevor der Test genutzt wurde?",
   "method_q2_a": "Die Kreuzvalidierung vergleicht die Modelle nur auf den Trainingsdaten, der Test bleibt unberührt. LightGBM hatte den niedrigsten Kreuzvalidierungsfehler (37,05 EUR). XGBoost lag im Test 0,5 EUR niedriger, aber das liegt im Rauschen (die Intervalle sind etwa ±3 EUR breit), und den Testsieger nachträglich zu wählen, ließe den berichteten Fehler besser aussehen, als er ist.",
 
+  "drivers_q_q": "Wie wurden die Einflüsse analysiert, und wie kam die Schlussfolgerung zustande?",
+  "drivers_q_a": "Mit Permutationswichtigkeit im Test, mit dem Endmodell: Jedes Merkmal wird nacheinander durchmischt (30 Wiederholungen) und der Anstieg des mittleren absoluten Fehlers festgehalten. Ein größerer Anstieg bedeutet, dass das Modell stärker auf dieses Merkmal setzt. Das Durchmischen des Geschirrspülers erhöhte den Fehler um 2,8 EUR, das des Aufzugs um 2,0 EUR. Das zeigt, was das Modell nutzt, nicht was den Preis verursacht: beide stehen vermutlich für die Gebäudequalität, die Schlussfolgerung ist also ein Zusammenhang. Die Streuung über die Wiederholungen ist spürbar (etwa ±0,7 EUR beim Geschirrspüler), und ein SHAP-Diagramm im Notebook zeigt die Richtung der Effekte.",
+
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }
