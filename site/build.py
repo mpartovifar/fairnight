@@ -127,6 +127,11 @@ def href(from_lang, to_lang):  # relative link between pages, works from file://
     return depth + page_path(to_lang).as_posix()
 
 
+def fill(template, values):
+    """Replace every {{name}} in the template with values[name]."""
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: str(values[m.group(1)]), template)
+
+
 def build():
     copy_downloads()
     texts = {code: json.loads((SITE / "i18n" / f"{code}.json").read_text(encoding="utf-8")) for code in LANGS}
@@ -150,7 +155,7 @@ def build():
             results_bars=bars(MODELS, lang, t, vmax=40), drivers_bars=bars(DRIVERS, lang, t, vmax=3.4),
             demo_ranges=ranges(lang, t), downloads=downloads(lang, t, base),
         )
-        html = re.sub(r"\{\{(\w+)\}\}", lambda m: str(ctx[m.group(1)]), template)
+        html = fill(template, ctx)
         out = SITE / page_path(lang)
         out.parent.mkdir(exist_ok=True)
         out.write_text(html, encoding="utf-8")
