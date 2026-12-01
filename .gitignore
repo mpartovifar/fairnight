@@ -35,3 +35,12 @@ node_modules/
 
 # Local reference books and papers: copyrighted, never commit them
 academic/
+
+# Course brief and personal tool settings: not part of the project
+context/
+.claude/settings.local.json
+
+# Office lock files (created while a deck or document is open) and Windows folder settings
+~$*
+.~lock.*#
+Desktop.ini
