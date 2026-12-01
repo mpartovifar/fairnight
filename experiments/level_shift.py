@@ -30,15 +30,8 @@ SNAPS = {"Mar": "data/raw/snapshots/2026-03-24/listings.csv.gz",
 
 
 def market_index(raw):
-    """Median quoted price of ALL small entire homes in the whole Madrid file (before the central, rating and
-    activity filters). It is market data a user of the model can read from a fresh snapshot, with no labels
-    of the listings being predicted. Price-quote stays are limited to <= 14 nights like the pipeline."""
-    d = raw.copy()
-    d["p"] = dp.parse_price(d["price"])
-    nights = (pd.to_datetime(d["price_quote_checkout_date"]) - pd.to_datetime(d["price_quote_checkin_date"])).dt.days
-    d = d[(d.room_type == "Entire home/apt") & (d.accommodates <= 2) & (nights <= dp.MAX_QUOTE_NIGHTS)
-          & d.p.between(dp.PRICE_MIN, dp.PRICE_MAX)]
-    return float(d.p.median()), len(d)
+    """The price level of a snapshot (see data_processing.market_index): needs no label of the listings predicted."""
+    return dp.market_index(raw)
 
 
 T, LEVEL = {}, {}
