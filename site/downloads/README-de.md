@@ -1,6 +1,6 @@
 # Airbnb-Preishilfe für Madrid
 
-[English](README.md) | [Español](README-es.md) | **Deutsch**
+[English](readme_detailed.md) | [Español](README-es.md) | **Deutsch**
 
 [![CI](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml/badge.svg)](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml)
 [![Pages](https://github.com/mpartovifar/fairnight/actions/workflows/pages.yml/badge.svg)](https://mpartovifar.github.io/fairnight/)

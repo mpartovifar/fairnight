@@ -1,6 +1,8 @@
 # Madrid Airbnb Price Helper
 
-**English** | [Español](README-es.md) | [Deutsch](README-de.md)
+**English** (detailed) | [Español](README-es.md) | [Deutsch](README-de.md)
+
+This is the full README. The short version for a quick read is [README.md](README.md).
 
 [![CI](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml/badge.svg)](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml)
 [![Pages](https://github.com/mpartovifar/fairnight/actions/workflows/pages.yml/badge.svg)](https://mpartovifar.github.io/fairnight/)

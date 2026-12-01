@@ -225,7 +225,7 @@
     <!-- 6. DEMO -->
     <section id="demo">
       <h2>Demo</h2>
-      <p>Una app de Streamlit en español, inglés y alemán. No da precio fuera de los seis barrios cubiertos.</p>
+      <p>Una app de Streamlit en español, inglés y alemán, con un campo opcional de nivel de precios. No da precio fuera de los seis barrios cubiertos.</p>
       <p><a href="https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/" rel="noopener" target="_blank">Aplicación de demostración (Streamlit)</a></p>
       <div class="ranges">
         <div class="range"><span class="range-label">Estudio en Embajadores, Wi-Fi, cocina</span><span class="range-plot"><span class="range-line"></span><span class="range-bar" style="left:7.9%;width:62.1%"></span><span class="range-dot" style="left:35.8%"></span><span class="range-price" style="left:35.8%">148 EUR</span><span class="range-cap" style="left:38.9%">rango 95–213 EUR</span></span></div>
@@ -253,14 +253,14 @@
         <li>Se sobreestiman los anuncios baratos y se subestiman los caros.</li>
         <li>Aún sin probar: una comparación año contra año y la zona fuera del centro.</li>
         <li>En un barrio dejado fuera del entrenamiento el error es unos 2,4 EUR mayor que con una división aleatoria (39,2 frente a 36,7 EUR), y aún 1,1 EUR menor que una referencia que ignora la ubicación.</li>
-        <li>A lo largo del tiempo: el nivel de precios se movió unos 30 EUR entre las capturas de junio y septiembre de 2026, el error entre capturas fue de 42 a 50 EUR frente a 32 a 37 EUR dentro de una, y el rango habitual cubrió del 57 al 73 % en lugar del 80 %.</li>
+        <li>A lo largo del tiempo: el nivel de precios se movió unos 30 EUR entre las capturas de junio y septiembre de 2026, el error entre capturas fue de 42 a 50 EUR frente a 32 a 37 EUR dentro de una, y el rango habitual cubrió del 57 al 73 % en lugar del 80 %. Reescalar con un índice de mercado de cada captura elimina el sesgo (error de 36 a 40 EUR, cobertura del 67 al 84 %), pero entonces el modelo no mejora la mediana del barrio en los anuncios de junio y solo mejora 1,0 EUR en los anuncios nuevos de septiembre (no significativo).</li>
       </ul>
       <h3 class="group">Próximos pasos</h3>
       <ul class="plain">
         <li>Otras ciudades y distritos.</li>
         <li>Actualizar los datos cada trimestre.</li>
         <li>Señales de calidad como acabados y texto del anuncio; predecir la ocupación.</li>
-        <li>Actualizar los datos para cada captura o temporada; probar año contra año y fuera del centro; un rango que se adapte al precio.</li>
+        <li>Actualizar los datos para cada captura o temporada, o introducir el nivel de precios actual en la demo; probar año contra año y fuera del centro; un rango que se adapte al precio.</li>
       </ul>
       <div class="qa-group">
         <h3 class="qa-label">Preguntas sobre esta sección</h3>
@@ -280,7 +280,7 @@
         <li class="dl"><div><h4>Preguntas y respuestas</h4><p>Respuestas cortas a posibles preguntas (.md)</p></div><div class="dl-links"><a href="../downloads/qa-en.md">EN</a><a href="../downloads/qa-es.md">ES</a><a href="../downloads/qa-de.md">DE</a></div></li>
         <li class="dl"><div><h4>Ficha del modelo</h4><p>Qué hace el modelo, su uso y sus límites (.md)</p></div><div class="dl-links"><a href="../downloads/MODEL_CARD.md">EN</a></div></li>
         <li class="dl"><div><h4>Revisión con el ML Test Score</h4><p>Autoevaluación con la evidencia de cada una de las 28 pruebas (.md, en inglés)</p></div><div class="dl-links"><a href="../downloads/ml-test-score.md">EN</a></div></li>
-        <li class="dl"><div><h4>README</h4><p>Cómo ejecutar el proyecto (.md)</p></div><div class="dl-links"><a href="../downloads/README.md">EN</a><a href="../downloads/README-es.md">ES</a><a href="../downloads/README-de.md">DE</a></div></li>
+        <li class="dl"><div><h4>README</h4><p>Cómo ejecutar el proyecto (.md)</p></div><div class="dl-links"><a href="../downloads/readme_detailed.md">EN</a><a href="../downloads/README-es.md">ES</a><a href="../downloads/README-de.md">DE</a></div></li>
         <li class="dl"><div><h4>Código fuente</h4><p>Repositorio en GitHub</p></div><div class="dl-links"><a href="https://github.com/mpartovifar/fairnight" rel="noopener" target="_blank">GitHub</a></div></li>
       </ul>
     </section>

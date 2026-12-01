@@ -69,7 +69,7 @@
   "feat_bedrooms": "Schlafzimmer",
   "drivers_note": "Das sind Zusammenhänge, keine Ursachen. Geschirrspüler oder Aufzug deuten vermutlich auf ein besseres Gebäude hin. Ausstattungsmerkmale, die zusammen auftreten, können sich die Wichtigkeit teilen; die Rangfolge ist daher nur ein Anhaltspunkt.",
 
-  "demo_p1": "Eine Streamlit-App auf Deutsch, Englisch und Spanisch. Außerhalb der sechs abgedeckten Viertel gibt sie keinen Preis aus.",
+  "demo_p1": "Eine Streamlit-App auf Deutsch, Englisch und Spanisch, mit einem optionalen Feld für das Preisniveau. Außerhalb der sechs abgedeckten Viertel gibt sie keinen Preis aus.",
   "demo_row1": "Studio in Embajadores, WLAN, Küche",
   "demo_row2": "+ Geschirrspüler und Aufzug",
   "demo_row3": "Anderswo in Madrid",
@@ -198,11 +198,11 @@
   "data_funnel_total": "Insgesamt entfernt:",
 
   "limit5": "Noch nicht getestet: ein Vergleich von Jahr zu Jahr und das Gebiet außerhalb des Zentrums.",
-  "next4": "Daten für jeden Datenstand oder jede Saison aktualisieren; von Jahr zu Jahr und außerhalb des Zentrums testen; eine Spanne, die sich dem Preis anpasst.",
+  "next4": "Daten für jeden Datenstand oder jede Saison aktualisieren oder in der Demo das aktuelle Preisniveau eingeben; von Jahr zu Jahr und außerhalb des Zentrums testen; eine Spanne, die sich dem Preis anpasst.",
 
   "limit6": "In einem vom Training ausgeschlossenen Viertel ist der Fehler etwa 2,4 EUR höher als bei einer zufälligen Aufteilung (39,2 gegenüber 36,7 EUR) und weiterhin 1,1 EUR niedriger als bei einer Referenz ohne Lage.",
 
-  "limit7": "Über die Zeit: Das Preisniveau verschob sich zwischen den Datenständen von Juni und September 2026 um etwa 30 EUR, der Fehler lag zwischen den Datenständen bei 42 bis 50 EUR gegenüber 32 bis 37 EUR innerhalb eines Datenstands, und die typische Spanne deckte 57 bis 73 % statt 80 % ab.",
+  "limit7": "Über die Zeit: Das Preisniveau verschob sich zwischen den Datenständen von Juni und September 2026 um etwa 30 EUR, der Fehler lag zwischen den Datenständen bei 42 bis 50 EUR gegenüber 32 bis 37 EUR innerhalb eines Datenstands, und die typische Spanne deckte 57 bis 73 % statt 80 % ab. Eine Umrechnung mit einem Marktindex des jeweiligen Datenstands beseitigt die Verzerrung (Fehler 36 bis 40 EUR, Abdeckung 67 bis 84 %), aber dann ist das Modell bei Juni-Inseraten nicht besser als der Median des Viertels und bei neuen September-Inseraten nur 1,0 EUR besser (nicht signifikant).",
   "data_file6": "Früherer Datenstand (nur Inserate): Zeitprüfung, nicht zum Trainieren genutzt",
 
   "dl_review": "Prüfung nach dem ML Test Score",

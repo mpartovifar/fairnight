@@ -16,7 +16,8 @@ def run_app(lang="en", **changes) -> AppTest:
     at = AppTest.from_file(APP, default_timeout=90).run()
     at.sidebar.selectbox[0].select(lang)
     for key, value in changes.items():
-        widget = next(w for kind in (at.selectbox, at.slider, at.checkbox, at.radio) for w in kind if w.key == key)
+        kinds = (at.selectbox, at.slider, at.checkbox, at.radio, at.number_input)
+        widget = next(w for kind in kinds for w in kind if w.key == key)
         widget.select(value) if hasattr(widget, "select") else widget.set_value(value)
     return at.run()
 
@@ -71,3 +72,36 @@ def test_extreme_inputs_stay_inside_the_band():
     at = run_app(min_nights=30, **dict.fromkeys(("has_dishwasher", "has_elevator", "has_tv", "has_washer"), True))
     (price,), (low, high) = (numbers(m.value) for m in at.metric)
     assert 20 <= low <= price <= high <= 300
+
+
+INDEX = META["market_index_eur"]
+
+
+def test_the_default_price_level_leaves_the_price_unchanged():
+    default = [m.value for m in run_app().metric]
+    assert [m.value for m in run_app(level=round(INDEX)).metric] == default
+
+
+def test_a_higher_price_level_scales_the_price_and_the_range():
+    (base_price,), (base_low, base_high) = (numbers(m.value) for m in run_app().metric)
+    level = round(INDEX * 1.2)
+    (price,), (low, high) = (numbers(m.value) for m in run_app(level=level).metric)
+    ratio = level / INDEX
+    assert price == pytest.approx(base_price * ratio, abs=1.5)
+    assert (high - low) == pytest.approx((base_high - base_low) * ratio, abs=3)  # the range scales too
+
+
+@pytest.mark.parametrize("level", [60, 400])
+def test_extreme_price_levels_stay_inside_the_band(level):
+    at = run_app(level=level)
+    assert not at.exception
+    (price,), (low, high) = (numbers(m.value) for m in at.metric)
+    assert 20 <= low <= price <= high <= 300
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_the_price_level_control_is_available_in_every_language(lang):
+    at = run_app(lang)
+    assert len(at.number_input) == 1
+    assert str(round(INDEX)) in at.expander[0].caption[0].value
+

@@ -54,6 +54,9 @@ TEXT = {
             "Read this as **a reasonable region, not an exact price**. The range is wide because photos, finishes, "
             "the exact street and your own service also affect what guests will pay."
         ),
+        "level_title": 'Price level (advanced)', "level_label": 'Median quoted price now (EUR per night)',
+        "level_caption": 'The suggestion is at the price level of September 2026: the median quoted price of small entire homes in Madrid was {level} EUR. Prices move with the season (about 30 EUR between June and September 2026). If you know the current level, enter it and the price and the range are scaled by the ratio.',
+        "level_help": 'How to measure it: the median quoted price (20 to 300 EUR, stays of up to 14 nights) of all entire homes for up to 2 guests in a fresh Inside Airbnb file for Madrid.',
         "how": "How was this calculated, and how reliable is it?",
         "details": """
 - **Model:** {model} trained on about {n} active, well-rated (4+ stars) small apartments within
@@ -63,6 +66,7 @@ TEXT = {
 - **The range** comes from the model's past errors: 8 in 10 listings fell inside it.
 - **What matters most:** a dishwasher, an elevator, the minimum nights and the area's guest location score.
   These are associations, not proof that adding one raises your price.
+- **Price level:** the suggestion is at the level of the September 2026 snapshot (median quoted price {level} EUR). The level moved by about 30 EUR between June and September, so if you know the current level, enter it under "Price level" and the price and the range are rescaled. Even then, on new listings the model is only slightly better than the neighbourhood median (about 1 EUR, not significant).
 - **Limits:** central Madrid only, quoted (not final) prices, no photos or reviews, one September 2026 snapshot.
 """,
     },
@@ -96,6 +100,9 @@ TEXT = {
             "Interprétalo como **una zona razonable, no como un precio exacto**. El rango es amplio porque las fotos, "
             "los acabados, la calle exacta y tu propio servicio también influyen en lo que pagarán los huéspedes."
         ),
+        "level_title": 'Nivel de precios (avanzado)', "level_label": 'Mediana actual de precios cotizados (EUR por noche)',
+        "level_caption": 'La sugerencia está al nivel de precios de septiembre de 2026: la mediana de los precios cotizados de las viviendas enteras pequeñas de Madrid era {level} EUR. Los precios cambian con la temporada (unos 30 EUR entre junio y septiembre de 2026). Si conoces el nivel actual, introdúcelo y el precio y el rango se escalan por la proporción.',
+        "level_help": 'Cómo medirlo: la mediana de los precios cotizados (20 a 300 EUR, estancias de hasta 14 noches) de todas las viviendas enteras para hasta 2 huéspedes en un archivo reciente de Inside Airbnb para Madrid.',
         "how": "¿Cómo se calculó y qué fiabilidad tiene?",
         "details": """
 - **Modelo:** {model}, entrenado con unos {n} apartamentos pequeños activos y bien valorados (4+ estrellas)
@@ -105,6 +112,7 @@ TEXT = {
 - **El rango** viene de los errores pasados del modelo: 8 de cada 10 anuncios cayeron dentro.
 - **Lo que más pesa:** lavavajillas, ascensor, noches mínimas y la valoración de ubicación de la zona.
   Son asociaciones, no prueba de que añadir uno suba tu precio.
+- **Nivel de precios:** la sugerencia está al nivel de la captura de septiembre de 2026 (mediana de precios cotizados {level} EUR). El nivel se movió unos 30 EUR entre junio y septiembre, así que si conoces el nivel actual, introdúcelo en "Nivel de precios" y el precio y el rango se reescalan. Aun así, en anuncios nuevos el modelo solo es algo mejor que la mediana del barrio (unos 1 EUR, no significativo).
 - **Límites:** solo el centro de Madrid, precios cotizados (no finales), sin fotos ni reseñas, una sola captura de septiembre de 2026.
 """,
     },
@@ -138,6 +146,9 @@ TEXT = {
             "Verstehen Sie dies als **einen sinnvollen Bereich, nicht als genauen Preis**. Die Spanne ist groß, weil auch "
             "Fotos, Ausstattungsqualität, die genaue Straße und Ihr eigener Service beeinflussen, was Gäste zahlen."
         ),
+        "level_title": 'Preisniveau (erweitert)', "level_label": 'Aktueller Median der angezeigten Preise (EUR pro Nacht)',
+        "level_caption": 'Der Vorschlag liegt auf dem Preisniveau von September 2026: Der Median der angezeigten Preise kleiner ganzer Wohnungen in Madrid lag bei {level} EUR. Die Preise ändern sich mit der Saison (etwa 30 EUR zwischen Juni und September 2026). Wenn Sie das aktuelle Niveau kennen, geben Sie es ein; Preis und Spanne werden mit dem Verhältnis umgerechnet.',
+        "level_help": 'So messen Sie es: der Median der angezeigten Preise (20 bis 300 EUR, Aufenthalte bis 14 Nächte) aller ganzen Wohnungen für bis zu 2 Gäste in einer frischen Inside-Airbnb-Datei für Madrid.',
         "how": "Wie wurde das berechnet und wie verlässlich ist es?",
         "details": """
 - **Modell:** {model}, trainiert mit etwa {n} aktiven, gut bewerteten (ab 4 Sternen) kleinen Wohnungen im Umkreis
@@ -147,6 +158,7 @@ TEXT = {
 - **Die Spanne** stammt aus den bisherigen Fehlern des Modells: 8 von 10 Inseraten lagen darin.
 - **Was am meisten zählt:** Geschirrspüler, Aufzug, Mindestaufenthalt und die Standortbewertung des Viertels.
   Das sind Zusammenhänge, kein Beweis, dass ein zusätzliches Merkmal Ihren Preis erhöht.
+- **Preisniveau:** Der Vorschlag liegt auf dem Niveau des Datenstands von September 2026 (Median der angezeigten Preise {level} EUR). Das Niveau verschob sich zwischen Juni und September um etwa 30 EUR; wenn Sie das aktuelle Niveau kennen, geben Sie es unter „Preisniveau“ ein, und Preis und Spanne werden umgerechnet. Auch dann ist das Modell bei neuen Inseraten nur wenig besser als der Median des Viertels (etwa 1 EUR, nicht signifikant).
 - **Grenzen:** nur Zentrum von Madrid, angezeigte (nicht endgültige) Preise, keine Fotos oder Bewertungen,
   eine Momentaufnahme vom September 2026.
 """,
@@ -182,8 +194,19 @@ def load_artifacts():
     if list(getattr(model, "feature_names_in_", meta["feature_columns"])) != meta["feature_columns"]:
         raise RuntimeError("The model and app-metadata.json disagree about the feature columns.")
     stats = {"n": int(round(meta["n_train"], -1)), "mae": round(test[price_range["model"]]),
-             "base": round(test["baseline-neighbourhood-median"])}
+             "base": round(test["baseline-neighbourhood-median"]),
+             "level": round(meta.get("market_index_eur", 0))}
     return model, price_range, meta, stats
+
+
+def level_scale(level, index) -> float:
+    """Factor that moves a price from the training snapshot's level to the level the user entered.
+
+    The index is the median quoted price of all small entire homes in a snapshot (see src/data_processing.py,
+    market_index). The default input is the rounded training index and must leave the price untouched."""
+    if not index or level is None or level == round(index):
+        return 1.0
+    return float(level) / float(index)
 
 
 def build_row(meta: dict, neighbourhood: str, studio: bool, guests: int, beds: int, bathrooms: float,
@@ -231,6 +254,14 @@ def main():
         st.write(t["amenities"])
         amenities = {flag: st.checkbox(t["amenity"][flag], value=flag in DEFAULT_ON, key=flag) for flag in AMENITY_FLAGS}
 
+    index = meta.get("market_index_eur")
+    level = None
+    if index:
+        with st.expander(t["level_title"]):
+            st.caption(t["level_caption"].format(level=round(index)))
+            level = st.number_input(t["level_label"], min_value=60, max_value=400, value=round(index), step=1,
+                                    help=t["level_help"], key="level")
+
     st.divider()
 
     if area == OTHER_AREA:
@@ -239,10 +270,11 @@ def main():
         return
 
     row = build_row(meta, area, kind == "studio", guests, beds, bathrooms, min_nights, property_type, amenities)
+    scale = level_scale(level, index)  # 1.0 unless the user entered another price level
     # keep everything inside the price band the model was trained on, with low <= price <= high
-    price = min(max(float(model.predict(row)[0]), MIN_PRICE_EUR), MAX_PRICE_EUR)
-    low = min(price, max(MIN_PRICE_EUR, price + price_range["lower_residual"]))
-    high = max(price, min(MAX_PRICE_EUR, price + price_range["upper_residual"]))
+    price = min(max(float(model.predict(row)[0]) * scale, MIN_PRICE_EUR), MAX_PRICE_EUR)
+    low = min(price, max(MIN_PRICE_EUR, price + price_range["lower_residual"] * scale))
+    high = max(price, min(MAX_PRICE_EUR, price + price_range["upper_residual"] * scale))
 
     st.subheader(t["result"])
     c1, c2 = st.columns(2)
