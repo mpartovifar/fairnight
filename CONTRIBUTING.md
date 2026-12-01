@@ -75,8 +75,10 @@ What happens automatically (see `.github/workflows/`):
   changed (`.github/labeler.yml`: `documentation`, `code`, `tests`, `ci`, `app`, `data`,
   `model`, `dependencies`, `community`) and from the title type above. The author is
   assigned. A non-conventional title fails the check.
-- **Scopes**: `feat(<scope>)` adds the label `scope: <scope>`. An existing label is reused;
-  a new one is created only if that scope has not been used before.
+- **Scopes**: `feat(<scope>)` adds the label `scope: <scope>`. An existing label is reused.
+  A new one is created only for maintainers and collaborators; for other contributors an
+  unknown scope is skipped, and a maintainer can add it to `.github/labels.yml`.
+- **Dependabot** titles use `chore(deps): ...` (set in `.github/dependabot.yml`).
 - **After merge** (`pr-merged.yml`): the labelling runs once more on the final title, so
   merged PRs keep accurate labels.
 - **Label definitions** live in `.github/labels.yml`. To add or change a label, edit that
