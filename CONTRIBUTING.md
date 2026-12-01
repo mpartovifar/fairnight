@@ -52,6 +52,38 @@ Useful targets (`make help` lists all):
    CHANGELOG is generated from commit messages with `make changelog`.
 5. Open a pull request against `main` and fill in the template.
 
+## Pull request titles, labels and automation
+
+Pull request titles must follow [Conventional Commits](https://www.conventionalcommits.org/):
+`type(optional-scope): short description`, for example `feat(app): add German labels`.
+The CHANGELOG is generated from these titles, and the PR automation checks them.
+
+| Title type | Label added |
+|---|---|
+| `feat` | `enhancement` |
+| `fix` | `bug` |
+| `docs` | `documentation` |
+| `test` | `tests` |
+| `ci` | `ci` |
+| `build`, `chore`, `revert` | `maintenance` |
+| `refactor`, `style` | `refactor` |
+| `perf` | `performance` |
+
+What happens automatically (see `.github/workflows/`):
+
+- **Opened or edited PR** (`pr-automation.yml`): labels are added from the files you
+  changed (`.github/labeler.yml`: `documentation`, `code`, `tests`, `ci`, `app`, `data`,
+  `model`, `dependencies`, `community`) and from the title type above. The author is
+  assigned. A non-conventional title fails the check.
+- **Scopes**: `feat(<scope>)` adds the label `scope: <scope>`. An existing label is reused;
+  a new one is created only if that scope has not been used before.
+- **After merge** (`pr-merged.yml`): the labelling runs once more on the final title, so
+  merged PRs keep accurate labels.
+- **Label definitions** live in `.github/labels.yml`. To add or change a label, edit that
+  file; `labels.yml` syncs it to GitHub when the change reaches `main`.
+- Linked issues are not automatic: write `Closes #123` in the PR description.
+- Labels are only added, never removed. If you change a title type, remove the old label by hand.
+
 ## Standards
 
 - **Style**: ruff is the linter (`ruff.toml`). Keep functions small and typed

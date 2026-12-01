@@ -1,3 +1,5 @@
+<!-- Title: Conventional Commits, e.g. "fix(app): correct price range". Labels and assignee are added automatically. -->
+
 ## Summary
 
 <!-- What does this change and why? Link related issues: Closes #123 -->
