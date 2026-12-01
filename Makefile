@@ -30,7 +30,7 @@ lint: ## Run ruff
 	$(PY) -m ruff check .
 
 security: ## Run bandit (medium severity and above)
-	$(PY) -m bandit -q -r src app-streamlit scripts -ll
+	$(PY) -m bandit -q -r src app-streamlit scripts examples -ll
 
 privacy: ## Fail if machine paths reach git or a private folder is tracked
 	$(PY) scripts/check_private.py

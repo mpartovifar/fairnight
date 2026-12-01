@@ -1,0 +1,11 @@
+# Allow-list: only the files the image needs enter the build context. Anything else (a local .env,
+# data/, other model files, .git) is never sent to the Docker builder. Add a line here when the
+# Dockerfile needs a new file.
+*
+!examples/fastapi-api/requirements.txt
+!examples/fastapi-api/app.py
+!examples/fastapi-api/monitor.py
+!models/final-model.pkl
+!models/SHA256SUMS
+!models/prediction-range.json
+!models/app-metadata.json
