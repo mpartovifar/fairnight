@@ -110,3 +110,18 @@ def test_save_app_metadata_uses_the_training_split_and_sorts_ties_by_name(table,
     assert all(v >= tr.APP_MIN_LISTINGS for v in meta["listings_per_neighbourhood"].values())
     assert meta["neighbourhoods"]["Alpha"] == pytest.approx(4.70)
     assert json.loads((tmp_path / "app-metadata.json").read_text()) == meta
+
+
+def test_save_app_metadata_records_the_price_level_of_the_snapshot(table, tmp_path):
+    X, _ = tr.split_xy(table)
+    index = {"snapshot": "2026-09-17", "market_index_eur": 150.64, "listings": 2693}
+    meta = tr.save_app_metadata(table, X, models_dir=tmp_path, market_index=index)
+    assert meta["market_index_eur"] == 150.64 and meta["market_index_snapshot"] == "2026-09-17"
+    assert "market_index_eur" not in tr.save_app_metadata(table, X, models_dir=tmp_path)  # optional
+
+
+def test_load_market_index_reads_the_file_next_to_the_table(tmp_path):
+    table_path = tmp_path / "listings-clean.csv"
+    assert tr.load_market_index(table_path) is None
+    (tmp_path / "market-index.json").write_text(json.dumps({"market_index_eur": 123.4}), encoding="utf-8")
+    assert tr.load_market_index(table_path)["market_index_eur"] == 123.4

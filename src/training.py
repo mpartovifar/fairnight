@@ -24,7 +24,7 @@ from xgboost import XGBRegressor
 
 from src import artifacts, runinfo
 from src.baseline import NeighbourhoodMedian
-from src.data_processing import SNAPSHOT_DATE
+from src.data_processing import MARKET_INDEX_NAME, SNAPSHOT_DATE
 from src.validation import assert_valid
 
 SEED = 42
@@ -210,7 +210,15 @@ def save_models(fitted: dict, summary: pd.DataFrame, X_train, y_train, models_di
     return best
 
 
-def save_app_metadata(train: pd.DataFrame, X_train: pd.DataFrame, models_dir: Path = MODELS_DIR) -> dict:
+def load_market_index(table_path: Path = TABLE_PATH) -> dict | None:
+    """The price level of the snapshot, written by data processing next to the table (None if absent)."""
+    path = Path(table_path).with_name(MARKET_INDEX_NAME)
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def save_app_metadata(
+    train: pd.DataFrame, X_train: pd.DataFrame, models_dir: Path = MODELS_DIR, market_index: dict | None = None
+) -> dict:
     """What the demo needs without reading data/: neighbourhoods it covers, their location score,
     property types and the exact feature columns the model expects.
 
@@ -225,6 +233,11 @@ def save_app_metadata(train: pd.DataFrame, X_train: pd.DataFrame, models_dir: Pa
         "listings_per_neighbourhood": {n: int(counts[n]) for n in covered},
         "n_train": len(train),
     }
+    if market_index is not None:
+        # prices from this model are at the level of this snapshot; for another snapshot multiply them, and the
+        # typical range, by index(new snapshot) / market_index_eur (see data_processing.rescale)
+        meta["market_index_eur"] = market_index["market_index_eur"]
+        meta["market_index_snapshot"] = market_index["snapshot"]
     (models_dir / "app-metadata.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
     )
@@ -242,6 +255,7 @@ def record_run(models_dir: Path, table_path: Path, train, test, X_train, summary
             "table": str(table_path),
             "table_sha256": runinfo.file_sha256(table_path),
             "rows": len(train) + len(test),
+            "market_index": load_market_index(table_path),
             "target": TARGET,
             "features": X_train.columns.tolist(),
         },
@@ -276,7 +290,7 @@ def main(
     print(summary.round(2).to_string(index=False))
 
     best = save_models(fitted, summary, X_train, y_train, models_dir)
-    save_app_metadata(train, X_train, models_dir)
+    save_app_metadata(train, X_train, models_dir, load_market_index(table_path))
     clusters, sil = train_clusters(X_train)
     joblib.dump(clusters, models_dir / "kmeans-clusters.pkl")
     record_run(models_dir, table_path, train, test, X_train, summary, best, sil)

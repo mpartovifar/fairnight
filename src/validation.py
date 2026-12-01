@@ -106,6 +106,13 @@ def validate_table(df: pd.DataFrame, schema: dict = SCHEMA, min_rows: int = MIN_
     return anomalies
 
 
+def assert_market_index(index: float) -> float:
+    """The snapshot's price level must be a plausible nightly price, like the median of the table."""
+    if not np.isfinite(index) or not PRICE_MEDIAN_RANGE[0] <= index <= PRICE_MEDIAN_RANGE[1]:
+        raise DataValidationError(f"market index {index} EUR is outside the expected {PRICE_MEDIAN_RANGE}")
+    return float(index)
+
+
 def assert_valid(df: pd.DataFrame, **kwargs) -> pd.DataFrame:
     """Raise DataValidationError listing every anomaly; return the table unchanged when it is valid."""
     anomalies = validate_table(df, **kwargs)

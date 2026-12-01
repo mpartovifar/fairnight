@@ -96,3 +96,31 @@ def test_engineer_features_builds_the_model_table():
     assert out["property_type"].iloc[-1] == "Other"  # the rare type is grouped
     assert set(out["property_type"]) == {"Entire rental unit", "Entire loft", "Entire condo", "Other"}
     assert all(f"has_{k}" in out.columns for k in dp.KEY_AMENITIES)
+
+
+def test_market_index_is_the_median_price_of_all_small_entire_homes(raw):
+    # 8 of the 14 rows pass the index filters; the central, rating and activity filters of the model table are
+    # not part of the index, so ids 9 to 12 and the duplicate id count too. All of them are quoted at 150 EUR.
+    index, n = dp.market_index(raw)
+    assert index == pytest.approx(150.0) and n == 8
+    cheaper = raw.assign(price=["$100.00"] * len(raw))
+    assert dp.market_index(cheaper)[0] == pytest.approx(100.0)  # follows the price level of the file
+
+
+def test_market_index_ignores_private_rooms_big_homes_long_quotes_and_odd_prices(raw):
+    only_excluded = raw[raw["id"].isin([2, 3, 5, 6, 7, 8])]
+    assert dp.market_index(only_excluded)[1] == 0
+
+
+def test_rescale_moves_prices_and_ranges_by_the_ratio_of_the_indices():
+    assert dp.rescale([100.0, 150.0], 150.0, 180.0).tolist() == pytest.approx([120.0, 180.0])
+    low, high = dp.rescale([-50.0, 60.0], 150.0, 120.0)
+    assert (low, high) == pytest.approx((-40.0, 48.0))  # a lower price level also narrows the range
+    assert dp.rescale(100.0, 150.0, 150.0) == pytest.approx(100.0)
+
+
+def test_main_writes_the_market_index_next_to_the_table(raw_snapshot):
+    dp.main(raw_path=raw_snapshot["raw"], out_path=raw_snapshot["processed"], metro_path=raw_snapshot["metro"])
+    info = json.loads((raw_snapshot["processed"].parent / dp.MARKET_INDEX_NAME).read_text(encoding="utf-8"))
+    assert info["snapshot"] == dp.SNAPSHOT_DATE and info["listings"] > 500
+    assert 100 < info["market_index_eur"] < 180  # the synthetic prices are centred on about 140 EUR

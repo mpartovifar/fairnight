@@ -42,5 +42,7 @@
     "Cortes": 101,
     "Justicia": 101
   },
-  "n_train": 967
+  "n_train": 967,
+  "market_index_eur": 150.64,
+  "market_index_snapshot": "2026-09-17"
 }
