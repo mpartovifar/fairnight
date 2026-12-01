@@ -1,0 +1,24 @@
+# Source of truth for the repository labels. Synced by .github/workflows/labels.yml
+# on every push to main that changes this file. Add new labels here.
+
+# Area labels (set from the changed files, see labeler.yml)
+- {name: documentation, color: "0075ca", description: "Docs, README, translations, project site"}
+- {name: code, color: "1d76db", description: "Pipeline and library code (src, scripts)"}
+- {name: tests, color: "0e8a16", description: "Tests and test configuration"}
+- {name: ci, color: "5319e7", description: "Workflows and automation"}
+- {name: app, color: "fbca04", description: "Streamlit demo"}
+- {name: data, color: "c2e0c6", description: "Data, data notice"}
+- {name: model, color: "d93f0b", description: "Models, model card, experiments"}
+- {name: dependencies, color: "0366d6", description: "Dependency updates"}
+- {name: community, color: "bfdadc", description: "Community health files and templates"}
+
+# Type labels (set from the Conventional Commits prefix in the PR title)
+- {name: enhancement, color: "a2eeef", description: "New feature or improvement (feat)"}
+- {name: bug, color: "d73a4a", description: "Something is broken (fix)"}
+- {name: maintenance, color: "ededed", description: "Chores and housekeeping (chore, build)"}
+- {name: refactor, color: "cfd3d7", description: "Code change without behaviour change (refactor, style)"}
+- {name: performance, color: "ff9f1c", description: "Speed or memory (perf)"}
+
+# Created by Dependabot
+- {name: github_actions, color: "000000", description: "Pull requests that update GitHub Actions"}
+- {name: python, color: "2b67c6", description: "Pull requests that update Python code or packages"}

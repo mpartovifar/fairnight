@@ -1,0 +1,36 @@
+# Path-based labels, applied by actions/labeler (see workflows/pr-automation.yml).
+# A PR gets every label whose paths it touches. Labels must exist in labels.yml.
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['docs/**', 'site/**', '**/*.md', 'LICENSE*', 'CITATION.cff']
+code:
+  - changed-files:
+      - any-glob-to-any-file: ['src/**', 'scripts/**', 'Makefile', 'ruff.toml']
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ['tests/**', 'pytest.ini']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/workflows/**', '.github/dependabot.yml', '.github/labeler.yml', '.github/labels.yml', '.github/scripts/**']
+app:
+  - changed-files:
+      - any-glob-to-any-file: ['app-streamlit/**']
+data:
+  - changed-files:
+      - any-glob-to-any-file: ['data/**', 'DATA_NOTICE.md']
+model:
+  - changed-files:
+      - any-glob-to-any-file: ['models/**', 'experiments/**', 'MODEL_CARD.md']
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: ['**/requirements*.txt']
+community:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/ISSUE_TEMPLATE/**'
+          - '.github/pull_request_template.md'
+          - '.github/CODEOWNERS'
+          - 'CODE_OF_CONDUCT.md'
+          - 'CONTRIBUTING.md'
+          - 'SECURITY.md'
+          - 'SUPPORT.md'

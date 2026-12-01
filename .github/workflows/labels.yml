@@ -1,0 +1,31 @@
+name: Sync labels
+
+# Creates or updates every label listed in .github/labels.yml. Add a label there
+# and merge to main: no manual clicking in the GitHub UI.
+on:
+  push:
+    branches: [main]
+    paths: [.github/labels.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sync labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          yq -r '.[] | [.name, .color, .description] | @tsv' .github/labels.yml |
+          while IFS=$'\t' read -r name color description; do
+            gh label create "$name" --repo "$REPO" --color "$color" --description "$description" --force
+          done
