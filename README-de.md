@@ -122,7 +122,9 @@ pip install -r requirements-dev.txt
 make check          # ruff, bandit, Datenschutzprüfung und pytest mit Abdeckung
 ```
 
-Die Tests nutzen kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung, die Beispiele der Dokumentation und die App in allen drei Sprachen ab. Die Kommandozeilen-Einstiegspunkte und die vollständige Parametersuche sind nicht abgedeckt. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions.
+Die Tests nutzen kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung, die Beispiele der Dokumentation und die App in allen drei Sprachen ab. Ein Ende-zu-Ende-Test führt Datenverarbeitung, Training und Auswertung mit synthetischen Daten aus, mit einer Einstellung pro Modell statt des vollständigen Rasters, und prüft, dass ein zweiter Lauf dieselbe Aufteilung, dieselben Modelle und dieselbe Spanne liefert. Die vollständige Parametersuche und die Kommandozeilen-Aufrufe selbst laufen nicht in der CI. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions.
+
+Jeder Trainingslauf schreibt `models/run-metadata.json`: Datenstand und Fingerabdruck (SHA-256), Code-Revision, Paketversionen, Aufteilung, Auswahlregel und, nach `python -m src.evaluation`, die Testkennzahlen. Die hier enthaltenen Modelle wurden trainiert, bevor dieses Protokoll existierte; die Datei entsteht also beim nächsten Training.
 
 ## Struktur des Repositorys
 
@@ -146,6 +148,8 @@ site/            einseitige Projektseite (python site/build.py erzeugt sie neu)
 - Günstige Inserate werden überschätzt, teure unterschätzt; das Modell ist für Premium-Wohnungen schwächer.
 - Bewertungen wählen die Trainingsinserate aus, sind aber nie Merkmale des Modells, weil Neue keine haben.
 - Es werden keine personenbezogenen Daten genutzt. Viertel wurden bewusst nicht danach bewertet, wer dort wohnt.
+- **Noch nicht getestet:** die Genauigkeit über die Zeit (es wurde kein späterer Datenstand genutzt) und in Vierteln, die das Modell nicht gesehen hat. Der Test sind zufällige 20 % eines einzigen Datenstands.
+- Die Spanne der Demo ist für jedes Inserat gleich breit (etwa 118 EUR). Sie deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %) und 80 % im obersten Drittel der vorhergesagten Preise (70 bis 87 %), ein Unterschied, der statistisch nicht gesichert ist. Siehe die [Modellkarte](MODEL_CARD.md) (auf Englisch).
 
 Vorgesehene Nutzung, Verwendungen außerhalb des Umfangs und Ergebnisse nach Gruppen stehen in der [Modellkarte](MODEL_CARD.md) (auf Englisch).
 

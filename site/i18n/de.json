@@ -197,5 +197,8 @@
   "data_funnel_lead": "Die meisten Inserate wurden durch den Umfang entfernt (Größe und Lage). Die Filter für Preis, Aktivität und Bewertung entfernten weit weniger.",
   "data_funnel_total": "Insgesamt entfernt:",
 
+  "limit5": "Noch nicht getestet: die Genauigkeit über die Zeit (kein späterer Datenstand) und in Vierteln, die das Modell nicht gesehen hat.",
+  "next4": "Mit einem späteren Datenstand und mit unbekannten Vierteln testen; eine Spanne, die sich dem Preis anpasst.",
+
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }

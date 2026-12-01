@@ -193,8 +193,8 @@
         <details class="qa"><summary>Der Gewinn beträgt nur 3 EUR. Lohnt sich das?</summary><p>Der Gewinn ist bescheiden. <strong>Das Modell liefert eine Marktreferenz und eine typische Spanne; es liefert keine Genauigkeit auf den Euro.</strong> Die Renditezahl ist nur eine Veranschaulichung (10 EUR Fehlpreis bei etwa 180 Nächten sind rund 1.800 EUR pro Jahr); ich habe nicht gemessen, wie weit neue Gastgebende mit eigenen Schätzungen danebenliegen.</p></details>
         <details class="qa"><summary>Ist der Gewinn von 3 EUR echt oder Zufall?</summary><p><strong>Ein gepaarter Wilcoxon-Test ergibt p = 0,008.</strong> Die beiden 95-%-Intervalle überlappen sich, aber der gepaarte Test vergleicht beide Modelle auf denselben Inseraten, und das ist der richtige Vergleich.</p></details>
         <details class="qa"><summary>Warum ist R2 nur 0,13?</summary><p>Ein großer Teil des Preises hängt von Dingen ab, die das Werkzeug nicht sieht: Fotos, Ausstattungsqualität, die genaue Straße und der Service der Gastgebenden. Das Signal in den Daten ist schwach (alle Korrelationen mit dem Preis liegen unter 0,25), deshalb messe ich das Modell an einer Referenz und nicht an einem perfekten Wert.</p></details>
-        <details class="qa"><summary>Was bedeutet die Preisspanne?</summary><p>Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. <strong>Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab.</strong> Sie ist ein sinnvoller Bereich, kein genauer Preis.</p></details>
-        <details class="qa"><summary>Wo ist das Modell schwächer?</summary><p>Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Die Abdeckung der Spanne sinkt von 89 % bei günstigen auf 80 % bei teuren Inseraten, es ist also für Premium-Wohnungen schwächer. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.</p></details>
+        <details class="qa"><summary>Was bedeutet die Preisspanne?</summary><p>Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. <strong>Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %).</strong> Die Breite ist für jedes Inserat gleich, sie passt sich also nicht dem Preis an. Sie ist ein sinnvoller Bereich, kein genauer Preis.</p></details>
+        <details class="qa"><summary>Wo ist das Modell schwächer?</summary><p>Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Der Fehler ist im obersten Drittel der vorhergesagten Preise größer (37,3 gegenüber 31,2 EUR). Die Abdeckung der Spanne ist dort ebenfalls niedriger (80 % gegenüber 89 %), aber die 95-%-Intervalle überlappen sich (70 bis 87 % und 80 bis 94 %), dieser Unterschied ist also nicht gesichert. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.</p></details>
         <details class="qa"><summary>Hält das Ergebnis, wenn Sie die Auswahl ändern?</summary><p><strong>Die Schlussfolgerung hält, aber das beste Modell wechselt.</strong> Mit einem strengeren Filter (Bewertung ab 4,5, 1.032 Inserate) schlägt weiterhin jedes Modell die Referenz in der Kreuzvalidierung (39,9 EUR), aber das beste Modell ist nun der Random Forest (35,9 EUR), ein weiteres Zeichen, dass die Modelle gleichauf sind. Im Test dieser Tabelle liegt KNN gleichauf mit der Referenz (36,4 gegenüber 36,3 EUR).</p></details>
       </div>
     </section>
@@ -247,12 +247,14 @@
         <li>Die typische 80-%-Spanne ist etwa 118 EUR breit und deckte 85 % der Testinserate ab.</li>
         <li>Nur Zentrum von Madrid, eine Momentaufnahme (September 2026), angezeigte Preise.</li>
         <li>Günstige Inserate werden überschätzt, teure unterschätzt.</li>
+        <li>Noch nicht getestet: die Genauigkeit über die Zeit (kein späterer Datenstand) und in Vierteln, die das Modell nicht gesehen hat.</li>
       </ul>
       <h3 class="group">Nächste Schritte</h3>
       <ul class="plain">
         <li>Andere Städte und Bezirke.</li>
         <li>Daten jedes Quartal aktualisieren.</li>
         <li>Qualitätssignale wie Ausstattung und Inseratstext; Auslastung vorhersagen.</li>
+        <li>Mit einem späteren Datenstand und mit unbekannten Vierteln testen; eine Spanne, die sich dem Preis anpasst.</li>
       </ul>
       <div class="qa-group">
         <h3 class="qa-label">Fragen zu diesem Abschnitt</h3>

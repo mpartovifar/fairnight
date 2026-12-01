@@ -122,7 +122,9 @@ pip install -r requirements-dev.txt
 make check          # ruff, bandit, comprobación de privacidad y pytest con cobertura
 ```
 
-Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de parámetros. Las mismas comprobaciones se ejecutan en GitHub Actions en cada push.
+Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. Una prueba de extremo a extremo ejecuta el procesamiento, el entrenamiento y la evaluación con datos sintéticos, con un ajuste por modelo en lugar de la rejilla completa, y comprueba que una segunda ejecución da la misma división, los mismos modelos y el mismo rango. La búsqueda completa de parámetros y los propios scripts de línea de comandos no se ejecutan en CI. Las mismas comprobaciones se ejecutan en GitHub Actions en cada push.
+
+Cada entrenamiento escribe `models/run-metadata.json`: la captura de datos y su huella (SHA-256), la revisión del código, las versiones de los paquetes, la división, la regla de selección y, tras `python -m src.evaluation`, las métricas de test. Los modelos incluidos aquí se entrenaron antes de que existiera este registro, así que el archivo aparece con el siguiente entrenamiento.
 
 ## Estructura del repositorio
 
@@ -146,6 +148,8 @@ site/            sitio de una página del proyecto (python site/build.py lo rege
 - Se sobreestiman los anuncios baratos y se subestiman los caros; el modelo es más débil para apartamentos premium.
 - Las reseñas y valoraciones seleccionan los anuncios de entrenamiento, pero nunca son variables del modelo, porque un anfitrión nuevo no tiene ninguna.
 - No se usan datos personales. A propósito no se valoraron los barrios según quién vive en ellos.
+- **Aún sin probar:** la precisión a lo largo del tiempo (no se ha usado ninguna captura posterior) y en barrios que el modelo no ha visto. El test es un 20 % aleatorio de una sola captura.
+- El rango de la demo tiene el mismo ancho para todos los anuncios (unos 118 EUR). Cubrió el 85 % de los anuncios de test (intervalo del 95 %: 80 a 89 %) y el 80 % en el tercio más alto de precios predichos (70 a 87 %), una diferencia que no está establecida estadísticamente. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
 
 El uso previsto, los usos fuera de alcance y los resultados por grupo están en la [ficha del modelo](MODEL_CARD.md) (en inglés).
 

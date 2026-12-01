@@ -72,10 +72,10 @@ The gain is modest. **The model gives a market reference and a typical range; it
 Much of the price depends on things the tool cannot see: photos, finishes, the exact street and the host's service. The signal in the data is weak (all correlations with price are below 0.25), so I judge the model against a baseline, not against a perfect score.
 
 **16. What does the price range mean?**
-It is the 10th to 90th percentile of out-of-fold errors on the training data: -53 to +65 EUR. **It aims at 8 in 10 listings and covered 85% of the test listings.** It is a reasonable region, not an exact price.
+It is the 10th to 90th percentile of out-of-fold errors on the training data: -53 to +65 EUR. **It aims at 8 in 10 listings and covered 85% of the test listings (95% interval 80 to 89%).** The width is the same for every listing, so it cannot adapt to the price. It is a reasonable region, not an exact price.
 
 **17. Where does the model do worse?**
-It overestimates cheap listings and underestimates expensive ones (Spearman 0.85 between the error and the actual price), a typical effect when the signal is weak. Range coverage drops from 89% for cheap listings to 80% for expensive ones, so it is weaker for premium apartments. By group, studios are over-predicted by about 11 EUR on average.
+It overestimates cheap listings and underestimates expensive ones (Spearman 0.85 between the error and the actual price), a typical effect when the signal is weak. The error is larger for the top third of predicted prices (37.3 against 31.2 EUR). Range coverage is also lower there (80% against 89%), but the 95% intervals overlap (70 to 87% and 80 to 94%), so that difference is not established. By group, studios are over-predicted by about 11 EUR on average.
 
 **18. Do a dishwasher and an elevator raise the price?**
 **No, that is an association, not a cause.** They are probably signals of a better or renovated building. Adding one will not necessarily raise your price, and the demo says so.

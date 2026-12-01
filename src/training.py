@@ -22,7 +22,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBRegressor
 
+from src import runinfo
 from src.baseline import NeighbourhoodMedian
+from src.data_processing import SNAPSHOT_DATE
 
 SEED = 42
 TEST_SIZE = 0.2
@@ -226,10 +228,42 @@ def save_app_metadata(train: pd.DataFrame, X_train: pd.DataFrame, models_dir: Pa
     return meta
 
 
-def main(table_path: Path = TABLE_PATH):
+def record_run(models_dir: Path, table_path: Path, train, test, X_train, summary, best, sil) -> Path:
+    """Write what is needed to repeat and audit this training run (see src/runinfo.py)."""
+    candidates = summary[["model", "cv_mae", "cv_mae_std"]].round(4).to_dict("records")
+    return runinfo.update_run_metadata(
+        models_dir,
+        trained_utc=runinfo.now_utc(),
+        data={
+            "snapshot": SNAPSHOT_DATE,
+            "table": str(table_path),
+            "table_sha256": runinfo.file_sha256(table_path),
+            "rows": len(train) + len(test),
+            "target": TARGET,
+            "features": X_train.columns.tolist(),
+        },
+        split={"strategy": "random", "test_size": TEST_SIZE, "seed": SEED, "n_train": len(train), "n_test": len(test)},
+        selection={
+            "rule": "lowest cross-validated MAE on the training set; the test set is not used",
+            "cv_folds": CV_FOLDS,
+            "final_model": best,
+            "candidates": candidates,
+        },
+        kmeans_silhouette={str(k): round(float(v), 4) for k, v in sil.items()},
+        code=runinfo.git_revision(),
+        environment=runinfo.environment(),
+    )
+
+
+def main(
+    table_path: Path = TABLE_PATH,
+    train_path: Path = TRAIN_PATH,
+    test_path: Path = TEST_PATH,
+    models_dir: Path = MODELS_DIR,
+):
     df = load_table(table_path)
     train, test = split_data(df)
-    for path, part in ((TRAIN_PATH, train), (TEST_PATH, test)):
+    for path, part in ((train_path, train), (test_path, test)):
         path.parent.mkdir(parents=True, exist_ok=True)
         part.to_csv(path, index=False)
     print(f"train {train.shape}, test {test.shape}")
@@ -238,10 +272,11 @@ def main(table_path: Path = TABLE_PATH):
     fitted, summary = fit_all(X_train, y_train)
     print(summary.round(2).to_string(index=False))
 
-    best = save_models(fitted, summary, X_train, y_train)
-    save_app_metadata(train, X_train)
+    best = save_models(fitted, summary, X_train, y_train, models_dir)
+    save_app_metadata(train, X_train, models_dir)
     clusters, sil = train_clusters(X_train)
-    joblib.dump(clusters, MODELS_DIR / "kmeans-clusters.pkl")
+    joblib.dump(clusters, models_dir / "kmeans-clusters.pkl")
+    record_run(models_dir, table_path, train, test, X_train, summary, best, sil)
     print(f"\nfinal model (lowest CV MAE): {best}")
     print("KMeans silhouette by k:", {k: round(v, 3) for k, v in sil.items()})
 

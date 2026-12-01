@@ -197,5 +197,8 @@
   "data_funnel_lead": "La mayoría de los anuncios se eliminó por alcance (tamaño y ubicación). Los filtros de precio, actividad y valoración eliminaron muchos menos.",
   "data_funnel_total": "Eliminados en total:",
 
+  "limit5": "Aún sin probar: la precisión a lo largo del tiempo (sin captura posterior) y en barrios que el modelo no ha visto.",
+  "next4": "Probar con una captura posterior y con barrios no vistos; un rango que se adapte al precio.",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }

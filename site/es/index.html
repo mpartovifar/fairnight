@@ -193,8 +193,8 @@
         <details class="qa"><summary>La mejora es de solo 3 EUR. ¿Merece la pena?</summary><p>La mejora es modesta. <strong>El modelo da una referencia de mercado y un rango habitual; no da precisión al euro.</strong> La cifra de retorno es solo una ilustración (10 EUR de error de precio en unas 180 noches son unos 1.800 EUR al año); no he medido cuánto se equivocan por su cuenta los anfitriones nuevos.</p></details>
         <details class="qa"><summary>¿La mejora de 3 EUR es real o ruido?</summary><p><strong>Una prueba de Wilcoxon pareada da p = 0,008.</strong> Los dos intervalos del 95 % se solapan, pero la prueba pareada compara ambos modelos sobre los mismos anuncios, que es la comparación correcta.</p></details>
         <details class="qa"><summary>¿Por qué R2 es solo 0,13?</summary><p>Gran parte del precio depende de cosas que la herramienta no ve: fotos, acabados, la calle exacta y el servicio del anfitrión. La señal en los datos es débil (todas las correlaciones con el precio son menores de 0,25), así que juzgo el modelo frente a una referencia, no frente a una puntuación perfecta.</p></details>
-        <details class="qa"><summary>¿Qué significa el rango de precio?</summary><p>Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento: de -53 a +65 EUR. <strong>Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test.</strong> Es una zona razonable, no un precio exacto.</p></details>
-        <details class="qa"><summary>¿Dónde lo hace peor el modelo?</summary><p>Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. La cobertura del rango baja del 89 % en los baratos al 80 % en los caros, así que es más débil para apartamentos premium. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.</p></details>
+        <details class="qa"><summary>¿Qué significa el rango de precio?</summary><p>Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento: de -53 a +65 EUR. <strong>Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test (intervalo del 95 %: 80 a 89 %).</strong> El ancho es el mismo para todos los anuncios, así que no se adapta al precio. Es una zona razonable, no un precio exacto.</p></details>
+        <details class="qa"><summary>¿Dónde lo hace peor el modelo?</summary><p>Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. El error es mayor en el tercio más alto de precios predichos (37,3 frente a 31,2 EUR). La cobertura del rango también es menor ahí (80 % frente a 89 %), pero los intervalos del 95 % se solapan (70 a 87 % y 80 a 94 %), así que esa diferencia no está establecida. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.</p></details>
         <details class="qa"><summary>¿El resultado se mantiene si cambias la selección?</summary><p><strong>La conclusión se mantiene, pero cambia el mejor modelo.</strong> Con un filtro más estricto (valoración de 4,5 o más, 1.032 anuncios) todos los modelos siguen superando a la referencia en validación cruzada (39,9 EUR), pero el mejor modelo pasa a ser el random forest (35,9 EUR), otra señal de que los modelos están empatados. En el test de esa tabla, KNN queda a la par de la referencia (36,4 frente a 36,3 EUR).</p></details>
       </div>
     </section>
@@ -247,12 +247,14 @@
         <li>El rango habitual del 80 % tiene unos 118 EUR de ancho y cubrió el 85 % de los anuncios de test.</li>
         <li>Solo el centro de Madrid, una captura (septiembre de 2026), precios cotizados.</li>
         <li>Se sobreestiman los anuncios baratos y se subestiman los caros.</li>
+        <li>Aún sin probar: la precisión a lo largo del tiempo (sin captura posterior) y en barrios que el modelo no ha visto.</li>
       </ul>
       <h3 class="group">Próximos pasos</h3>
       <ul class="plain">
         <li>Otras ciudades y distritos.</li>
         <li>Actualizar los datos cada trimestre.</li>
         <li>Señales de calidad como acabados y texto del anuncio; predecir la ocupación.</li>
+        <li>Probar con una captura posterior y con barrios no vistos; un rango que se adapte al precio.</li>
       </ul>
       <div class="qa-group">
         <h3 class="qa-label">Preguntas sobre esta sección</h3>

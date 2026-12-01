@@ -75,9 +75,32 @@ The gain is 3.0 EUR (8.4%), paired Wilcoxon p = 0.008. RMSE is 42.9 EUR and R² 
 
 What this shows:
 - **Studios are over-predicted by about 11 EUR on average.**
-- **Errors are larger, and the range is less reliable, for expensive listings** (coverage 80% against 89% for cheap ones). The residuals correlate with the actual price (Spearman 0.85): the model overestimates cheap listings and underestimates expensive ones.
-- Cortes has the largest error and the lowest range coverage.
+- **Errors are larger for expensive listings, and the range may be less reliable there.** Coverage is 80% for the top third of predictions against 89% for the bottom third, but the 95% intervals (70 to 87% and 80 to 94%) overlap (Fisher exact p = 0.19), so this is suggestive, not established. The residuals correlate with the actual price (Spearman 0.85): the model overestimates cheap listings and underestimates expensive ones.
+- Cortes has the largest error and the lowest range coverage (77%, 95% interval 60 to 89%, 31 listings), which is not distinguishable from the other neighbourhoods (p = 0.28).
 - Each group has few listings, so differences between neighbourhoods are suggestive, not established.
+
+## Range uncertainty
+
+The demo's typical range is **the same width for every listing**: -52.6 to +65.1 EUR around the prediction, 117.7 EUR wide. It is the 10th to 90th percentile of out-of-fold errors on the training data, so it aims at 80% coverage. On the 242 test listings it covered 85% (95% interval 80 to 89%), consistent with that aim.
+
+Coverage by group, with a 95% Wilson interval (groups with fewer than 25 test listings are in `models/test-by-group.csv`, flagged `small_group`):
+
+| Group | n | Inside the range | Coverage | 95% interval |
+|---|---|---|---|---|
+| All test listings | 242 | 205 | 85% | 80 to 89% |
+| Embajadores | 72 | 60 | 83% | 73 to 90% |
+| Universidad | 49 | 41 | 84% | 71 to 91% |
+| Cortes | 31 | 24 | 77% | 60 to 89% |
+| Palacio | 31 | 28 | 90% | 75 to 97% |
+| Justicia | 27 | 23 | 85% | 68 to 94% |
+| Sol | 26 | 24 | 92% | 76 to 98% |
+| One-bedroom apartments | 189 | 160 | 85% | 79 to 89% |
+| Studios | 53 | 45 | 85% | 73 to 92% |
+| Predicted price: low third | 81 | 72 | 89% | 80 to 94% |
+| Predicted price: middle third | 80 | 68 | 85% | 76 to 91% |
+| Predicted price: high third | 81 | 65 | 80% | 70 to 87% |
+
+Because the width is fixed, the range cannot be tighter for cheap listings or wider for expensive ones. That is the likely reason for the weaker coverage at the top of the price range, and the main way this part could improve: a range that adapts to the price, for example intervals fitted separately for each predicted-price band (conformal prediction). That has **not** been built or tested here.
 
 ## Ethical considerations
 
@@ -91,7 +114,10 @@ What this shows:
 - **Accuracy is modest.** The error is about 20% of a typical price, and the range is about 118 EUR wide.
 - **Association, not cause.** A dishwasher or an elevator goes with higher prices, probably as a sign of a better building. Adding one does not necessarily raise your price.
 - **One snapshot, one city.** Prices change with season and events. Retrain on fresh data before relying on it later, and do not extend it to other areas without new data and a new evaluation.
+- **Not tested over time.** The test set is a random 20% of one snapshot. No later snapshot has been used, so it is not known how accuracy and range coverage hold up as the market changes.
+- **Not tested on unseen neighbourhoods.** Every test listing is in a neighbourhood the model saw in training. It is not known whether the model works in a new area or mostly learns neighbourhood averages.
 - **No monitoring.** Nothing here tracks drift over time.
+- **Run record.** A training run writes `models/run-metadata.json` (data fingerprint and snapshot, code revision, package versions, split, selection rule and test metrics), and CI runs the whole pipeline on synthetic data (`tests/test_pipeline_end_to_end.py`) to show it still works and repeats. The models committed here were trained before the record existed, so the file appears with the next `python -m src.training`.
 - **Quoted prices.** The target is a quote for a stay of up to 14 nights; shorter and longer stays differ (about 165 EUR for up to 3 nights, 137 EUR for 8 to 14, 93 EUR for 28 or more in the raw data).
 
 ## How to use

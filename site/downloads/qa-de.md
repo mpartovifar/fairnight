@@ -72,10 +72,10 @@ Der Gewinn ist bescheiden. **Das Modell liefert eine Marktreferenz und eine typi
 Ein großer Teil des Preises hängt von Dingen ab, die das Werkzeug nicht sieht: Fotos, Ausstattungsqualität, die genaue Straße und der Service der Gastgebenden. Das Signal in den Daten ist schwach (alle Korrelationen mit dem Preis liegen unter 0,25), deshalb messe ich das Modell an einer Referenz und nicht an einem perfekten Wert.
 
 **16. Was bedeutet die Preisspanne?**
-Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. **Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab.** Sie ist ein sinnvoller Bereich, kein genauer Preis.
+Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. **Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %).** Die Breite ist für jedes Inserat gleich, sie passt sich also nicht dem Preis an. Sie ist ein sinnvoller Bereich, kein genauer Preis.
 
 **17. Wo ist das Modell schwächer?**
-Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Die Abdeckung der Spanne sinkt von 89 % bei günstigen auf 80 % bei teuren Inseraten, es ist also für Premium-Wohnungen schwächer. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.
+Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Der Fehler ist im obersten Drittel der vorhergesagten Preise größer (37,3 gegenüber 31,2 EUR). Die Abdeckung der Spanne ist dort ebenfalls niedriger (80 % gegenüber 89 %), aber die 95-%-Intervalle überlappen sich (70 bis 87 % und 80 bis 94 %), dieser Unterschied ist also nicht gesichert. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.
 
 **18. Erhöhen Geschirrspüler und Aufzug den Preis?**
 **Nein, das ist ein Zusammenhang, keine Ursache.** Sie deuten vermutlich auf ein besseres oder saniertes Gebäude hin. Ein zusätzliches Merkmal erhöht Ihren Preis nicht unbedingt, und die Demo weist darauf hin.

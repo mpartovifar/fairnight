@@ -122,7 +122,9 @@ pip install -r requirements-dev.txt
 make check          # ruff, bandit, privacy check and pytest with coverage
 ```
 
-The tests use small synthetic data (the real data is not in the repository) and cover data processing, the baseline, the training helpers, evaluation, the documentation examples and the app in all three languages. The command-line entry points and the full grid search are not covered. The same checks run on GitHub Actions on every push.
+The tests use small synthetic data (the real data is not in the repository) and cover data processing, the baseline, the training helpers, evaluation, the documentation examples and the app in all three languages. An end-to-end test runs data processing, training and evaluation on synthetic data, with one setting per model instead of the full grid, and checks that a second run gives the same split, models and range. The full grid search and the command-line wrappers themselves are not run in CI. The same checks run on GitHub Actions on every push.
+
+Every training run writes `models/run-metadata.json`: the data snapshot and fingerprint (SHA-256), the code revision, package versions, the split, the selection rule and, after `python -m src.evaluation`, the test metrics. The models committed here were trained before this record existed, so the file appears with the next training run.
 
 ## Repository structure
 
@@ -146,6 +148,8 @@ site/            one-page project site (python site/build.py regenerates it)
 - Cheap listings are overestimated and expensive ones underestimated; the model is weaker for premium apartments.
 - Reviews and ratings select the training listings but are never model features, because a new host has none.
 - No personal data is used. Neighbourhoods were deliberately not rated by who lives there.
+- **Not tested yet:** accuracy over time (no later snapshot has been used) and on neighbourhoods the model has not seen. The test set is a random 20% of one snapshot.
+- The demo range has the same width for every listing (about 118 EUR). It covered 85% of the test listings (95% interval 80 to 89%) and 80% in the top third of predicted prices (70 to 87%), a difference that is not statistically established. See the [model card](MODEL_CARD.md).
 
 Intended use, out-of-scope uses and results by group are in the [model card](MODEL_CARD.md).
 

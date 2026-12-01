@@ -197,5 +197,8 @@
   "data_funnel_lead": "Most listings were removed by scope (size and location). The price, activity and rating filters removed far fewer.",
   "data_funnel_total": "Removed in total:",
 
+  "limit5": "Not tested yet: accuracy over time (no later snapshot) and on neighbourhoods the model has not seen.",
+  "next4": "Test on a later snapshot and on unseen neighbourhoods; a range that adapts to the price.",
+
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }
