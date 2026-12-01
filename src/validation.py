@@ -47,11 +47,11 @@ SCHEMA = {
     "listing_density": Feature("int", low=0, high=3000),
     "property_type": Feature("string", max_unique=4),  # the three most common types plus "Other"
     "accommodates": Feature("int", low=1, high=2),
-    "bedrooms": Feature("float", low=0, high=1),
+    "bedrooms": Feature("float", presence=0.99, low=0, high=1),  # Inside Airbnb leaves a few blank
     "is_studio": Feature("int", low=0, high=1),
     "beds": Feature("float", presence=0.9, low=0, high=10),
     "bathrooms": Feature("float", presence=0.9, low=0, high=6),
-    "minimum_nights": Feature("float", presence=0.9, low=1, high=1125),
+    "minimum_nights": Feature("float", presence=0.8, low=1, high=1125),  # about 11% blank in the 17 Sep 2026 file
     "amenities_count": Feature("int", low=0, high=250),
     **{flag: Feature("int", low=0, high=1) for flag in FLAGS},
 }
