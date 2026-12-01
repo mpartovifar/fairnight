@@ -69,7 +69,7 @@
   "feat_bedrooms": "Dormitorios",
   "drivers_note": "Son asociaciones, no causas. Un lavavajillas o un ascensor probablemente señala un edificio mejor. Los servicios que van juntos pueden repartirse la importancia, así que el orden es orientativo.",
 
-  "demo_p1": "Una app de Streamlit en español, inglés y alemán. No da precio fuera de los seis barrios cubiertos.",
+  "demo_p1": "Una app de Streamlit en español, inglés y alemán, con un campo opcional de nivel de precios. No da precio fuera de los seis barrios cubiertos.",
   "demo_row1": "Estudio en Embajadores, Wi-Fi, cocina",
   "demo_row2": "+ lavavajillas y ascensor",
   "demo_row3": "En otra zona de Madrid",
@@ -198,11 +198,11 @@
   "data_funnel_total": "Eliminados en total:",
 
   "limit5": "Aún sin probar: una comparación año contra año y la zona fuera del centro.",
-  "next4": "Actualizar los datos para cada captura o temporada; probar año contra año y fuera del centro; un rango que se adapte al precio.",
+  "next4": "Actualizar los datos para cada captura o temporada, o introducir el nivel de precios actual en la demo; probar año contra año y fuera del centro; un rango que se adapte al precio.",
 
   "limit6": "En un barrio dejado fuera del entrenamiento el error es unos 2,4 EUR mayor que con una división aleatoria (39,2 frente a 36,7 EUR), y aún 1,1 EUR menor que una referencia que ignora la ubicación.",
 
-  "limit7": "A lo largo del tiempo: el nivel de precios se movió unos 30 EUR entre las capturas de junio y septiembre de 2026, el error entre capturas fue de 42 a 50 EUR frente a 32 a 37 EUR dentro de una, y el rango habitual cubrió del 57 al 73 % en lugar del 80 %.",
+  "limit7": "A lo largo del tiempo: el nivel de precios se movió unos 30 EUR entre las capturas de junio y septiembre de 2026, el error entre capturas fue de 42 a 50 EUR frente a 32 a 37 EUR dentro de una, y el rango habitual cubrió del 57 al 73 % en lugar del 80 %. Reescalar con un índice de mercado de cada captura elimina el sesgo (error de 36 a 40 EUR, cobertura del 67 al 84 %), pero entonces el modelo no mejora la mediana del barrio en los anuncios de junio y solo mejora 1,0 EUR en los anuncios nuevos de septiembre (no significativo).",
   "data_file6": "Captura anterior (solo anuncios): comprobación temporal, no se usa para entrenar",
 
   "dl_review": "Revisión con el ML Test Score",

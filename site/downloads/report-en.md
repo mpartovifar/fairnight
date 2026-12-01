@@ -105,6 +105,6 @@ Beyond the product, one question stands out: **can the typical range be made mor
 
 ## Where to find more
 
-- `README.md`: how to run the project and the demo.
+- `README.md`: the short summary; `readme_detailed.md`: how to run the project and the demo.
 - `docs/`: one presentation (business and technical) in three languages.
 - `notebooks/`: data sources, exploratory analysis, and training and evaluation, with all figures behind this report.

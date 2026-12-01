@@ -10,6 +10,7 @@ on:
       - "docs/**"
       - "MODEL_CARD.md"
       - "README*.md"
+      - "readme_detailed.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

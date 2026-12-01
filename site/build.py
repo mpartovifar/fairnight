@@ -54,7 +54,7 @@ DOWNLOADS = [  # i18n key, (source path in the repo, per-language?) -> list of (
     ("dl_qa", "dl_qa_d", [("EN", "docs/qa-en.md"), ("ES", "docs/qa-es.md"), ("DE", "docs/qa-de.md")]),
     ("dl_card", "dl_card_d", [("EN", "MODEL_CARD.md")]),
     ("dl_review", "dl_review_d", [("EN", "docs/ml-test-score.md")]),
-    ("dl_readme", "dl_readme_d", [("EN", "README.md"), ("ES", "README-es.md"), ("DE", "README-de.md")]),
+    ("dl_readme", "dl_readme_d", [("EN", "readme_detailed.md"), ("ES", "README-es.md"), ("DE", "README-de.md")]),
 ]
 
 
