@@ -4,6 +4,8 @@ Run from anywhere:  python site/build.py
 It also copies the files listed under "downloads" from the repository into site/downloads/.
 No dependencies beyond the Python standard library.
 """
+import base64
+import hashlib
 import html
 import json
 import re
@@ -51,6 +53,7 @@ DOWNLOADS = [  # i18n key, (source path in the repo, per-language?) -> list of (
      [("EN", "docs/report-en.md"), ("ES", "docs/report-es.md"), ("DE", "docs/report-de.md")]),
     ("dl_qa", "dl_qa_d", [("EN", "docs/qa-en.md"), ("ES", "docs/qa-es.md"), ("DE", "docs/qa-de.md")]),
     ("dl_card", "dl_card_d", [("EN", "MODEL_CARD.md")]),
+    ("dl_review", "dl_review_d", [("EN", "docs/ml-test-score.md")]),
     ("dl_readme", "dl_readme_d", [("EN", "README.md"), ("ES", "README-es.md"), ("DE", "README-de.md")]),
 ]
 
@@ -228,21 +231,30 @@ def href(from_lang, to_lang):  # relative link between pages, works from file://
     return depth + page_path(to_lang).as_posix()
 
 
+def inline_script_hash(template: str) -> str:
+    """SHA-256 (base64) of the one inline script in the template, for the Content-Security-Policy."""
+    scripts = re.findall(r"<script>(.*?)</script>", template, flags=re.S)
+    assert len(scripts) == 1, "the page must have exactly one inline script"
+    return base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode("ascii")
+
+
 def fill(template, values):
     """Replace every {{name}} in the template with values[name]."""
     return re.sub(r"\{\{(\w+)\}\}", lambda m: str(values[m.group(1)]), template)
 
 
-def build():
-    copy_downloads()
+def render_pages() -> dict:
+    """Render every page in memory: {language: html}. build() writes them; a test compares them to the files."""
     texts = {code: json.loads((SITE / "i18n" / f"{code}.json").read_text(encoding="utf-8")) for code in LANGS}
     template = (SITE / "template.html").read_text(encoding="utf-8")
+    pages = {}
     for lang in LANGS:
         t = dict(texts[lang])
         base = "" if lang == LANGS[0] else "../"
         ctx = dict(t)
         ctx.update(
             lang=lang, lang_upper=lang.upper(), base=base, demo_url=DEMO_URL,
+            csp_script_hash=inline_script_hash(template),
             alternates="\n  ".join(
                 f'<link rel="alternate" hreflang="{code}" href="{href(lang, code)}">' for code in LANGS
             ),
@@ -257,10 +269,16 @@ def build():
             demo_ranges=ranges(lang, t), downloads=downloads(lang, t, base),
             data_ref=data_ref(lang, t), **qa_items(lang),
         )
-        html = fill(template, ctx)
+        pages[lang] = fill(template, ctx)
+    return pages
+
+
+def build():
+    copy_downloads()
+    for lang, page in render_pages().items():
         out = SITE / page_path(lang)
         out.parent.mkdir(exist_ok=True)
-        out.write_text(html, encoding="utf-8")
+        out.write_text(page, encoding="utf-8")
         print("wrote", out.relative_to(ROOT))
 
 

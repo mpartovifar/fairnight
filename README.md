@@ -37,7 +37,7 @@ Evaluated once on 242 listings not used for training or model choice. Error is t
 | Baseline (median price of the neighbourhood) | 36.2 EUR (95% CI 32.8-40.1) |
 
 - The model is about **3.0 EUR (8.4%) better** than the baseline (paired Wilcoxon p = 0.008); R² is about 0.13.
-- Six models (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) are statistically tied; their cross-validation intervals overlap. XGBoost has the lowest test error (32.7 EUR), but LightGBM was chosen beforehand by cross-validation.
+- Six models (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) are not clearly different; their cross-validation intervals overlap (a rough check, not a formal test of equality). XGBoost has the lowest test error (32.7 EUR), but LightGBM was chosen beforehand by cross-validation.
 - A dishwasher and an elevator are the strongest signals (permutation importance). They probably stand in for building quality; they are associations, not causes.
 - The typical 80% range is about 118 EUR wide and covered 85% of the test listings.
 
@@ -126,7 +126,7 @@ pip install -r requirements-dev.txt
 make check          # ruff, bandit, privacy check and pytest with coverage
 ```
 
-The tests use small synthetic data (the real data is not in the repository) and cover data processing, the baseline, the training helpers, evaluation, the documentation examples and the app in all three languages. An end-to-end test runs data processing, training and evaluation on synthetic data, with one setting per model instead of the full grid, and checks that a second run gives the same split, models and range. The full grid search and the command-line wrappers themselves are not run in CI. The same checks run on GitHub Actions on every push.
+The tests use small synthetic data (the real data is not in the repository) and cover data processing, the baseline, the training helpers, evaluation, the documentation examples and the app in all three languages. An end-to-end test runs data processing, training and evaluation on synthetic data, with one setting per model instead of the full grid, and checks that a second run gives the same split, models and range. The data is checked against a schema (`src/validation.py`) before it is saved and before training. The model files carry SHA-256 checksums (`models/SHA256SUMS`) that the demo and a CI test verify. The full grid search and the command-line wrappers themselves are not run in CI. The same checks run on GitHub Actions on every push.
 
 Every training run writes `models/run-metadata.json`: the data snapshot and fingerprint (SHA-256), the code revision, package versions, the split, the selection rule and, after `python -m src.evaluation`, the test metrics. The models committed here were trained before this record existed, so the file appears with the next training run.
 
@@ -135,7 +135,7 @@ Every training run writes `models/run-metadata.json`: the data snapshot and fing
 ```
 data/            raw, processed, train, test (contents are gitignored)
 notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
-src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, baseline.py, runinfo.py
+src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, validation.py, artifacts.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, cross-validation and test results
 app-streamlit/   the demo app and its requirements.txt
 tests/           automated tests (pytest)
@@ -169,6 +169,7 @@ Intended use, out-of-scope uses and results by group are in the [model card](MOD
 | [Model card](MODEL_CARD.md) | What the model does, its use and its limits |
 | [Data notice](DATA_NOTICE.md) | Sources, licences and terms of use |
 | [Tech stack](docs/tech-stack.md) | Tools and libraries |
+| [ML Test Score](docs/ml-test-score.md) | Self-assessment against the Google rubric, with the evidence for each test |
 | [Changelog](CHANGELOG.md) | History of changes |
 
 ## How to cite

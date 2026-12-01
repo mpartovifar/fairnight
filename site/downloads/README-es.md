@@ -37,7 +37,7 @@ Evaluado una sola vez con 242 anuncios que no se usaron para entrenar ni para el
 | Referencia (mediana de precio del barrio) | 36,2 EUR (IC 95 % 32,8-40,1) |
 
 - El modelo mejora a la referencia en unos **3,0 EUR (8,4 %)** (Wilcoxon pareado p = 0,008); el R² ronda 0,13.
-- Seis modelos (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) están estadísticamente empatados; sus intervalos de validación cruzada se solapan. XGBoost tiene el menor error en test (32,7 EUR), pero LightGBM se eligió antes por validación cruzada.
+- Seis modelos (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) no se distinguen con claridad; sus intervalos de validación cruzada se solapan (una comprobación aproximada, no una prueba formal de igualdad). XGBoost tiene el menor error en test (32,7 EUR), pero LightGBM se eligió antes por validación cruzada.
 - Un lavavajillas y un ascensor son las señales más fuertes (importancia por permutación). Probablemente representan la calidad del edificio; son asociaciones, no causas.
 - El rango habitual del 80 % tiene unos 118 EUR de ancho y cubrió el 85 % de los anuncios de test.
 
@@ -126,7 +126,7 @@ pip install -r requirements-dev.txt
 make check          # ruff, bandit, comprobación de privacidad y pytest con cobertura
 ```
 
-Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. Una prueba de extremo a extremo ejecuta el procesamiento, el entrenamiento y la evaluación con datos sintéticos, con un ajuste por modelo en lugar de la rejilla completa, y comprueba que una segunda ejecución da la misma división, los mismos modelos y el mismo rango. La búsqueda completa de parámetros y los propios scripts de línea de comandos no se ejecutan en CI. Las mismas comprobaciones se ejecutan en GitHub Actions en cada push.
+Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. Una prueba de extremo a extremo ejecuta el procesamiento, el entrenamiento y la evaluación con datos sintéticos, con un ajuste por modelo en lugar de la rejilla completa, y comprueba que una segunda ejecución da la misma división, los mismos modelos y el mismo rango. Los datos se comprueban con un esquema (`src/validation.py`) antes de guardarlos y antes de entrenar. Los archivos de los modelos llevan sumas SHA-256 (`models/SHA256SUMS`) que la demo y una prueba de CI verifican. La búsqueda completa de parámetros y los propios scripts de línea de comandos no se ejecutan en CI. Las mismas comprobaciones se ejecutan en GitHub Actions en cada push.
 
 Cada entrenamiento escribe `models/run-metadata.json`: la captura de datos y su huella (SHA-256), la revisión del código, las versiones de los paquetes, la división, la regla de selección y, tras `python -m src.evaluation`, las métricas de test. Los modelos incluidos aquí se entrenaron antes de que existiera este registro, así que el archivo aparece con el siguiente entrenamiento.
 
@@ -135,7 +135,7 @@ Cada entrenamiento escribe `models/run-metadata.json`: la captura de datos y su 
 ```
 data/            raw, processed, train, test (el contenido está en .gitignore)
 notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
-src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, baseline.py, runinfo.py
+src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, validation.py, artifacts.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, resultados de validación cruzada y de test
 app-streamlit/   la app de demostración y su requirements.txt
 tests/           pruebas automáticas (pytest)
@@ -169,6 +169,7 @@ El uso previsto, los usos fuera de alcance y los resultados por grupo están en 
 | [Ficha del modelo](MODEL_CARD.md) | Qué hace el modelo, su uso y sus límites (en inglés) |
 | [Aviso sobre los datos](DATA_NOTICE.md) | Fuentes, licencias y condiciones de uso (en inglés) |
 | [Tech stack](docs/tech-stack.md) | Herramientas y bibliotecas (en inglés) |
+| [ML Test Score](docs/ml-test-score.md) | Autoevaluación con la rúbrica de Google, con la evidencia de cada prueba (en inglés) |
 | [Changelog](CHANGELOG.md) | Historial de cambios |
 
 ## Cómo citar

@@ -7,7 +7,7 @@ Format after *Model Cards for Model Reporting* (Mitchell et al., 2019). Numbers 
 - **What it is:** a regression model that suggests a nightly price, and a typical range, for a small apartment in central Madrid.
 - **Version and date:** 1.0, 29 November 2026.
 - **Developer:** Michael Arman Partovifar (individual project).
-- **Model type:** a scikit-learn `Pipeline` (median imputation, one-hot encoding, then a LightGBM regressor with 200 trees, learning rate 0.03, 15 leaves and at least 20 samples per leaf). Chosen by 5-fold cross-validated MAE from six model families (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM); the six are statistically tied.
+- **Model type:** a scikit-learn `Pipeline` (median imputation, one-hot encoding, then a LightGBM regressor with 200 trees, learning rate 0.03, 15 leaves and at least 20 samples per leaf). Chosen by 5-fold cross-validated MAE from six model families (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM); the six are not clearly different (their cross-validation intervals overlap, a rough check and not a formal test).
 - **Files:** `models/final-model.pkl` (the model), `models/prediction-range.json` (the range), `models/app-metadata.json` (what the demo needs).
 - **Licence:** MIT for the code and the model files. The model was trained on data licensed CC BY 4.0, so credit Inside Airbnb (see `DATA_NOTICE.md`).
 - **How to cite:** see `CITATION.cff`.
@@ -43,6 +43,8 @@ Format after *Model Cards for Model Reporting* (Mitchell et al., 2019). Numbers 
 ## Training data
 
 967 listings from Inside Airbnb (Madrid, collected 17 September 2026), filtered to entire homes for up to 2 guests with at most 1 bedroom, price 20 to 300 EUR, active, rated at least 4.0, within 1.3 km of Puerta del Sol. The full funnel (23,109 to 1,209 listings) is in `notebooks/02-cleaning-eda.ipynb`. The price is a quoted price for a particular stay, not a price actually paid.
+
+Two features are prepared on the whole table before the split, without using price: `location_score` (the mean guest location rating of the neighbourhood, taken from all 23,109 Madrid listings, which include the test listings) and the grouping of rare property types into "Other". Neither uses the target, so neither can leak the price; a stricter protocol would fit them on the training listings only.
 
 ## Quantitative analyses
 
@@ -118,7 +120,7 @@ The main test set is a random 20% of the listings, so every test listing is in a
 What this shows:
 - **The model is worse in a neighbourhood it has not seen:** the error is 2.4 EUR higher than with a random split (39.2 against 36.7 EUR; interval 1.4 to 3.2 EUR, resampling whole neighbourhoods). Part of its skill is specific to the neighbourhoods it was trained on.
 - **It still beats a baseline that ignores location:** 1.1 EUR lower than the median of all other listings (interval 0.2 to 2.3 EUR resampling neighbourhoods; listing-level Wilcoxon p = 0.03). That is a smaller gain than the 2.7 EUR it has over the neighbourhood median in the random split.
-- **LightGBM is no better than Ridge on unseen neighbourhoods** (39.2 against 38.9 EUR), in line with the models being statistically tied.
+- **LightGBM is no better than Ridge on unseen neighbourhoods** (39.2 against 38.9 EUR), in line with the models not being clearly different.
 
 By neighbourhood (the six with at least 25 listings; five smaller ones are in `models/spatial-validation-by-neighbourhood.csv`, flagged `small_group`):
 
@@ -169,9 +171,11 @@ Limits of this check: one earlier snapshot, three months apart, so time and seas
 
 - **Accuracy is modest.** The error is about 20% of a typical price, and the range is about 118 EUR wide.
 - **Association, not cause.** A dishwasher or an elevator goes with higher prices, probably as a sign of a better building. Adding one does not necessarily raise your price.
+- **Importance can be shared.** Permutation importance can understate or split the credit between correlated features, and shuffling one of two correlated features creates unrealistic rows (Molnar, *Interpretable Machine Learning*). Amenities that go together are such features, so read the ranking as indicative.
 - **One snapshot, one city.** Prices change with season and events. Retrain on fresh data before relying on it later, and do not extend it to other areas without new data and a new evaluation.
 - **Not stable over time.** Against the June 2026 snapshot the price level moved by about 30 EUR, the error rose to 42 to 50 EUR and the range covered 57 to 73% (see above). Retrain on fresh data for each snapshot or season. A year-on-year comparison has not been done.
 - **Tested on unseen neighbourhoods only inside the centre.** Holding a neighbourhood out raises the error by about 2.4 EUR (see above); it has not been tested in outer districts or other cities.
+- **Release gate and rollback.** `tests/test_artifacts.py` runs in CI before anything is published: the model files must match `models/SHA256SUMS`, the final model must beat the baseline, must have been chosen by cross-validation, and must agree with the demo on the feature columns. The demo checks the checksum before it loads a model. To roll back, check out an earlier commit of `models/`; the checksums change with the files.
 - **No monitoring.** Nothing here tracks drift over time.
 - **Run record.** A training run writes `models/run-metadata.json` (data fingerprint and snapshot, code revision, package versions, split, selection rule and test metrics), and CI runs the whole pipeline on synthetic data (`tests/test_pipeline_end_to_end.py`) to show it still works and repeats. The models committed here were trained before the record existed, so the file appears with the next `python -m src.training`.
 - **Quoted prices.** The target is a quote for a stay of up to 14 nights; shorter and longer stays differ (about 165 EUR for up to 3 nights, 137 EUR for 8 to 14, 93 EUR for 28 or more in the raw data).

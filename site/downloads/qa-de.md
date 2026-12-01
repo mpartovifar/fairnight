@@ -49,7 +49,7 @@ Das Ziel ist ein Preis in Euro, also Regression. **Der MAE ist in Euro pro Nacht
 Ridge und KNN (einfach, linear und abstandsbasiert), Random Forest und Gradient Boosting (Bäume), XGBoost und LightGBM (modernes Boosting), dazu eine Referenz (Median des Viertels). Sechs überwachte Modelle, mehr als das Minimum von fünf. Alle nutzen eine Pipeline und GridSearchCV mit 5 Folds.
 
 **9. Warum LightGBM, wenn XGBoost im Test besser war?**
-**Ich habe LightGBM per Kreuzvalidierung gewählt, bevor ich den Test geöffnet habe.** Danach den Testsieger zu nehmen, wäre Rosinenpickerei. Die sechs Modelle sind statistisch gleichauf (die CV-Intervalle überlappen sich), die Wahl ändert praktisch wenig.
+**Ich habe LightGBM per Kreuzvalidierung gewählt, bevor ich den Test geöffnet habe.** Danach den Testsieger zu nehmen, wäre Rosinenpickerei. Die sechs Modelle unterscheiden sich nicht klar (die CV-Intervalle überlappen sich), die Wahl ändert praktisch wenig.
 
 **10. Woher wissen Sie, dass es kein Overfitting gibt?**
 Kreuzvalidierung innerhalb einer Pipeline, Hyperparametersuche nur auf den Trainingsdaten und ein Test (242 Inserate), der einmal genutzt wurde. Der Testfehler (33,2) liegt im gleichen Bereich wie der CV-Fehler (37,1; bei nur 242 Testinseraten ist diese Schätzung ungenau), und das Modell schlägt in beiden die Referenz.
@@ -81,7 +81,7 @@ Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwisc
 **Nein, das ist ein Zusammenhang, keine Ursache.** Sie deuten vermutlich auf ein besseres oder saniertes Gebäude hin. Ein zusätzliches Merkmal erhöht Ihren Preis nicht unbedingt, und die Demo weist darauf hin.
 
 **19. Hält das Ergebnis, wenn Sie die Auswahl ändern?**
-**Die Schlussfolgerung hält, aber das beste Modell wechselt.** Mit einem strengeren Filter (Bewertung ab 4,5, 1.032 Inserate) schlägt weiterhin jedes Modell die Referenz in der Kreuzvalidierung (39,9 EUR), aber das beste Modell ist nun der Random Forest (35,9 EUR), ein weiteres Zeichen, dass die Modelle gleichauf sind. Im Test dieser Tabelle liegt KNN gleichauf mit der Referenz (36,4 gegenüber 36,3 EUR).
+**Die Schlussfolgerung hält, aber das beste Modell wechselt.** Mit einem strengeren Filter (Bewertung ab 4,5, 1.032 Inserate) schlägt weiterhin jedes Modell die Referenz in der Kreuzvalidierung (39,9 EUR), aber das beste Modell ist nun der Random Forest (35,9 EUR), ein weiteres Zeichen, dass sich die Modelle nicht klar unterscheiden. Im Test dieser Tabelle liegt KNN gleichauf mit der Referenz (36,4 gegenüber 36,3 EUR).
 
 ## Zu Demo, Umfang und Ethik
 
