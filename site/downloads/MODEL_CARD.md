@@ -255,4 +255,4 @@ price = float(model.predict(row)[0])
 print(f"suggested price: {price:.0f} EUR")
 ```
 
-The location score of each covered neighbourhood is in `models/app-metadata.json`. The Streamlit app (`app-streamlit/app.py`) wraps the same model with the range and the scope check.
+The location score of each covered neighbourhood is in `models/app-metadata.json`. The Streamlit app (`app-streamlit/app.py`) wraps the same model with the range and the scope check. For reuse in your own project (inputs, a Flask API example, limits, licence), see [docs/USING_THE_MODEL.md](docs/USING_THE_MODEL.md).
