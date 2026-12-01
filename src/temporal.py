@@ -34,6 +34,7 @@ from src import runinfo
 from src import spatial as sp
 from src import training as tr
 from src.baseline import NeighbourhoodMedian
+from src.validation import assert_valid
 
 SNAPSHOT_DIR = Path("data/raw/snapshots")
 DEFAULT_SNAPSHOTS = [{"name": "2026-06-20", "path": SNAPSHOT_DIR / "2026-06-20" / "listings.csv.gz"}]
@@ -44,7 +45,7 @@ def build_table(listings_path, location_score, metro_path=dp.METRO_PATH) -> pd.D
     """One snapshot's raw listings -> the modelling table, with the same filters and features as the main run."""
     raw = pd.read_csv(listings_path, low_memory=False)
     segment = dp.select_segment(raw, log=lambda message: None)
-    return dp.engineer_features(segment, location_score, dp.load_metro(metro_path), raw)
+    return assert_valid(dp.engineer_features(segment, location_score, dp.load_metro(metro_path), raw))
 
 
 def score(y, pred, baseline_pred, price_range: dict) -> dict:

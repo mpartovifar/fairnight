@@ -32,3 +32,6 @@ Thumbs.db
 *.tmp
 *.swp
 node_modules/
+
+# Local reference books and papers: copyrighted, never commit them
+academic/

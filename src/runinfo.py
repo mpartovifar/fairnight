@@ -46,7 +46,9 @@ def git_revision(cwd=None) -> dict:
     """Current commit and whether the working tree has uncommitted changes; None values outside a git repo."""
 
     def run(*args):
-        out = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=10, check=True)
+        out = subprocess.run(
+            ["git", *args], cwd=cwd, capture_output=True, encoding="utf-8", timeout=10, check=True
+        )
         return out.stdout.strip()
 
     try:

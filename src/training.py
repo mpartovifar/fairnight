@@ -22,9 +22,10 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBRegressor
 
-from src import runinfo
+from src import artifacts, runinfo
 from src.baseline import NeighbourhoodMedian
 from src.data_processing import SNAPSHOT_DATE
+from src.validation import assert_valid
 
 SEED = 42
 TEST_SIZE = 0.2
@@ -263,7 +264,7 @@ def main(
     test_path: Path = TEST_PATH,
     models_dir: Path = MODELS_DIR,
 ):
-    df = load_table(table_path)
+    df = assert_valid(load_table(table_path))  # the same schema check as at the end of data processing
     train, test = split_data(df)
     for path, part in ((train_path, train), (test_path, test)):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -279,6 +280,7 @@ def main(
     clusters, sil = train_clusters(X_train)
     joblib.dump(clusters, models_dir / "kmeans-clusters.pkl")
     record_run(models_dir, table_path, train, test, X_train, summary, best, sil)
+    artifacts.write_checksums(models_dir)  # after the last model file is written
     print(f"\nfinal model (lowest CV MAE): {best}")
     print("KMeans silhouette by k:", {k: round(v, 3) for k, v in sil.items()})
 
