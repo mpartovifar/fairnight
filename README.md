@@ -1,5 +1,7 @@
 # Madrid Airbnb Price Helper
 
+**English** | [Español](README-es.md) | [Deutsch](README-de.md)
+
 [![CI](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml/badge.svg)](https://github.com/mpartovifar/fairnight/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![Code licence](https://img.shields.io/badge/code-MIT-green)
