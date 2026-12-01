@@ -205,7 +205,7 @@ def save_models(fitted: dict, summary: pd.DataFrame, X_train, y_train, models_di
     joblib.dump(fitted[best], models_dir / "final-model.pkl")
     rng = estimate_range(fitted[best], X_train, y_train)
     rng["model"] = best
-    (models_dir / "prediction-range.json").write_text(json.dumps(rng, indent=2))
+    (models_dir / "prediction-range.json").write_text(json.dumps(rng, indent=2), encoding="utf-8")
     return best
 
 
@@ -224,7 +224,9 @@ def save_app_metadata(train: pd.DataFrame, X_train: pd.DataFrame, models_dir: Pa
         "listings_per_neighbourhood": {n: int(counts[n]) for n in covered},
         "n_train": len(train),
     }
-    (models_dir / "app-metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    (models_dir / "app-metadata.json").write_text(
+        json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     return meta
 
 

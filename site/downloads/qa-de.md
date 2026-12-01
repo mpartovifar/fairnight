@@ -104,3 +104,8 @@ Auf andere Städte und äußere Bezirke erweitern, die Daten jedes Quartal aktua
 
 **25. Was ist die größte Einschränkung?**
 **Bescheidene Genauigkeit bei einem kleinen Datensatz aus einer einzigen Momentaufnahme mit angezeigten Preisen, nur für das Zentrum von Madrid.** Es ist eine Referenz für neue Gastgebende, keine Garantie.
+
+## Zur Verallgemeinerung
+
+**26. Funktioniert das Modell in einem Viertel, das es nicht gesehen hat?**
+**Teilweise.** Ich habe jeweils ein Viertel zurückgehalten und es mit einem Modell vorhergesagt, das auf den übrigen trainiert wurde. Der Fehler stieg um etwa 2,4 EUR gegenüber einer zufälligen Aufteilung (39,2 gegenüber 36,7 EUR), ein Teil der Leistung des Modells ist also auf die gesehenen Viertel zugeschnitten. Es schlug dennoch eine Referenz ohne Lage um 1,1 EUR (95-%-Intervall 0,2 bis 2,3 EUR, Viertel neu gezogen), und Ridge war dort etwa so gut wie LightGBM. Alle sechs Viertel liegen im Zentrum, das sagt also nichts über äußere Bezirke oder andere Städte.

@@ -110,6 +110,7 @@ With the data in `data/raw/` (see Data), from the repository root:
 python -m src.data_processing   # data/raw -> data/processed
 python -m src.training          # trains the models, writes data/train, data/test and models/
 python -m src.evaluation        # scores the models on data/test
+python -m src.spatial           # leave-one-neighbourhood-out check
 streamlit run app-streamlit/app.py
 ```
 
@@ -131,7 +132,7 @@ Every training run writes `models/run-metadata.json`: the data snapshot and fing
 ```
 data/            raw, processed, train, test (contents are gitignored)
 notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
-src/             data_processing.py, training.py, evaluation.py, baseline.py
+src/             data_processing.py, training.py, evaluation.py, spatial.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, cross-validation and test results
 app-streamlit/   the demo app and its requirements.txt
 tests/           automated tests (pytest)
@@ -148,7 +149,8 @@ site/            one-page project site (python site/build.py regenerates it)
 - Cheap listings are overestimated and expensive ones underestimated; the model is weaker for premium apartments.
 - Reviews and ratings select the training listings but are never model features, because a new host has none.
 - No personal data is used. Neighbourhoods were deliberately not rated by who lives there.
-- **Not tested yet:** accuracy over time (no later snapshot has been used) and on neighbourhoods the model has not seen. The test set is a random 20% of one snapshot.
+- **Unseen neighbourhoods (centre only):** with one neighbourhood held out at a time, the error is about 2.4 EUR higher than with a random split (39.2 against 36.7 EUR), and still 1.1 EUR below a baseline that ignores location. See the [model card](MODEL_CARD.md).
+- **Not tested yet:** accuracy over time (no later snapshot has been used) and outside the central area. The main test set is a random 20% of one snapshot.
 - The demo range has the same width for every listing (about 118 EUR). It covered 85% of the test listings (95% interval 80 to 89%) and 80% in the top third of predicted prices (70 to 87%), a difference that is not statistically established. See the [model card](MODEL_CARD.md).
 
 Intended use, out-of-scope uses and results by group are in the [model card](MODEL_CARD.md).

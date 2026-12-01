@@ -156,8 +156,8 @@ TEXT = {
 @st.cache_resource
 def load_artifacts():
     model = joblib.load(MODELS_DIR / "final-model.pkl")
-    price_range = json.loads((MODELS_DIR / "prediction-range.json").read_text())
-    meta = json.loads((MODELS_DIR / "app-metadata.json").read_text())
+    price_range = json.loads((MODELS_DIR / "prediction-range.json").read_text(encoding="utf-8"))
+    meta = json.loads((MODELS_DIR / "app-metadata.json").read_text(encoding="utf-8"))
     test = pd.read_csv(MODELS_DIR / "test-results.csv").set_index("model")["mae_eur"]
     stats = {"n": int(round(meta["n_train"], -1)), "mae": round(test[price_range["model"]]),
              "base": round(test["baseline-neighbourhood-median"])}

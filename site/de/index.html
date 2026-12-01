@@ -196,6 +196,7 @@
         <details class="qa"><summary>Was bedeutet die Preisspanne?</summary><p>Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. <strong>Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %).</strong> Die Breite ist für jedes Inserat gleich, sie passt sich also nicht dem Preis an. Sie ist ein sinnvoller Bereich, kein genauer Preis.</p></details>
         <details class="qa"><summary>Wo ist das Modell schwächer?</summary><p>Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Der Fehler ist im obersten Drittel der vorhergesagten Preise größer (37,3 gegenüber 31,2 EUR). Die Abdeckung der Spanne ist dort ebenfalls niedriger (80 % gegenüber 89 %), aber die 95-%-Intervalle überlappen sich (70 bis 87 % und 80 bis 94 %), dieser Unterschied ist also nicht gesichert. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.</p></details>
         <details class="qa"><summary>Hält das Ergebnis, wenn Sie die Auswahl ändern?</summary><p><strong>Die Schlussfolgerung hält, aber das beste Modell wechselt.</strong> Mit einem strengeren Filter (Bewertung ab 4,5, 1.032 Inserate) schlägt weiterhin jedes Modell die Referenz in der Kreuzvalidierung (39,9 EUR), aber das beste Modell ist nun der Random Forest (35,9 EUR), ein weiteres Zeichen, dass die Modelle gleichauf sind. Im Test dieser Tabelle liegt KNN gleichauf mit der Referenz (36,4 gegenüber 36,3 EUR).</p></details>
+        <details class="qa"><summary>Funktioniert das Modell in einem Viertel, das es nicht gesehen hat?</summary><p><strong>Teilweise.</strong> Ich habe jeweils ein Viertel zurückgehalten und es mit einem Modell vorhergesagt, das auf den übrigen trainiert wurde. Der Fehler stieg um etwa 2,4 EUR gegenüber einer zufälligen Aufteilung (39,2 gegenüber 36,7 EUR), ein Teil der Leistung des Modells ist also auf die gesehenen Viertel zugeschnitten. Es schlug dennoch eine Referenz ohne Lage um 1,1 EUR (95-%-Intervall 0,2 bis 2,3 EUR, Viertel neu gezogen), und Ridge war dort etwa so gut wie LightGBM. Alle sechs Viertel liegen im Zentrum, das sagt also nichts über äußere Bezirke oder andere Städte.</p></details>
       </div>
     </section>
 
@@ -247,14 +248,15 @@
         <li>Die typische 80-%-Spanne ist etwa 118 EUR breit und deckte 85 % der Testinserate ab.</li>
         <li>Nur Zentrum von Madrid, eine Momentaufnahme (September 2026), angezeigte Preise.</li>
         <li>Günstige Inserate werden überschätzt, teure unterschätzt.</li>
-        <li>Noch nicht getestet: die Genauigkeit über die Zeit (kein späterer Datenstand) und in Vierteln, die das Modell nicht gesehen hat.</li>
+        <li>Noch nicht getestet: die Genauigkeit über die Zeit (kein späterer Datenstand) und außerhalb des zentralen Gebiets.</li>
+        <li>In einem vom Training ausgeschlossenen Viertel ist der Fehler etwa 2,4 EUR höher als bei einer zufälligen Aufteilung (39,2 gegenüber 36,7 EUR) und weiterhin 1,1 EUR niedriger als bei einer Referenz ohne Lage.</li>
       </ul>
       <h3 class="group">Nächste Schritte</h3>
       <ul class="plain">
         <li>Andere Städte und Bezirke.</li>
         <li>Daten jedes Quartal aktualisieren.</li>
         <li>Qualitätssignale wie Ausstattung und Inseratstext; Auslastung vorhersagen.</li>
-        <li>Mit einem späteren Datenstand und mit unbekannten Vierteln testen; eine Spanne, die sich dem Preis anpasst.</li>
+        <li>Mit einem späteren Datenstand und außerhalb des Zentrums testen; eine Spanne, die sich dem Preis anpasst.</li>
       </ul>
       <div class="qa-group">
         <h3 class="qa-label">Fragen zu diesem Abschnitt</h3>

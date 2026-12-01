@@ -1,0 +1,37 @@
+{
+  "what": "leave-one-neighbourhood-out on the processed table (all listings); hyperparameters fixed, nothing tuned",
+  "table_sha256": "b089f84d25a80c37e84622abb175a2b059e811ac50bf36bafb147cd762aa8353",
+  "n_listings": 1209,
+  "n_neighbourhoods": 11,
+  "lightgbm_params": {
+    "model__learning_rate": 0.03,
+    "model__min_child_samples": 20,
+    "model__n_estimators": 200,
+    "model__num_leaves": 15
+  },
+  "ridge_params": {
+    "model__alpha": 10
+  },
+  "comparisons": [
+    {
+      "a": "unseen neighbourhood: LightGBM",
+      "b": "unseen neighbourhood: median of all other listings",
+      "mae_difference_eur": -1.146926568059797,
+      "neighbourhood_bootstrap_ci": [
+        -2.256098020643461,
+        -0.18723558523288708
+      ],
+      "wilcoxon_p_a_better": 0.029540957688152188
+    },
+    {
+      "a": "unseen neighbourhood: LightGBM",
+      "b": "random split: LightGBM",
+      "mae_difference_eur": 2.445948084777413,
+      "neighbourhood_bootstrap_ci": [
+        1.3904304410190134,
+        3.1808512024251296
+      ],
+      "wilcoxon_p_a_better": 0.9999996344259368
+    }
+  ]
+}

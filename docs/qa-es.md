@@ -104,3 +104,8 @@ Ampliar a otras ciudades y distritos periféricos, actualizar los datos cada tri
 
 **25. ¿Cuál es la mayor limitación?**
 **Precisión modesta, con un conjunto de datos pequeño, de una sola captura, con precios cotizados y solo para el centro de Madrid.** Es una referencia para un anfitrión nuevo, no una garantía.
+
+## Sobre la generalización
+
+**26. ¿Funciona el modelo en un barrio que no ha visto?**
+**En parte.** Dejé fuera un barrio cada vez y lo predije con un modelo entrenado con los demás. El error subió unos 2,4 EUR respecto a una división aleatoria (39,2 frente a 36,7 EUR), así que parte de la capacidad del modelo es específica de los barrios que ha visto. Aun así superó a una referencia que ignora la ubicación en 1,1 EUR (intervalo del 95 %: 0,2 a 2,3 EUR, remuestreando barrios), y Ridge rindió casi igual que LightGBM. Los seis barrios están en el centro, así que esto no dice nada de los distritos periféricos ni de otras ciudades.

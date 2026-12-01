@@ -196,6 +196,7 @@
         <details class="qa"><summary>¿Qué significa el rango de precio?</summary><p>Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento: de -53 a +65 EUR. <strong>Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test (intervalo del 95 %: 80 a 89 %).</strong> El ancho es el mismo para todos los anuncios, así que no se adapta al precio. Es una zona razonable, no un precio exacto.</p></details>
         <details class="qa"><summary>¿Dónde lo hace peor el modelo?</summary><p>Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. El error es mayor en el tercio más alto de precios predichos (37,3 frente a 31,2 EUR). La cobertura del rango también es menor ahí (80 % frente a 89 %), pero los intervalos del 95 % se solapan (70 a 87 % y 80 a 94 %), así que esa diferencia no está establecida. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.</p></details>
         <details class="qa"><summary>¿El resultado se mantiene si cambias la selección?</summary><p><strong>La conclusión se mantiene, pero cambia el mejor modelo.</strong> Con un filtro más estricto (valoración de 4,5 o más, 1.032 anuncios) todos los modelos siguen superando a la referencia en validación cruzada (39,9 EUR), pero el mejor modelo pasa a ser el random forest (35,9 EUR), otra señal de que los modelos están empatados. En el test de esa tabla, KNN queda a la par de la referencia (36,4 frente a 36,3 EUR).</p></details>
+        <details class="qa"><summary>¿Funciona el modelo en un barrio que no ha visto?</summary><p><strong>En parte.</strong> Dejé fuera un barrio cada vez y lo predije con un modelo entrenado con los demás. El error subió unos 2,4 EUR respecto a una división aleatoria (39,2 frente a 36,7 EUR), así que parte de la capacidad del modelo es específica de los barrios que ha visto. Aun así superó a una referencia que ignora la ubicación en 1,1 EUR (intervalo del 95 %: 0,2 a 2,3 EUR, remuestreando barrios), y Ridge rindió casi igual que LightGBM. Los seis barrios están en el centro, así que esto no dice nada de los distritos periféricos ni de otras ciudades.</p></details>
       </div>
     </section>
 
@@ -247,14 +248,15 @@
         <li>El rango habitual del 80 % tiene unos 118 EUR de ancho y cubrió el 85 % de los anuncios de test.</li>
         <li>Solo el centro de Madrid, una captura (septiembre de 2026), precios cotizados.</li>
         <li>Se sobreestiman los anuncios baratos y se subestiman los caros.</li>
-        <li>Aún sin probar: la precisión a lo largo del tiempo (sin captura posterior) y en barrios que el modelo no ha visto.</li>
+        <li>Aún sin probar: la precisión a lo largo del tiempo (sin captura posterior) y fuera de la zona central.</li>
+        <li>En un barrio dejado fuera del entrenamiento el error es unos 2,4 EUR mayor que con una división aleatoria (39,2 frente a 36,7 EUR), y aún 1,1 EUR menor que una referencia que ignora la ubicación.</li>
       </ul>
       <h3 class="group">Próximos pasos</h3>
       <ul class="plain">
         <li>Otras ciudades y distritos.</li>
         <li>Actualizar los datos cada trimestre.</li>
         <li>Señales de calidad como acabados y texto del anuncio; predecir la ocupación.</li>
-        <li>Probar con una captura posterior y con barrios no vistos; un rango que se adapte al precio.</li>
+        <li>Probar con una captura posterior y fuera del centro; un rango que se adapte al precio.</li>
       </ul>
       <div class="qa-group">
         <h3 class="qa-label">Preguntas sobre esta sección</h3>

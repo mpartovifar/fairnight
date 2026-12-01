@@ -134,7 +134,7 @@ def main(test_path: Path = TEST_PATH, models_dir: Path = MODELS_DIR):
     table.to_csv(models_dir / "test-results.csv", index=False)
     print(table.round(2).to_string(index=False))
 
-    price_range = json.loads((models_dir / "prediction-range.json").read_text())
+    price_range = json.loads((models_dir / "prediction-range.json").read_text(encoding="utf-8"))
     groups = disaggregated_metrics(models[price_range["model"]], test, price_range)
     groups.to_csv(models_dir / "test-by-group.csv", index=False)
     record_test(models_dir, test_path, table, groups, price_range)

@@ -104,3 +104,8 @@ Extend to other cities and outer districts, refresh the data every quarter, add 
 
 **25. What is the biggest limitation?**
 **Modest accuracy from a small, single-snapshot dataset of quoted prices, for central Madrid only.** It is a reference for a new host, not a guarantee.
+
+## About generalisation
+
+**26. Does the model work in a neighbourhood it has not seen?**
+**Partly.** I held out one neighbourhood at a time and predicted it with a model trained on the others. The error rose by about 2.4 EUR compared with a random split (39.2 against 36.7 EUR), so part of the model's skill is specific to the neighbourhoods it has seen. It still beat a baseline that ignores location, by 1.1 EUR (95% interval 0.2 to 2.3 EUR, resampling neighbourhoods), and Ridge did about as well as LightGBM there. All six neighbourhoods are in the city centre, so this says nothing about outer districts or other cities.

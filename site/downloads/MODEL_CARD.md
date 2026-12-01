@@ -102,6 +102,39 @@ Coverage by group, with a 95% Wilson interval (groups with fewer than 25 test li
 
 Because the width is fixed, the range cannot be tighter for cheap listings or wider for expensive ones. That is the likely reason for the weaker coverage at the top of the price range, and the main way this part could improve: a range that adapts to the price, for example intervals fitted separately for each predicted-price band (conformal prediction). That has **not** been built or tested here.
 
+## Spatial generalisation (unseen neighbourhoods)
+
+The main test set is a random 20% of the listings, so every test listing is in a neighbourhood the model saw in training. To check what happens in a neighbourhood it has **not** seen, `python -m src.spatial` holds out one neighbourhood at a time, trains on all the others and predicts the held-out one. Hyperparameters are fixed to the ones from the main cross-validation; nothing is tuned. The table pools all 1,209 listings (train and test of the main split), so it is not comparable with the 33.2 EUR headline.
+
+| Setting | MAE (EUR per night) | 95% interval |
+|---|---|---|
+| Random 5-fold split, LightGBM (neighbourhoods seen) | 36.7 | 35.2 to 38.3 |
+| Random 5-fold split, neighbourhood median | 39.5 | 37.8 to 41.2 |
+| Held-out neighbourhood, LightGBM | 39.2 | 37.6 to 40.8 |
+| Held-out neighbourhood, LightGBM without the neighbourhood name | 40.0 | 38.5 to 41.6 |
+| Held-out neighbourhood, Ridge | 38.9 | 37.3 to 40.6 |
+| Held-out neighbourhood, median of all other listings | 40.3 | 38.7 to 42.1 |
+
+What this shows:
+- **The model is worse in a neighbourhood it has not seen:** the error is 2.4 EUR higher than with a random split (39.2 against 36.7 EUR; interval 1.4 to 3.2 EUR, resampling whole neighbourhoods). Part of its skill is specific to the neighbourhoods it was trained on.
+- **It still beats a baseline that ignores location:** 1.1 EUR lower than the median of all other listings (interval 0.2 to 2.3 EUR resampling neighbourhoods; listing-level Wilcoxon p = 0.03). That is a smaller gain than the 2.7 EUR it has over the neighbourhood median in the random split.
+- **LightGBM is no better than Ridge on unseen neighbourhoods** (39.2 against 38.9 EUR), in line with the models being statistically tied.
+
+By neighbourhood (the six with at least 25 listings; five smaller ones are in `models/spatial-validation-by-neighbourhood.csv`, flagged `small_group`):
+
+| Neighbourhood | n | Random split | Held out | Median of all others |
+|---|---|---|---|---|
+| Embajadores | 337 | 36.8 | 39.7 | 40.8 |
+| Universidad | 242 | 38.3 | 40.8 | 40.4 |
+| Palacio | 200 | 33.9 | 36.7 | 39.6 |
+| Sol | 149 | 37.9 | 42.1 | 42.7 |
+| Cortes | 132 | 39.0 | 40.1 | 40.9 |
+| Justicia | 128 | 34.1 | 34.3 | 37.0 |
+
+Five of the six beat the location-free baseline when held out; Universidad does not (40.8 against 40.4). Sol loses the most (37.9 to 42.1).
+
+Limits of this check: all six neighbourhoods lie in the central core, so "unseen" means neighbouring areas, **not** outer districts or other cities. The hyperparameters came from a cross-validation that saw every neighbourhood, a small optimistic bias. With only six sizeable neighbourhoods the neighbourhood-level intervals are wide.
+
 ## Ethical considerations
 
 - **Data:** public listing data only, no personal data in the model. Host names in the raw files are not used. Photos were not fetched (see `DATA_NOTICE.md`). The saved k-nearest-neighbours model (not the final model) stores a transformed, de-identified copy of the training rows, as every such model does; the other model files do not.
@@ -115,7 +148,7 @@ Because the width is fixed, the range cannot be tighter for cheap listings or wi
 - **Association, not cause.** A dishwasher or an elevator goes with higher prices, probably as a sign of a better building. Adding one does not necessarily raise your price.
 - **One snapshot, one city.** Prices change with season and events. Retrain on fresh data before relying on it later, and do not extend it to other areas without new data and a new evaluation.
 - **Not tested over time.** The test set is a random 20% of one snapshot. No later snapshot has been used, so it is not known how accuracy and range coverage hold up as the market changes.
-- **Not tested on unseen neighbourhoods.** Every test listing is in a neighbourhood the model saw in training. It is not known whether the model works in a new area or mostly learns neighbourhood averages.
+- **Tested on unseen neighbourhoods only inside the centre.** Holding a neighbourhood out raises the error by about 2.4 EUR (see above); it has not been tested in outer districts or other cities.
 - **No monitoring.** Nothing here tracks drift over time.
 - **Run record.** A training run writes `models/run-metadata.json` (data fingerprint and snapshot, code revision, package versions, split, selection rule and test metrics), and CI runs the whole pipeline on synthetic data (`tests/test_pipeline_end_to_end.py`) to show it still works and repeats. The models committed here were trained before the record existed, so the file appears with the next `python -m src.training`.
 - **Quoted prices.** The target is a quote for a stay of up to 14 nights; shorter and longer stays differ (about 165 EUR for up to 3 nights, 137 EUR for 8 to 14, 93 EUR for 28 or more in the raw data).
