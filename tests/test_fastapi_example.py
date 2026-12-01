@@ -139,3 +139,110 @@ def test_monitor_handles_an_empty_log(tmp_path):
     log = tmp_path / "empty.log"
     log.write_text("", encoding="utf-8")
     assert monitor().main([str(log), "--alert-rejected", "0.1", "--alert-p95-ms", "1"]) == 0
+
+
+# --- hardening -----------------------------------------------------------------------------------------------
+
+def test_imports_from_a_shallow_path_like_the_container():
+    """In the image the app is /srv/app.py. Finding the default models folder must not fail there."""
+    source = (FASTAPI_DIR / "app.py").read_text(encoding="utf-8")
+    namespace = {"__file__": "/app.py", "__name__": "shallow_app"}
+    exec(compile(source, "/app.py", "exec"), namespace)  # our own example, run with a fake shallow path
+    assert namespace["default_models_dir"]() == Path("/models")
+
+
+def test_api_key_is_required_when_set(monkeypatch):
+    monkeypatch.setenv("API_KEY", "s3cret")
+    client = fastapi_client()
+    listing = {"neighbourhood": "Sol"}
+    assert client.post("/predict", json=listing).status_code == 401
+    assert client.post("/predict", json=listing, headers={"X-API-Key": "wrong"}).status_code == 401
+    assert client.get("/options").status_code == 401
+    assert client.post("/predict", json=listing, headers={"X-API-Key": "s3cret"}).status_code == 200
+    assert client.get("/health").status_code == 200  # health checks need no key
+
+
+def test_no_api_key_means_open_access(monkeypatch):
+    monkeypatch.delenv("API_KEY", raising=False)
+    assert fastapi_client().post("/predict", json={"neighbourhood": "Sol"}).status_code == 200
+
+
+@pytest.mark.parametrize(("setting", "status"), [("0", 404), ("1", 200)])
+def test_docs_can_be_turned_off(monkeypatch, setting, status):
+    monkeypatch.setenv("API_DOCS", setting)
+    client = fastapi_client()
+    assert client.get("/docs").status_code == status
+    assert client.get("/openapi.json").status_code == status
+
+
+def test_large_bodies_are_refused_with_or_without_content_length(monkeypatch):
+    monkeypatch.setenv("MAX_BODY_BYTES", "1000")
+    client = fastapi_client()
+    big = json.dumps({"neighbourhood": "Sol", "padding": "x" * 5000}).encode()
+    headers = {"content-type": "application/json"}
+    assert client.post("/predict", content=big, headers=headers).status_code == 413
+    chunks = iter([big[i:i + 500] for i in range(0, len(big), 500)])  # chunked: no Content-Length header
+    assert client.post("/predict", content=chunks, headers=headers).status_code == 413
+    assert client.post("/predict", json={"neighbourhood": "Sol"}).status_code == 200
+
+
+def test_a_model_missing_from_the_checksum_list_is_refused(tmp_path):
+    for name in ["final-model.pkl", "prediction-range.json", "app-metadata.json"]:
+        shutil.copy(ROOT / "models" / name, tmp_path / name)
+    (tmp_path / "SHA256SUMS").write_text("0" * 64 + "  other.pkl\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="checksum"):
+        fastapi_client(tmp_path)
+
+
+def test_monitor_skips_incomplete_or_mistyped_events():
+    lines = [json.dumps({"event": "prediction", "neighbourhood": "Sol"}),  # missing fields
+             json.dumps({"event": "prediction", "price_eur": True, "latency_ms": 1, "neighbourhood": "Sol",
+                         "studio": False, "model_sha256": "a"}),  # a bool is not a price
+             json.dumps(["not", "an", "object"])]
+    summary = monitor().summarise(monitor().read_events(lines + log_lines()))
+    assert summary["predictions"] == 2 and summary["rejected"] == 1
+
+
+# --- consistency between the Dockerfile, .dockerignore and the lock file ----------------------------------------
+
+def dockerfile() -> str:
+    return (FASTAPI_DIR / "Dockerfile").read_text(encoding="utf-8")
+
+
+def test_base_image_is_pinned_by_digest():
+    assert re.search(r"^FROM python:3\.12-slim@sha256:[0-9a-f]{64}$", dockerfile(), re.M)
+
+
+def test_every_file_the_dockerfile_copies_is_allowed_by_dockerignore():
+    allowed = {line[1:] for line in (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()
+               if line.startswith("!")}
+    copied = {src for line in dockerfile().splitlines() if line.startswith("COPY ") for src in line.split()[1:-1]}
+    assert copied and copied <= allowed
+    assert "*" in (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()  # allow-list, not a deny-list
+
+
+def test_container_runs_as_a_non_root_user_with_the_docs_off():
+    assert re.search(r"^USER app$", dockerfile(), re.M)
+    assert "API_DOCS=0" in dockerfile() and "--no-server-header" in dockerfile()
+    assert "--require-hashes" in dockerfile()
+
+
+def pins(path: Path) -> dict:
+    found = re.findall(r"^([A-Za-z0-9_.-]+)==([^\s\\]+)", path.read_text(encoding="utf-8"), re.M)
+    return {name.lower(): version for name, version in found}
+
+
+def test_lock_file_matches_its_input_and_has_hashes_for_every_package():
+    lock_path = FASTAPI_DIR / "requirements.txt"
+    lock, direct = pins(lock_path), pins(FASTAPI_DIR / "requirements.in")
+    assert direct.items() <= lock.items()
+    blocks = re.split(r"\n(?=[A-Za-z0-9_.-]+==)", lock_path.read_text(encoding="utf-8"))
+    packages = [b for b in blocks if re.match(r"[A-Za-z0-9_.-]+==", b)]
+    assert len(packages) == len(lock) and all("--hash=sha256:" in b for b in packages)
+
+
+def test_model_libraries_match_the_versions_the_model_was_built_with():
+    model_libs = ["lightgbm", "scikit-learn", "pandas", "numpy", "joblib"]
+    built_with = pins(ROOT / "app-streamlit" / "requirements.txt")
+    lock = pins(FASTAPI_DIR / "requirements.txt")
+    assert {lib: lock[lib] for lib in model_libs} == {lib: built_with[lib] for lib in model_libs}

@@ -21,7 +21,7 @@ You need a small API that receives data, runs the model and returns a prediction
 | Folder | [`examples/flask-api/`](../examples/flask-api/) | [`examples/fastapi-api/`](../examples/fastapi-api/) |
 | Run locally | `flask --app app run` | `uvicorn app:create_app --factory --reload` |
 | Wrong input | HTTP 400 | HTTP 422 |
-| Extras | none | interactive docs at `/docs`, request logging |
+| Extras | none | interactive docs at `/docs`, request logging, optional API key, request size limit |
 
 Run either from its own folder after `pip install -r requirements.txt` (Python 3.12). Flask listens on port 5000 by default and uvicorn on port 8000. Example call (use the port of the one you started):
 
@@ -80,12 +80,32 @@ curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -
 
 What the image does:
 
-- Starts from `python:3.12-slim`, installs the pinned requirements, and copies only `app.py`, `monitor.py` and the four model files.
+- Starts from `python:3.12-slim`, **pinned by digest**, so every build uses the same base. Dependabot proposes digest updates weekly.
+- Installs the packages from a **lock file with hashes** (`requirements.txt`, generated from `requirements.in`). pip refuses any package that is not listed or whose hash does not match.
 - Installs `libgomp1`, which LightGBM needs and the slim image lacks.
-- Runs as a non-root user, and has a `HEALTHCHECK` that calls `/health`.
-- Refuses to start if `final-model.pkl` does not match `SHA256SUMS`.
+- Copies only `app.py`, `monitor.py` and the four model files. `.dockerignore` is an allow-list, so nothing else (a local `.env`, `data/`, `.git`) reaches the build.
+- Runs as a non-root user that cannot change the code, has a `HEALTHCHECK` that calls `/health`, turns off `/docs` and does not send a `server` header.
+- Reads the model file once and unpickles those same bytes only if their hash matches `SHA256SUMS`, so the file cannot be swapped between the check and the load.
 
-The CI job `docker` in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) builds this image on every push and pull request, starts the container, calls `/health` and `/predict`, and runs the monitor on its logs. That is the only place the image is built: it was not built on the machine where this guide was written, because Docker was not installed there.
+Settings, as environment variables (`docker run -e NAME=value`):
+
+| Variable | Default | Effect |
+|---|---|---|
+| `API_KEY` | not set | When set, `/options` and `/predict` need the header `X-API-Key: <value>`, otherwise HTTP 401. `/health` stays open for health checks. Keep the key in your platform's secret store. |
+| `API_DOCS` | `0` in the image, `1` otherwise | `1` turns on `/docs`, `/redoc` and `/openapi.json`. |
+| `MAX_BODY_BYTES` | `16384` | Larger request bodies get HTTP 413, with or without a `Content-Length` header. |
+| `MODELS_DIR` | `/srv/models` in the image | Folder with the four model files. |
+
+To change a dependency, edit `requirements.in` and regenerate the lock file with [pip-tools](https://pip-tools.readthedocs.io/):
+
+```
+cd examples/fastapi-api
+pip-compile --generate-hashes --strip-extras --output-file=requirements.txt requirements.in
+```
+
+Keep lightgbm, scikit-learn, pandas, numpy and joblib at the versions the model was built with: a test checks this.
+
+The CI job `docker` in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) builds this image on every push and pull request. It starts the container with an API key, then checks that a prediction works, that requests without the key and invalid input are refused, that `/docs` is off, that the app runs as the non-root user and cannot change its code, that the Docker `HEALTHCHECK` reports healthy, and that the monitor reads the logs.
 
 ### Deploy to a container host
 
@@ -101,7 +121,7 @@ The same image runs on Google Cloud Run, AWS (ECS, App Runner), Azure Container 
 There are three different questions. The example answers the first two. **The third is not solved.**
 
 1. **Is the service up?** `/health` returns the status and the first 12 characters of the model file's hash. The container healthcheck calls it. Point an uptime checker at it, and alert when it fails.
-2. **How is it behaving?** Every prediction and every rejected request is written to stdout as one JSON line. [`monitor.py`](../examples/fastapi-api/monitor.py) summarises them:
+2. **How is it behaving?** Every prediction and every rejected request is written to stdout as one JSON line. Bodies over the size limit are refused before the app runs, so they do not appear in this log. [`monitor.py`](../examples/fastapi-api/monitor.py) summarises them:
 
    ```
    docker logs price-api | python examples/fastapi-api/monitor.py --alert-rejected 0.2 --alert-p95-ms 500
@@ -117,9 +137,9 @@ There are three different questions. The example answers the first two. **The th
 
 This is a starting point. Before real users depend on it, you would still need:
 
-- **Authentication and rate limiting.** Anyone who finds the URL can call it. Use your platform's API gateway or an API key.
-- **CORS settings,** if a browser app on another domain will call it, and a request size limit.
-- **Automated image scanning** and a pinned base image (the example uses the `python:3.12-slim` tag).
+- **Rate limiting.** The optional API key controls who can call the service, not how often. Use your platform's API gateway or load balancer for limits.
+- **CORS settings,** if a browser app on another domain will call the API. Without them, browsers block cross-origin calls, which is the safe default.
+- **Image vulnerability scanning,** for example with your registry's scanner or Trivy in CI.
 - **A log platform** with retention, search and alert rules, instead of reading `docker logs` by hand. Decide whether logging the request fields is acceptable for your users before you add any personal data.
 - **Deployment automation** (push the image on merge, roll out, roll back).
 - **Price-level adjustment.** The API returns prices at the September 2026 level. The model card describes a rescaling by a market index that the demo and these examples do not use.

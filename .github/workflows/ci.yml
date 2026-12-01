@@ -47,14 +47,27 @@ jobs:
         run: docker build -f examples/fastapi-api/Dockerfile -t madrid-price .
       - name: Run the container and call it
         run: |
-          docker run -d --name price-api -p 8000:8000 madrid-price
+          fail() { echo "::error::$1"; docker logs price-api; exit 1; }
+          docker run -d --name price-api -p 8000:8000 -e API_KEY=ci-test-key madrid-price
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 2; done
+          curl -sf http://127.0.0.1:8000/health || fail "the service did not start"
+          key='X-API-Key: ci-test-key'
+          json='Content-Type: application/json'
+          curl -sf -X POST http://127.0.0.1:8000/predict -H "$key" -H "$json" -d '{"neighbourhood": "Sol"}' \
+            || fail "a valid prediction failed"
+          echo
+          code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+          [ "$(code -X POST http://127.0.0.1:8000/predict -H "$json" -d '{"neighbourhood": "Sol"}')" = 401 ] \
+            || fail "a request without the API key was not refused"
+          [ "$(code -X POST http://127.0.0.1:8000/predict -H "$key" -H "$json" -d '{"neighbourhood": "Paris"}')" = 422 ] \
+            || fail "invalid input was not refused"
+          [ "$(code http://127.0.0.1:8000/docs)" = 404 ] || fail "/docs is exposed in the image"
+          [ "$(docker exec price-api id -u)" = 10001 ] || fail "the container does not run as the app user"
+          docker exec price-api touch /srv/app.py 2>/dev/null && fail "the app user can change the code"
           for i in $(seq 1 30); do
-            curl -sf http://127.0.0.1:8000/health && break
+            [ "$(docker inspect --format '{{.State.Health.Status}}' price-api)" = healthy ] && break
             sleep 2
           done
-          curl -sf http://127.0.0.1:8000/health || { docker logs price-api; exit 1; }
-          curl -sf -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' \
-            -d '{"neighbourhood": "Sol"}' || { docker logs price-api; exit 1; }
-          echo
+          [ "$(docker inspect --format '{{.State.Health.Status}}' price-api)" = healthy ] \
+            || fail "the Docker HEALTHCHECK did not report healthy"
           docker logs price-api | python3 examples/fastapi-api/monitor.py
-          test "$(docker inspect --format '{{.State.Health.Status}}' price-api)" != unhealthy

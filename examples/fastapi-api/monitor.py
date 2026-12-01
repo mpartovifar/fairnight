@@ -16,13 +16,31 @@ import sys
 from collections import Counter
 
 
+PREDICTION_FIELDS = {"price_eur": (int, float), "latency_ms": (int, float), "neighbourhood": str,
+                     "studio": bool, "model_sha256": str}
+
+
+def is_valid(event) -> bool:
+    """A rejection needs nothing else; a prediction needs every field the summary reads, with the right type."""
+    if not isinstance(event, dict) or event.get("event") not in {"prediction", "rejected"}:
+        return False
+    if event["event"] == "rejected":
+        return True
+    for key, kind in PREDICTION_FIELDS.items():
+        value = event.get(key)
+        if not isinstance(value, kind) or (isinstance(value, bool) and kind is not bool):  # True is an int too
+            return False
+    return True
+
+
 def read_events(lines):
+    """Yield the API's events. Lines that are not JSON, or not a complete event, are skipped."""
     for line in lines:
         try:
             event = json.loads(line)
         except ValueError:
             continue
-        if isinstance(event, dict) and event.get("event") in {"prediction", "rejected"}:
+        if is_valid(event):
             yield event
 
 
@@ -57,12 +75,11 @@ def main(argv=None) -> int:
     parser.add_argument("--alert-p95-ms", type=float, metavar="MS",
                         help="fail if the 95th percentile latency is above this")
     args = parser.parse_args(argv)
-    handle = open(args.log, encoding="utf-8") if args.log else sys.stdin
-    try:
-        summary = summarise(read_events(handle))
-    finally:
-        if args.log:
-            handle.close()
+    if args.log:
+        with open(args.log, encoding="utf-8", errors="replace") as handle:
+            summary = summarise(read_events(handle))
+    else:
+        summary = summarise(read_events(sys.stdin))
     print(json.dumps(summary, indent=2))
     alerts = []
     if args.alert_rejected is not None and summary["rejected_share"] > args.alert_rejected:
