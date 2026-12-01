@@ -4,6 +4,17 @@ This guide is for developers who want to call the Madrid price model from their 
 
 **What you get:** a LightGBM model that suggests a nightly price, with a typical range, for a small entire apartment in six central Madrid neighbourhoods. **What it is not:** an exact price. The error is about 33 EUR per night on held-out listings. Read [Limits](#limits-your-api-should-enforce) before you put it behind a public endpoint.
 
+## Choose your path
+
+| You want | Use | Guide |
+|---|---|---|
+| To call the model from a script or notebook | Section 4 below | this page |
+| A small API for a course or portfolio | Flask or FastAPI, on Render | [DEPLOYMENT_GUIDES.md, A](DEPLOYMENT_GUIDES.md#a-course-or-portfolio-project) |
+| A service closer to production | FastAPI in Docker, with logging and monitoring | [DEPLOYMENT_GUIDES.md, B](DEPLOYMENT_GUIDES.md#b-closer-to-a-real-product) |
+| To share a demo with people (not other programs) | Streamlit | [DEPLOYMENT_GUIDES.md, C](DEPLOYMENT_GUIDES.md#c-quick-sharing-with-streamlit) |
+
+The model is not tied to any framework: it is a Python pickle that any Python 3.12 code with the pinned packages can load. Other languages need a Python service in front of it.
+
 ## 1. Files you need
 
 Copy these four files from [`models/`](../models/) and keep them in one folder:
@@ -106,15 +117,13 @@ If your project keeps the model files somewhere else, set the `MODELS_DIR` envir
 
 ### Deploying
 
-Any host that runs a Python WSGI app can serve it. The start command is:
+For Render step by step, a FastAPI version, a Docker image with monitoring, and a Streamlit option, see [DEPLOYMENT_GUIDES.md](DEPLOYMENT_GUIDES.md). The start command for this Flask example is:
 
 ```
 gunicorn --chdir examples/flask-api "app:create_app()"
 ```
 
-- **Render:** build command `pip install -r examples/flask-api/requirements.txt`, start command as above, and set the environment variable `PYTHON_VERSION` to a 3.12 release.
-- **Memory:** one worker used about 160 MB when tested locally. Check your host's current free-tier limit.
-- **Tested here:** the example was run locally with the Flask development server and with gunicorn, and its tests run in CI. It was **not** deployed to a hosting service for this guide, so check the hosting steps against your provider's documentation.
+The example was run locally with the Flask development server and with gunicorn, and its tests run in CI. It was **not** deployed to a hosting service for this guide.
 
 ## Limits your API should enforce
 

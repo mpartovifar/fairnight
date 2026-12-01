@@ -140,7 +140,7 @@ notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
 src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, validation.py, artifacts.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, cross-validation and test results
 app-streamlit/   the demo app and its requirements.txt
-examples/        flask-api: a minimal API around the model (see docs/USING_THE_MODEL.md)
+examples/        flask-api and fastapi-api (Dockerfile, monitor.py): APIs around the model (see docs/DEPLOYMENT_GUIDES.md)
 tests/           automated tests (pytest)
 scripts/         helper scripts (changelog generator, privacy check)
 docs/            presentation (en, es, de), report, Q&A notes, tech stack
@@ -171,7 +171,8 @@ Intended use, out-of-scope uses and results by group are in the [model card](MOD
 | [Report](docs/report-en.md) | Summary of the project ([Español](docs/report-es.md), [Deutsch](docs/report-de.md)) |
 | [Q&A notes](docs/qa-en.md) | Short answers to likely questions ([Español](docs/qa-es.md), [Deutsch](docs/qa-de.md)) |
 | [Model card](MODEL_CARD.md) | What the model does, its use and its limits |
-| [Using the model](docs/USING_THE_MODEL.md) | Inputs, a tested Flask API example, limits and licence for reuse |
+| [Using the model](docs/USING_THE_MODEL.md) | Inputs, limits and licence for reuse, with a tested Flask API example |
+| [Deployment guides](docs/DEPLOYMENT_GUIDES.md) | Render, Docker with monitoring, and Streamlit |
 | [Data notice](DATA_NOTICE.md) | Sources, licences and terms of use |
 | [Tech stack](docs/tech-stack.md) | Tools and libraries |
 | [ML Test Score](docs/ml-test-score.md) | Self-assessment against the Google rubric, with the evidence for each test |

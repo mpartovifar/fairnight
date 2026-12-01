@@ -1,0 +1,11 @@
+# Keep the build context small: the image only copies the example and four model files.
+.git
+.venv
+data
+notebooks
+site
+docs
+tests
+**/__pycache__
+.pytest_cache
+.ruff_cache
