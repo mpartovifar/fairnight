@@ -49,7 +49,7 @@ The goal is a price in euros, so regression. **MAE is in euros per night, which 
 Ridge and KNN (simple, linear and distance-based), Random Forest and Gradient Boosting (trees), XGBoost and LightGBM (modern boosting), plus a baseline (neighbourhood median). Six supervised models, more than the minimum of five. All use a Pipeline and a GridSearchCV with 5 folds.
 
 **9. Why LightGBM, if XGBoost scored better on the test set?**
-**I chose LightGBM by cross-validation before opening the test set.** Picking the test winner afterwards would be cherry-picking. The six models are statistically tied (CV intervals overlap), so the choice makes little practical difference.
+**I chose LightGBM by cross-validation before opening the test set.** Picking the test winner afterwards would be cherry-picking. The six models are not clearly different (CV intervals overlap), so the choice makes little practical difference.
 
 **10. How do you know you are not overfitting?**
 Cross-validation inside a Pipeline, hyperparameter search only on the training data, and a test set (242 listings) used once. The test error (33.2) is in the same range as the CV error (37.1; only 242 test listings, so that estimate is noisy), and the model beats the baseline in both.
@@ -81,7 +81,7 @@ It overestimates cheap listings and underestimates expensive ones (Spearman 0.85
 **No, that is an association, not a cause.** They are probably signals of a better or renovated building. Adding one will not necessarily raise your price, and the demo says so.
 
 **19. Does the result hold if you change the selection?**
-**The conclusion holds, but the best model changes.** With a stricter filter (rating 4.5 or higher, 1,032 listings) every model still beats the baseline on cross-validation (39.9 EUR), but the best model becomes the random forest (35.9 EUR), another sign that the models are tied. On that table's test set, KNN is level with the baseline (36.4 against 36.3 EUR).
+**The conclusion holds, but the best model changes.** With a stricter filter (rating 4.5 or higher, 1,032 listings) every model still beats the baseline on cross-validation (39.9 EUR), but the best model becomes the random forest (35.9 EUR), another sign that the models are not clearly different. On that table's test set, KNN is level with the baseline (36.4 against 36.3 EUR).
 
 ## About the demo, scope and ethics
 

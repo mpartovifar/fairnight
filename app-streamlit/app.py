@@ -4,6 +4,7 @@ Available in English, Spanish and German (language selector in the sidebar).
 
 Run from the repo root:  streamlit run app-streamlit/app.py
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -25,7 +26,7 @@ LANGUAGES = {"en": "English", "es": "Español", "de": "Deutsch"}
 TEXT = {
     "en": {
         "language": "Language", "and": "and",
-        "credits": "Data: Inside Airbnb (Madrid, collected 17 Sep 2026, CC BY 4.0).",
+        "credits": "Data: Inside Airbnb (Madrid, snapshot dated 17 Sep 2026, CC BY 4.0).",
         "title": "What nightly price should I charge?",
         "intro": (
             "For first-time hosts with a **small studio or one-bedroom apartment (up to 2 guests) in central Madrid**, "
@@ -67,7 +68,7 @@ TEXT = {
     },
     "es": {
         "language": "Idioma", "and": "y",
-        "credits": "Datos: Inside Airbnb (Madrid, recogidos el 17 sep 2026, CC BY 4.0).",
+        "credits": "Datos: Inside Airbnb (Madrid, captura fechada el 17 sep 2026, CC BY 4.0).",
         "title": "¿Qué precio por noche debería cobrar?",
         "intro": (
             "Para anfitriones que empiezan, con un **estudio pequeño o un apartamento de un dormitorio (hasta 2 huéspedes) "
@@ -109,7 +110,7 @@ TEXT = {
     },
     "de": {
         "language": "Sprache", "and": "und",
-        "credits": "Daten: Inside Airbnb (Madrid, erhoben am 17. Sep. 2026, CC BY 4.0).",
+        "credits": "Daten: Inside Airbnb (Madrid, Datenstand vom 17. Sep. 2026, CC BY 4.0).",
         "title": "Welchen Preis pro Nacht sollte ich verlangen?",
         "intro": (
             "Für Gastgebende, die zum ersten Mal vermieten, mit einem **kleinen Studio oder einer Ein-Zimmer-Wohnung "
@@ -153,12 +154,33 @@ TEXT = {
 }
 
 
+def verified_model(name: str):
+    """Load a model file only if its SHA-256 matches models/SHA256SUMS.
+
+    Pickles can run code when loaded, so a changed file must not be opened. (Kept here, not imported from
+    src/artifacts.py, so the app stays a self-contained folder when it is deployed.)"""
+    sums_file = MODELS_DIR / "SHA256SUMS"
+    if not sums_file.is_file():
+        raise RuntimeError("models/SHA256SUMS is missing: the model file cannot be verified.")
+    sums = {}
+    for line in sums_file.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            digest, file_name = line.split("  ", 1)
+            sums[file_name.strip()] = digest
+    actual = hashlib.sha256((MODELS_DIR / name).read_bytes()).hexdigest()
+    if sums.get(name) != actual:
+        raise RuntimeError(f"{name} does not match its checksum: it was not loaded.")
+    return joblib.load(MODELS_DIR / name)
+
+
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load(MODELS_DIR / "final-model.pkl")
+    model = verified_model("final-model.pkl")
     price_range = json.loads((MODELS_DIR / "prediction-range.json").read_text(encoding="utf-8"))
     meta = json.loads((MODELS_DIR / "app-metadata.json").read_text(encoding="utf-8"))
     test = pd.read_csv(MODELS_DIR / "test-results.csv").set_index("model")["mae_eur"]
+    if list(getattr(model, "feature_names_in_", meta["feature_columns"])) != meta["feature_columns"]:
+        raise RuntimeError("The model and app-metadata.json disagree about the feature columns.")
     stats = {"n": int(round(meta["n_train"], -1)), "mae": round(test[price_range["model"]]),
              "base": round(test["baseline-neighbourhood-median"])}
     return model, price_range, meta, stats

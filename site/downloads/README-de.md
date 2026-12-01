@@ -37,7 +37,7 @@ Einmal ausgewertet an 242 Inseraten, die weder für das Training noch für die M
 | Referenz (Median des Viertels) | 36,2 EUR (95-%-KI 32,8-40,1) |
 
 - Das Modell ist etwa **3,0 EUR (8,4 %) besser** als die Referenz (gepaarter Wilcoxon p = 0,008); R² liegt bei etwa 0,13.
-- Sechs Modelle (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) sind statistisch gleichauf; ihre Kreuzvalidierungsintervalle überlappen sich. XGBoost hat den niedrigsten Testfehler (32,7 EUR), aber LightGBM wurde vorher per Kreuzvalidierung gewählt.
+- Sechs Modelle (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) unterscheiden sich nicht klar; ihre Kreuzvalidierungsintervalle überlappen sich (eine grobe Prüfung, kein formaler Gleichheitstest). XGBoost hat den niedrigsten Testfehler (32,7 EUR), aber LightGBM wurde vorher per Kreuzvalidierung gewählt.
 - Geschirrspüler und Aufzug sind die stärksten Signale (Permutationswichtigkeit). Sie stehen vermutlich für die Gebäudequalität; es sind Zusammenhänge, keine Ursachen.
 - Die typische 80-%-Spanne ist etwa 118 EUR breit und deckte 85 % der Testinserate ab.
 
@@ -126,7 +126,7 @@ pip install -r requirements-dev.txt
 make check          # ruff, bandit, Datenschutzprüfung und pytest mit Abdeckung
 ```
 
-Die Tests nutzen kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung, die Beispiele der Dokumentation und die App in allen drei Sprachen ab. Ein Ende-zu-Ende-Test führt Datenverarbeitung, Training und Auswertung mit synthetischen Daten aus, mit einer Einstellung pro Modell statt des vollständigen Rasters, und prüft, dass ein zweiter Lauf dieselbe Aufteilung, dieselben Modelle und dieselbe Spanne liefert. Die vollständige Parametersuche und die Kommandozeilen-Aufrufe selbst laufen nicht in der CI. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions.
+Die Tests nutzen kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung, die Beispiele der Dokumentation und die App in allen drei Sprachen ab. Ein Ende-zu-Ende-Test führt Datenverarbeitung, Training und Auswertung mit synthetischen Daten aus, mit einer Einstellung pro Modell statt des vollständigen Rasters, und prüft, dass ein zweiter Lauf dieselbe Aufteilung, dieselben Modelle und dieselbe Spanne liefert. Die Daten werden vor dem Speichern und vor dem Training gegen ein Schema geprüft (`src/validation.py`). Die Modelldateien tragen SHA-256-Prüfsummen (`models/SHA256SUMS`), die die Demo und ein CI-Test überprüfen. Die vollständige Parametersuche und die Kommandozeilen-Aufrufe selbst laufen nicht in der CI. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions.
 
 Jeder Trainingslauf schreibt `models/run-metadata.json`: Datenstand und Fingerabdruck (SHA-256), Code-Revision, Paketversionen, Aufteilung, Auswahlregel und, nach `python -m src.evaluation`, die Testkennzahlen. Die hier enthaltenen Modelle wurden trainiert, bevor dieses Protokoll existierte; die Datei entsteht also beim nächsten Training.
 
@@ -135,7 +135,7 @@ Jeder Trainingslauf schreibt `models/run-metadata.json`: Datenstand und Fingerab
 ```
 data/            raw, processed, train, test (Inhalt steht in .gitignore)
 notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
-src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, baseline.py, runinfo.py
+src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, validation.py, artifacts.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, Ergebnisse der Kreuzvalidierung und des Tests
 app-streamlit/   die Demo-App und ihre requirements.txt
 tests/           automatische Tests (pytest)
@@ -169,6 +169,7 @@ Vorgesehene Nutzung, Verwendungen außerhalb des Umfangs und Ergebnisse nach Gru
 | [Modellkarte](MODEL_CARD.md) | Was das Modell tut, Einsatz und Grenzen (auf Englisch) |
 | [Datenhinweis](DATA_NOTICE.md) | Quellen, Lizenzen und Nutzungsbedingungen (auf Englisch) |
 | [Tech-Stack](docs/tech-stack.md) | Werkzeuge und Bibliotheken (auf Englisch) |
+| [ML Test Score](docs/ml-test-score.md) | Selbstbewertung nach dem Google-Raster, mit den Belegen für jeden Test (auf Englisch) |
 | [Changelog](CHANGELOG.md) | Änderungsverlauf |
 
 ## Zitieren

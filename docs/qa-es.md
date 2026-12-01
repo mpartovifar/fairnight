@@ -49,7 +49,7 @@ El objetivo es un precio en euros, por eso regresión. **El MAE está en euros p
 Ridge y KNN (simples, lineal y por distancia), Random Forest y Gradient Boosting (árboles), XGBoost y LightGBM (boosting moderno), más una referencia (mediana del barrio). Seis modelos supervisados, más del mínimo de cinco. Todos usan Pipeline y GridSearchCV con 5 pliegues.
 
 **9. ¿Por qué LightGBM, si XGBoost fue mejor en el test?**
-**Elegí LightGBM por validación cruzada antes de abrir el test.** Quedarme con el ganador del test después sería elegir a conveniencia. Los seis modelos están estadísticamente empatados (los intervalos de CV se solapan), así que la elección apenas cambia el resultado práctico.
+**Elegí LightGBM por validación cruzada antes de abrir el test.** Quedarme con el ganador del test después sería elegir a conveniencia. Los seis modelos no se distinguen con claridad (los intervalos de CV se solapan), así que la elección apenas cambia el resultado práctico.
 
 **10. ¿Cómo sabes que no hay sobreajuste?**
 Validación cruzada dentro de un Pipeline, búsqueda de hiperparámetros solo con los datos de entrenamiento y un test (242 anuncios) usado una vez. El error en test (33,2) está en el mismo rango que el de CV (37,1; con solo 242 anuncios de test esa estimación es ruidosa), y el modelo supera a la referencia en ambos.
@@ -81,7 +81,7 @@ Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el e
 **No, es una asociación, no una causa.** Probablemente señalan un edificio mejor o reformado. Añadir uno no tiene por qué subir tu precio, y la demo lo avisa.
 
 **19. ¿El resultado se mantiene si cambias la selección?**
-**La conclusión se mantiene, pero cambia el mejor modelo.** Con un filtro más estricto (valoración de 4,5 o más, 1.032 anuncios) todos los modelos siguen superando a la referencia en validación cruzada (39,9 EUR), pero el mejor modelo pasa a ser el random forest (35,9 EUR), otra señal de que los modelos están empatados. En el test de esa tabla, KNN queda a la par de la referencia (36,4 frente a 36,3 EUR).
+**La conclusión se mantiene, pero cambia el mejor modelo.** Con un filtro más estricto (valoración de 4,5 o más, 1.032 anuncios) todos los modelos siguen superando a la referencia en validación cruzada (39,9 EUR), pero el mejor modelo pasa a ser el random forest (35,9 EUR), otra señal de que los modelos no se distinguen con claridad. En el test de esa tabla, KNN queda a la par de la referencia (36,4 frente a 36,3 EUR).
 
 ## Sobre la demo, el alcance y la ética
 

@@ -7,6 +7,8 @@
   <title>Madrid nightly price model</title>
   <meta name="description" content="A machine learning project that suggests a nightly price and a typical range for a small apartment in central Madrid.">
   <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dejG0CpnvEAarxj8rkfaFit0qkHSYlYliJ1fqDEo0QU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Madrid nightly price model">
   <meta property="og:description" content="A machine learning project that suggests a nightly price and a typical range for a small apartment in central Madrid.">
@@ -66,7 +68,7 @@
           <div><dt>Data</dt><dd>1,209 public listings from Inside Airbnb for central Madrid: 967 to train, 242 held out for the test.</dd></div>
           <div><dt>What the model does</dt><dd>Suggests a nightly price and a typical 80% range from 19 features of the apartment.</dd></div>
           <div><dt>Baseline</dt><dd>The median price of the neighbourhood.</dd></div>
-          <div><dt>Result</dt><dd>Test error 33.2 EUR per night against 36.2 EUR for the baseline: 3.0 EUR (8.4%) lower, paired Wilcoxon p = 0.008. R² is about 0.13. Six models were compared and they are statistically tied.</dd></div>
+          <div><dt>Result</dt><dd>Test error 33.2 EUR per night against 36.2 EUR for the baseline: 3.0 EUR (8.4%) lower, paired Wilcoxon p = 0.008. R² is about 0.13. Six models were compared and they are not clearly different.</dd></div>
           <div><dt>Limits</dt><dd>Central Madrid only, one snapshot from September 2026, quoted prices. The output is a reasonable region, not an exact price.</dd></div>
         </dl>
       </div>
@@ -141,7 +143,7 @@
         <div class="decision"><span>Target</span><h4>Quotes of up to 14 nights</h4><p>Longer stays carry discounts, so they are left out.</p></div>
         <div class="decision"><span>Features</span><h4>No reviews, no coordinates</h4><p>A new host has none; this also avoids leakage.</p></div>
         <div class="decision"><span>Metric</span><h4>MAE in EUR, against a baseline</h4><p>Readable per night; judged against the neighbourhood median.</p></div>
-        <div class="decision"><span>Testing</span><h4>Test set used once</h4><p>LightGBM was chosen by cross-validation; the six models are tied.</p></div>
+        <div class="decision"><span>Testing</span><h4>Test set used once</h4><p>LightGBM was chosen by cross-validation; the six models are not clearly different.</p></div>
         <div class="decision"><span>Reading</span><h4>Associations, not causes</h4><p>No price outside the covered area; no personal data.</p></div>
       </div>
     </section>
@@ -159,7 +161,7 @@
       <p>KMeans was used as the unsupervised part (k = 2, silhouette 0.19): the segments are weak. The metric is the mean absolute error (MAE) in euros per night.</p>
       <div class="qa-group">
         <h3 class="qa-label">Questions on this section</h3>
-        <details class="qa"><summary>Why were six models used?</summary><p>They cover different families, to check whether the result depends on the type of model: linear (Ridge), distance-based (KNN), bagged trees (Random Forest) and boosting (Gradient Boosting, XGBoost, LightGBM). They ended up statistically tied, which suggests that the signal in the data, not the choice of model, limits the accuracy.</p></details>
+        <details class="qa"><summary>Why were six models used?</summary><p>They cover different families, to check whether the result depends on the type of model: linear (Ridge), distance-based (KNN), bagged trees (Random Forest) and boosting (Gradient Boosting, XGBoost, LightGBM). They ended up not clearly different, which suggests that the signal in the data, not the choice of model, limits the accuracy.</p></details>
         <details class="qa"><summary>Why regression, and why MAE?</summary><p>The goal is a price in euros, so regression. <strong>MAE is in euros per night, which a host understands directly.</strong> RMSE and R2 are reported as secondary metrics.</p></details>
         <details class="qa"><summary>Did you check for data leakage?</summary><p>Yes. <strong>Reviews, host history and the price-quote columns are excluded.</strong> Imputation, scaling and encoding happen inside each cross-validation fold, and the test set was used once, at the end.</p></details>
         <details class="qa"><summary>Why was LightGBM chosen by cross-validation before the test set?</summary><p>Cross-validation compares the models on the training data only, so the test set stays untouched. LightGBM had the lowest cross-validation error (37.05 EUR). XGBoost scored 0.5 EUR lower on the test set, but that is within the noise (the intervals are about ±3 EUR wide), and picking the test winner afterwards would make the reported error look better than it is.</p></details>
@@ -187,7 +189,7 @@
         <li><b>36.2</b><span>Baseline: neighbourhood median</span></li>
       </ul>
       <p>LightGBM: 33.2 EUR (95% CI 30.0–36.8). Baseline: 36.2 EUR (95% CI 32.8–40.1). The difference is 3.0 EUR (8.4%), paired Wilcoxon p = 0.008. R² is about 0.13.</p>
-      <p>The six models are statistically tied: their cross-validation intervals overlap. XGBoost has the lowest test error (32.7 EUR), but LightGBM was chosen by cross-validation before the test set was used.</p>
+      <p>The six models are not clearly different: their cross-validation intervals overlap (a rough check, not a formal test of equality). XGBoost has the lowest test error (32.7 EUR), but LightGBM was chosen by cross-validation before the test set was used.</p>
       <div class="qa-group">
         <h3 class="qa-label">Questions on this section</h3>
         <details class="qa"><summary>The gain is only 3 EUR. Is it worth it?</summary><p>The gain is modest. <strong>The model gives a market reference and a typical range; it does not give accuracy to the euro.</strong> The ROI figure is only an illustration (10 EUR of mispricing on about 180 nights is about 1,800 EUR a year); I did not measure how wrong first-time hosts' own guesses are.</p></details>
@@ -195,7 +197,7 @@
         <details class="qa"><summary>Why is R2 only 0.13?</summary><p>Much of the price depends on things the tool cannot see: photos, finishes, the exact street and the host's service. The signal in the data is weak (all correlations with price are below 0.25), so I judge the model against a baseline, not against a perfect score.</p></details>
         <details class="qa"><summary>What does the price range mean?</summary><p>It is the 10th to 90th percentile of out-of-fold errors on the training data: -53 to +65 EUR. <strong>It aims at 8 in 10 listings and covered 85% of the test listings (95% interval 80 to 89%).</strong> The width is the same for every listing, so it cannot adapt to the price. It is a reasonable region, not an exact price.</p></details>
         <details class="qa"><summary>Where does the model do worse?</summary><p>It overestimates cheap listings and underestimates expensive ones (Spearman 0.85 between the error and the actual price), a typical effect when the signal is weak. The error is larger for the top third of predicted prices (37.3 against 31.2 EUR). Range coverage is also lower there (80% against 89%), but the 95% intervals overlap (70 to 87% and 80 to 94%), so that difference is not established. By group, studios are over-predicted by about 11 EUR on average.</p></details>
-        <details class="qa"><summary>Does the result hold if you change the selection?</summary><p><strong>The conclusion holds, but the best model changes.</strong> With a stricter filter (rating 4.5 or higher, 1,032 listings) every model still beats the baseline on cross-validation (39.9 EUR), but the best model becomes the random forest (35.9 EUR), another sign that the models are tied. On that table's test set, KNN is level with the baseline (36.4 against 36.3 EUR).</p></details>
+        <details class="qa"><summary>Does the result hold if you change the selection?</summary><p><strong>The conclusion holds, but the best model changes.</strong> With a stricter filter (rating 4.5 or higher, 1,032 listings) every model still beats the baseline on cross-validation (39.9 EUR), but the best model becomes the random forest (35.9 EUR), another sign that the models are not clearly different. On that table's test set, KNN is level with the baseline (36.4 against 36.3 EUR).</p></details>
         <details class="qa"><summary>Does the model work in a neighbourhood it has not seen?</summary><p><strong>Partly.</strong> I held out one neighbourhood at a time and predicted it with a model trained on the others. The error rose by about 2.4 EUR compared with a random split (39.2 against 36.7 EUR), so part of the model's skill is specific to the neighbourhoods it has seen. It still beat a baseline that ignores location, by 1.1 EUR (95% interval 0.2 to 2.3 EUR, resampling neighbourhoods), and Ridge did about as well as LightGBM there. All six neighbourhoods are in the city centre, so this says nothing about outer districts or other cities.</p></details>
         <details class="qa"><summary>Does the model hold up over time?</summary><p><strong>Not across snapshots.</strong> I tested it on an earlier snapshot (June 2026). The price level moved by about 30 EUR in three months, so a model fitted on one snapshot was off by roughly that much on the other: the error was 42 to 50 EUR, against 32 to 37 EUR inside a snapshot. It kept some ranking skill, but had no consistent advantage over the neighbourhood median across time, and the typical range covered 57 to 73% instead of 80%. The data has to be refreshed for each snapshot or season. Only one earlier snapshot was usable (the December 2025 file has no prices), so a year-on-year comparison has not been done.</p></details>
       </div>
@@ -212,7 +214,7 @@
         <div class="bar "><span class="bar-label">Area rating</span><span class="bar-track"><span class="bar-fill" style="width:18.8%"></span><span class="bar-val">1.0</span></span></div>
         <div class="bar "><span class="bar-label">Bedrooms</span><span class="bar-track"><span class="bar-fill" style="width:12.6%"></span><span class="bar-val">0.7</span></span></div>
       </div>
-      <p class="note">These are associations, not causes. A dishwasher or an elevator probably signals a better building.</p>
+      <p class="note">These are associations, not causes. A dishwasher or an elevator probably signals a better building. Amenities that go together can share importance, so read the ranking as indicative.</p>
       <div class="qa-group">
         <h3 class="qa-label">Questions on this section</h3>
         <details class="qa"><summary>How were the drivers analysed, and how was the conclusion reached?</summary><p>With permutation importance on the test set, using the final model: each feature is shuffled in turn (30 repeats) and the increase in mean absolute error is recorded. A larger increase means the model relies on that feature more. Shuffling the dishwasher feature raised the error by 2.8 EUR and the elevator by 2.0 EUR. This shows what the model uses, not what causes the price: both probably stand in for building quality, so the conclusion is an association. The spread across repeats is noticeable (for example ±0.7 EUR for the dishwasher), and a SHAP plot in the notebook shows the direction of the effects.</p></details>
@@ -277,6 +279,7 @@
         <li class="dl"><div><h4>Report</h4><p>Summary of the project (.md)</p></div><div class="dl-links"><a href="downloads/report-en.md">EN</a><a href="downloads/report-es.md">ES</a><a href="downloads/report-de.md">DE</a></div></li>
         <li class="dl"><div><h4>Questions and answers</h4><p>Short answers to likely questions (.md)</p></div><div class="dl-links"><a href="downloads/qa-en.md">EN</a><a href="downloads/qa-es.md">ES</a><a href="downloads/qa-de.md">DE</a></div></li>
         <li class="dl"><div><h4>Model card</h4><p>What the model does, its use and its limits (.md)</p></div><div class="dl-links"><a href="downloads/MODEL_CARD.md">EN</a></div></li>
+        <li class="dl"><div><h4>Review against the ML Test Score</h4><p>Self-assessment with the evidence for each of the 28 tests (.md, English)</p></div><div class="dl-links"><a href="downloads/ml-test-score.md">EN</a></div></li>
         <li class="dl"><div><h4>README</h4><p>How to run the project (.md)</p></div><div class="dl-links"><a href="downloads/README.md">EN</a><a href="downloads/README-es.md">ES</a><a href="downloads/README-de.md">DE</a></div></li>
         <li class="dl"><div><h4>Source code</h4><p>Repository on GitHub</p></div><div class="dl-links"><a href="https://github.com/mpartovifar/fairnight" rel="noopener" target="_blank">GitHub</a></div></li>
       </ul>

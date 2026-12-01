@@ -49,7 +49,7 @@ def render(subjects: list) -> str:
 
 
 def main() -> None:
-    log = subprocess.run(["git", "log", "--format=%s"], check=True, capture_output=True, text=True)
+    log = subprocess.run(["git", "log", "--format=%s"], check=True, capture_output=True, encoding="utf-8")
     OUT_PATH.write_text(render(log.stdout.splitlines()), encoding="utf-8")
     print(f"wrote {OUT_PATH} from {len(log.stdout.splitlines())} commits")
 

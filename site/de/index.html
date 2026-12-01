@@ -7,6 +7,8 @@
   <title>Madrid Nachtpreis-Modell</title>
   <meta name="description" content="Ein Machine-Learning-Projekt, das einen Preis pro Nacht und eine typische Spanne für eine kleine Wohnung im Zentrum von Madrid vorschlägt.">
   <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dejG0CpnvEAarxj8rkfaFit0qkHSYlYliJ1fqDEo0QU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Madrid Nachtpreis-Modell">
   <meta property="og:description" content="Ein Machine-Learning-Projekt, das einen Preis pro Nacht und eine typische Spanne für eine kleine Wohnung im Zentrum von Madrid vorschlägt.">
@@ -66,7 +68,7 @@
           <div><dt>Daten</dt><dd>1.209 öffentliche Inserate von Inside Airbnb für das Zentrum von Madrid: 967 zum Trainieren, 242 für den Test zurückgehalten.</dd></div>
           <div><dt>Was das Modell tut</dt><dd>Schlägt einen Preis pro Nacht und eine typische 80-%-Spanne aus 19 Merkmalen der Wohnung vor.</dd></div>
           <div><dt>Referenz</dt><dd>Der Median des Viertels.</dd></div>
-          <div><dt>Ergebnis</dt><dd>Testfehler 33,2 EUR pro Nacht gegenüber 36,2 EUR bei der Referenz: 3,0 EUR (8,4 %) niedriger, gepaarter Wilcoxon p = 0,008. R² liegt bei etwa 0,13. Sechs Modelle wurden verglichen und sind statistisch gleichauf.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Testfehler 33,2 EUR pro Nacht gegenüber 36,2 EUR bei der Referenz: 3,0 EUR (8,4 %) niedriger, gepaarter Wilcoxon p = 0,008. R² liegt bei etwa 0,13. Sechs Modelle wurden verglichen und unterscheiden sich nicht klar.</dd></div>
           <div><dt>Grenzen</dt><dd>Nur Zentrum von Madrid, eine Momentaufnahme vom September 2026, angezeigte Preise. Die Ausgabe ist ein sinnvoller Bereich, kein genauer Preis.</dd></div>
         </dl>
       </div>
@@ -141,7 +143,7 @@
         <div class="decision"><span>Preis</span><h4>Angebote bis 14 Nächte</h4><p>Längere Aufenthalte haben Rabatte und bleiben draußen.</p></div>
         <div class="decision"><span>Merkmale</span><h4>Keine Bewertungen, keine Koordinaten</h4><p>Neue haben sie nicht; das vermeidet auch Datenlecks.</p></div>
         <div class="decision"><span>Kennzahl</span><h4>MAE in EUR, gegen eine Referenz</h4><p>Pro Nacht lesbar; Vergleich mit dem Median des Viertels.</p></div>
-        <div class="decision"><span>Test</span><h4>Test nur einmal genutzt</h4><p>LightGBM wurde per Kreuzvalidierung gewählt; die sechs Modelle sind gleichauf.</p></div>
+        <div class="decision"><span>Test</span><h4>Test nur einmal genutzt</h4><p>LightGBM wurde per Kreuzvalidierung gewählt; die sechs Modelle unterscheiden sich nicht klar.</p></div>
         <div class="decision"><span>Deutung</span><h4>Zusammenhänge, keine Ursachen</h4><p>Kein Preis außerhalb des Gebiets; keine personenbezogenen Daten.</p></div>
       </div>
     </section>
@@ -159,7 +161,7 @@
       <p>KMeans diente als unüberwachter Teil (k = 2, Silhouette 0,19): die Segmente sind schwach. Die Kennzahl ist der mittlere absolute Fehler (MAE) in Euro pro Nacht.</p>
       <div class="qa-group">
         <h3 class="qa-label">Fragen zu diesem Abschnitt</h3>
-        <details class="qa"><summary>Warum wurden sechs Modelle verwendet?</summary><p>Sie decken verschiedene Familien ab, um zu prüfen, ob das Ergebnis vom Modelltyp abhängt: linear (Ridge), abstandsbasiert (KNN), Wälder (Random Forest) und Boosting (Gradient Boosting, XGBoost, LightGBM). Sie sind statistisch gleichauf, was nahelegt, dass das Signal in den Daten und nicht die Modellwahl die Genauigkeit begrenzt.</p></details>
+        <details class="qa"><summary>Warum wurden sechs Modelle verwendet?</summary><p>Sie decken verschiedene Familien ab, um zu prüfen, ob das Ergebnis vom Modelltyp abhängt: linear (Ridge), abstandsbasiert (KNN), Wälder (Random Forest) und Boosting (Gradient Boosting, XGBoost, LightGBM). Sie unterscheiden sich nicht klar, was nahelegt, dass das Signal in den Daten und nicht die Modellwahl die Genauigkeit begrenzt.</p></details>
         <details class="qa"><summary>Warum Regression, und warum MAE?</summary><p>Das Ziel ist ein Preis in Euro, also Regression. <strong>Der MAE ist in Euro pro Nacht, das versteht jeder Gastgebende direkt.</strong> RMSE und R2 sind ergänzende Kennzahlen.</p></details>
         <details class="qa"><summary>Haben Sie auf Datenlecks geprüft?</summary><p>Ja. <strong>Bewertungen, Gastgeber-Historie und die Spalten des Preisangebots sind ausgeschlossen.</strong> Imputation, Skalierung und Kodierung laufen in jedem Fold der Kreuzvalidierung, und der Test wurde nur einmal am Ende genutzt.</p></details>
         <details class="qa"><summary>Warum wurde LightGBM per Kreuzvalidierung gewählt, bevor der Test genutzt wurde?</summary><p>Die Kreuzvalidierung vergleicht die Modelle nur auf den Trainingsdaten, der Test bleibt unberührt. LightGBM hatte den niedrigsten Kreuzvalidierungsfehler (37,05 EUR). XGBoost lag im Test 0,5 EUR niedriger, aber das liegt im Rauschen (die Intervalle sind etwa ±3 EUR breit), und den Testsieger nachträglich zu wählen, ließe den berichteten Fehler besser aussehen, als er ist.</p></details>
@@ -187,7 +189,7 @@
         <li><b>36,2</b><span>Referenz: Median des Viertels</span></li>
       </ul>
       <p>LightGBM: 33,2 EUR (95-%-KI 30,0–36,8). Referenz: 36,2 EUR (95-%-KI 32,8–40,1). Der Unterschied beträgt 3,0 EUR (8,4 %), gepaarter Wilcoxon p = 0,008. R² liegt bei etwa 0,13.</p>
-      <p>Die sechs Modelle sind statistisch gleichauf: ihre Kreuzvalidierungsintervalle überlappen sich. XGBoost hat den niedrigsten Testfehler (32,7 EUR), aber LightGBM wurde per Kreuzvalidierung gewählt, bevor der Test genutzt wurde.</p>
+      <p>Die sechs Modelle unterscheiden sich nicht klar: ihre Kreuzvalidierungsintervalle überlappen sich (eine grobe Prüfung, kein formaler Gleichheitstest). XGBoost hat den niedrigsten Testfehler (32,7 EUR), aber LightGBM wurde per Kreuzvalidierung gewählt, bevor der Test genutzt wurde.</p>
       <div class="qa-group">
         <h3 class="qa-label">Fragen zu diesem Abschnitt</h3>
         <details class="qa"><summary>Der Gewinn beträgt nur 3 EUR. Lohnt sich das?</summary><p>Der Gewinn ist bescheiden. <strong>Das Modell liefert eine Marktreferenz und eine typische Spanne; es liefert keine Genauigkeit auf den Euro.</strong> Die Renditezahl ist nur eine Veranschaulichung (10 EUR Fehlpreis bei etwa 180 Nächten sind rund 1.800 EUR pro Jahr); ich habe nicht gemessen, wie weit neue Gastgebende mit eigenen Schätzungen danebenliegen.</p></details>
@@ -195,7 +197,7 @@
         <details class="qa"><summary>Warum ist R2 nur 0,13?</summary><p>Ein großer Teil des Preises hängt von Dingen ab, die das Werkzeug nicht sieht: Fotos, Ausstattungsqualität, die genaue Straße und der Service der Gastgebenden. Das Signal in den Daten ist schwach (alle Korrelationen mit dem Preis liegen unter 0,25), deshalb messe ich das Modell an einer Referenz und nicht an einem perfekten Wert.</p></details>
         <details class="qa"><summary>Was bedeutet die Preisspanne?</summary><p>Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. <strong>Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %).</strong> Die Breite ist für jedes Inserat gleich, sie passt sich also nicht dem Preis an. Sie ist ein sinnvoller Bereich, kein genauer Preis.</p></details>
         <details class="qa"><summary>Wo ist das Modell schwächer?</summary><p>Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Der Fehler ist im obersten Drittel der vorhergesagten Preise größer (37,3 gegenüber 31,2 EUR). Die Abdeckung der Spanne ist dort ebenfalls niedriger (80 % gegenüber 89 %), aber die 95-%-Intervalle überlappen sich (70 bis 87 % und 80 bis 94 %), dieser Unterschied ist also nicht gesichert. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.</p></details>
-        <details class="qa"><summary>Hält das Ergebnis, wenn Sie die Auswahl ändern?</summary><p><strong>Die Schlussfolgerung hält, aber das beste Modell wechselt.</strong> Mit einem strengeren Filter (Bewertung ab 4,5, 1.032 Inserate) schlägt weiterhin jedes Modell die Referenz in der Kreuzvalidierung (39,9 EUR), aber das beste Modell ist nun der Random Forest (35,9 EUR), ein weiteres Zeichen, dass die Modelle gleichauf sind. Im Test dieser Tabelle liegt KNN gleichauf mit der Referenz (36,4 gegenüber 36,3 EUR).</p></details>
+        <details class="qa"><summary>Hält das Ergebnis, wenn Sie die Auswahl ändern?</summary><p><strong>Die Schlussfolgerung hält, aber das beste Modell wechselt.</strong> Mit einem strengeren Filter (Bewertung ab 4,5, 1.032 Inserate) schlägt weiterhin jedes Modell die Referenz in der Kreuzvalidierung (39,9 EUR), aber das beste Modell ist nun der Random Forest (35,9 EUR), ein weiteres Zeichen, dass sich die Modelle nicht klar unterscheiden. Im Test dieser Tabelle liegt KNN gleichauf mit der Referenz (36,4 gegenüber 36,3 EUR).</p></details>
         <details class="qa"><summary>Funktioniert das Modell in einem Viertel, das es nicht gesehen hat?</summary><p><strong>Teilweise.</strong> Ich habe jeweils ein Viertel zurückgehalten und es mit einem Modell vorhergesagt, das auf den übrigen trainiert wurde. Der Fehler stieg um etwa 2,4 EUR gegenüber einer zufälligen Aufteilung (39,2 gegenüber 36,7 EUR), ein Teil der Leistung des Modells ist also auf die gesehenen Viertel zugeschnitten. Es schlug dennoch eine Referenz ohne Lage um 1,1 EUR (95-%-Intervall 0,2 bis 2,3 EUR, Viertel neu gezogen), und Ridge war dort etwa so gut wie LightGBM. Alle sechs Viertel liegen im Zentrum, das sagt also nichts über äußere Bezirke oder andere Städte.</p></details>
         <details class="qa"><summary>Hält das Modell über die Zeit?</summary><p><strong>Nicht über Datenstände hinweg.</strong> Ich habe es mit einem früheren Datenstand (Juni 2026) getestet. Das Preisniveau verschob sich in drei Monaten um etwa 30 EUR, ein auf einem Datenstand angepasstes Modell lag also auf dem anderen ungefähr um so viel daneben: Der Fehler betrug 42 bis 50 EUR, gegenüber 32 bis 37 EUR innerhalb eines Datenstands. Es behielt etwas Ranking-Fähigkeit, hatte aber über die Zeit keinen durchgehenden Vorteil gegenüber dem Median des Viertels, und die typische Spanne deckte 57 bis 73 % statt 80 % ab. Die Daten müssen für jeden Datenstand oder jede Saison aktualisiert werden. Nur ein früherer Datenstand war nutzbar (die Datei von Dezember 2025 hat keine Preise), ein Vergleich von Jahr zu Jahr wurde also nicht gemacht.</p></details>
       </div>
@@ -212,7 +214,7 @@
         <div class="bar "><span class="bar-label">Gebietsbewertung</span><span class="bar-track"><span class="bar-fill" style="width:18.8%"></span><span class="bar-val">1,0</span></span></div>
         <div class="bar "><span class="bar-label">Schlafzimmer</span><span class="bar-track"><span class="bar-fill" style="width:12.6%"></span><span class="bar-val">0,7</span></span></div>
       </div>
-      <p class="note">Das sind Zusammenhänge, keine Ursachen. Geschirrspüler oder Aufzug deuten vermutlich auf ein besseres Gebäude hin.</p>
+      <p class="note">Das sind Zusammenhänge, keine Ursachen. Geschirrspüler oder Aufzug deuten vermutlich auf ein besseres Gebäude hin. Ausstattungsmerkmale, die zusammen auftreten, können sich die Wichtigkeit teilen; die Rangfolge ist daher nur ein Anhaltspunkt.</p>
       <div class="qa-group">
         <h3 class="qa-label">Fragen zu diesem Abschnitt</h3>
         <details class="qa"><summary>Wie wurden die Einflüsse analysiert, und wie kam die Schlussfolgerung zustande?</summary><p>Mit Permutationswichtigkeit im Test, mit dem Endmodell: Jedes Merkmal wird nacheinander durchmischt (30 Wiederholungen) und der Anstieg des mittleren absoluten Fehlers festgehalten. Ein größerer Anstieg bedeutet, dass das Modell stärker auf dieses Merkmal setzt. Das Durchmischen des Geschirrspülers erhöhte den Fehler um 2,8 EUR, das des Aufzugs um 2,0 EUR. Das zeigt, was das Modell nutzt, nicht was den Preis verursacht: beide stehen vermutlich für die Gebäudequalität, die Schlussfolgerung ist also ein Zusammenhang. Die Streuung über die Wiederholungen ist spürbar (etwa ±0,7 EUR beim Geschirrspüler), und ein SHAP-Diagramm im Notebook zeigt die Richtung der Effekte.</p></details>
@@ -277,6 +279,7 @@
         <li class="dl"><div><h4>Bericht</h4><p>Zusammenfassung des Projekts (.md)</p></div><div class="dl-links"><a href="../downloads/report-en.md">EN</a><a href="../downloads/report-es.md">ES</a><a href="../downloads/report-de.md">DE</a></div></li>
         <li class="dl"><div><h4>Fragen und Antworten</h4><p>Kurze Antworten auf mögliche Fragen (.md)</p></div><div class="dl-links"><a href="../downloads/qa-en.md">EN</a><a href="../downloads/qa-es.md">ES</a><a href="../downloads/qa-de.md">DE</a></div></li>
         <li class="dl"><div><h4>Modellkarte</h4><p>Was das Modell tut, Einsatz und Grenzen (.md)</p></div><div class="dl-links"><a href="../downloads/MODEL_CARD.md">EN</a></div></li>
+        <li class="dl"><div><h4>Prüfung nach dem ML Test Score</h4><p>Selbstbewertung mit den Belegen für alle 28 Tests (.md, auf Englisch)</p></div><div class="dl-links"><a href="../downloads/ml-test-score.md">EN</a></div></li>
         <li class="dl"><div><h4>README</h4><p>So lässt sich das Projekt ausführen (.md)</p></div><div class="dl-links"><a href="../downloads/README.md">EN</a><a href="../downloads/README-es.md">ES</a><a href="../downloads/README-de.md">DE</a></div></li>
         <li class="dl"><div><h4>Quellcode</h4><p>Repository auf GitHub</p></div><div class="dl-links"><a href="https://github.com/mpartovifar/fairnight" rel="noopener" target="_blank">GitHub</a></div></li>
       </ul>

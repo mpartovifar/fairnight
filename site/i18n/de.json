@@ -59,7 +59,7 @@
   "results_big_label": "Fehler LightGBM, EUR pro Nacht",
   "results_base_label": "Referenz: Median des Viertels",
   "results_p1": "LightGBM: 33,2 EUR (95-%-KI 30,0–36,8). Referenz: 36,2 EUR (95-%-KI 32,8–40,1). Der Unterschied beträgt 3,0 EUR (8,4 %), gepaarter Wilcoxon p = 0,008. R² liegt bei etwa 0,13.",
-  "results_p2": "Die sechs Modelle sind statistisch gleichauf: ihre Kreuzvalidierungsintervalle überlappen sich. XGBoost hat den niedrigsten Testfehler (32,7 EUR), aber LightGBM wurde per Kreuzvalidierung gewählt, bevor der Test genutzt wurde.",
+  "results_p2": "Die sechs Modelle unterscheiden sich nicht klar: ihre Kreuzvalidierungsintervalle überlappen sich (eine grobe Prüfung, kein formaler Gleichheitstest). XGBoost hat den niedrigsten Testfehler (32,7 EUR), aber LightGBM wurde per Kreuzvalidierung gewählt, bevor der Test genutzt wurde.",
 
   "drivers_intro": "Permutationswichtigkeit im Test: um wie viel der Fehler (in EUR) wächst, wenn ein Merkmal durchmischt wird.",
   "feat_dishwasher": "Geschirrspüler",
@@ -67,7 +67,7 @@
   "feat_min_nights": "Mindestaufenthalt",
   "feat_area_rating": "Gebietsbewertung",
   "feat_bedrooms": "Schlafzimmer",
-  "drivers_note": "Das sind Zusammenhänge, keine Ursachen. Geschirrspüler oder Aufzug deuten vermutlich auf ein besseres Gebäude hin.",
+  "drivers_note": "Das sind Zusammenhänge, keine Ursachen. Geschirrspüler oder Aufzug deuten vermutlich auf ein besseres Gebäude hin. Ausstattungsmerkmale, die zusammen auftreten, können sich die Wichtigkeit teilen; die Rangfolge ist daher nur ein Anhaltspunkt.",
 
   "demo_p1": "Eine Streamlit-App auf Deutsch, Englisch und Spanisch. Außerhalb der sechs abgedeckten Viertel gibt sie keinen Preis aus.",
   "demo_row1": "Studio in Embajadores, WLAN, Küche",
@@ -112,7 +112,7 @@
   "glance_base_t": "Referenz",
   "glance_base_v": "Der Median des Viertels.",
   "glance_res_t": "Ergebnis",
-  "glance_res_v": "Testfehler 33,2 EUR pro Nacht gegenüber 36,2 EUR bei der Referenz: 3,0 EUR (8,4 %) niedriger, gepaarter Wilcoxon p = 0,008. R² liegt bei etwa 0,13. Sechs Modelle wurden verglichen und sind statistisch gleichauf.",
+  "glance_res_v": "Testfehler 33,2 EUR pro Nacht gegenüber 36,2 EUR bei der Referenz: 3,0 EUR (8,4 %) niedriger, gepaarter Wilcoxon p = 0,008. R² liegt bei etwa 0,13. Sechs Modelle wurden verglichen und unterscheiden sich nicht klar.",
   "glance_lim_t": "Grenzen",
   "glance_lim_v": "Nur Zentrum von Madrid, eine Momentaufnahme vom September 2026, angezeigte Preise. Die Ausgabe ist ein sinnvoller Bereich, kein genauer Preis.",
 
@@ -132,7 +132,7 @@
   "dec4_d": "Pro Nacht lesbar; Vergleich mit dem Median des Viertels.",
   "dec5_l": "Test",
   "dec5_t": "Test nur einmal genutzt",
-  "dec5_d": "LightGBM wurde per Kreuzvalidierung gewählt; die sechs Modelle sind gleichauf.",
+  "dec5_d": "LightGBM wurde per Kreuzvalidierung gewählt; die sechs Modelle unterscheiden sich nicht klar.",
   "dec6_l": "Deutung",
   "dec6_t": "Zusammenhänge, keine Ursachen",
   "dec6_d": "Kein Preis außerhalb des Gebiets; keine personenbezogenen Daten.",
@@ -151,7 +151,7 @@
   "data_q2_a": "Neue Gastgebende haben weder Bewertungen noch Historie, ein Modell, das sich darauf stützt, wäre für sie nicht nutzbar. Bewertungen wählen nur aus, welche Inserate behalten werden; sie sind nie Merkmale. Die Demo fragt nach dem Viertel, nicht nach der genauen Adresse, und das Ersetzen exakter Koordinaten, Distanzen und Dichte durch die Lage auf Viertelebene erhöhte den Kreuzvalidierungsfehler des Random Forest nur um etwa 0,3 EUR (36,07 auf 36,38; Rauschen etwa 2,2 EUR). Fotos werden ebenfalls nicht genutzt: Sie wurden nicht abgerufen, weil sie den Gastgebenden gehören und die Bedingungen der Plattform keinen automatisierten Zugriff erlauben.",
 
   "method_q1_q": "Warum wurden sechs Modelle verwendet?",
-  "method_q1_a": "Sie decken verschiedene Familien ab, um zu prüfen, ob das Ergebnis vom Modelltyp abhängt: linear (Ridge), abstandsbasiert (KNN), Wälder (Random Forest) und Boosting (Gradient Boosting, XGBoost, LightGBM). Sie sind statistisch gleichauf, was nahelegt, dass das Signal in den Daten und nicht die Modellwahl die Genauigkeit begrenzt.",
+  "method_q1_a": "Sie decken verschiedene Familien ab, um zu prüfen, ob das Ergebnis vom Modelltyp abhängt: linear (Ridge), abstandsbasiert (KNN), Wälder (Random Forest) und Boosting (Gradient Boosting, XGBoost, LightGBM). Sie unterscheiden sich nicht klar, was nahelegt, dass das Signal in den Daten und nicht die Modellwahl die Genauigkeit begrenzt.",
   "method_q2_q": "Warum wurde LightGBM per Kreuzvalidierung gewählt, bevor der Test genutzt wurde?",
   "method_q2_a": "Die Kreuzvalidierung vergleicht die Modelle nur auf den Trainingsdaten, der Test bleibt unberührt. LightGBM hatte den niedrigsten Kreuzvalidierungsfehler (37,05 EUR). XGBoost lag im Test 0,5 EUR niedriger, aber das liegt im Rauschen (die Intervalle sind etwa ±3 EUR breit), und den Testsieger nachträglich zu wählen, ließe den berichteten Fehler besser aussehen, als er ist.",
 
@@ -204,6 +204,9 @@
 
   "limit7": "Über die Zeit: Das Preisniveau verschob sich zwischen den Datenständen von Juni und September 2026 um etwa 30 EUR, der Fehler lag zwischen den Datenständen bei 42 bis 50 EUR gegenüber 32 bis 37 EUR innerhalb eines Datenstands, und die typische Spanne deckte 57 bis 73 % statt 80 % ab.",
   "data_file6": "Früherer Datenstand (nur Inserate): Zeitprüfung, nicht zum Trainieren genutzt",
+
+  "dl_review": "Prüfung nach dem ML Test Score",
+  "dl_review_d": "Selbstbewertung mit den Belegen für alle 28 Tests (.md, auf Englisch)",
 
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }

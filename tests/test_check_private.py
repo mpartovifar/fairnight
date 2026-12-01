@@ -14,3 +14,8 @@ def test_clean_text_has_no_findings():
 def test_private_folders_are_flagged_but_placeholders_are_not():
     tracked = ["README.md", "data/raw/.gitkeep", "data/raw/listings.csv.gz", "data/processed/table.csv", "src/x.py"]
     assert cp.tracked_private_files(tracked) == ["data/raw/listings.csv.gz", "data/processed/table.csv"]
+
+
+def test_local_reference_books_must_never_be_tracked():
+    tracked = ["README.md", "academic/rules_of_ml.pdf", "docs/qa-en.md"]
+    assert cp.tracked_private_files(tracked) == ["academic/rules_of_ml.pdf"]

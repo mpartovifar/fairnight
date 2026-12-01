@@ -59,7 +59,7 @@
   "results_big_label": "LightGBM error, EUR per night",
   "results_base_label": "Baseline: neighbourhood median",
   "results_p1": "LightGBM: 33.2 EUR (95% CI 30.0–36.8). Baseline: 36.2 EUR (95% CI 32.8–40.1). The difference is 3.0 EUR (8.4%), paired Wilcoxon p = 0.008. R² is about 0.13.",
-  "results_p2": "The six models are statistically tied: their cross-validation intervals overlap. XGBoost has the lowest test error (32.7 EUR), but LightGBM was chosen by cross-validation before the test set was used.",
+  "results_p2": "The six models are not clearly different: their cross-validation intervals overlap (a rough check, not a formal test of equality). XGBoost has the lowest test error (32.7 EUR), but LightGBM was chosen by cross-validation before the test set was used.",
 
   "drivers_intro": "Permutation importance on the test set: how much the error grows (in EUR) when one feature is shuffled.",
   "feat_dishwasher": "Dishwasher",
@@ -67,7 +67,7 @@
   "feat_min_nights": "Minimum nights",
   "feat_area_rating": "Area rating",
   "feat_bedrooms": "Bedrooms",
-  "drivers_note": "These are associations, not causes. A dishwasher or an elevator probably signals a better building.",
+  "drivers_note": "These are associations, not causes. A dishwasher or an elevator probably signals a better building. Amenities that go together can share importance, so read the ranking as indicative.",
 
   "demo_p1": "A Streamlit app in English, Spanish and German. It gives no price outside the six covered neighbourhoods.",
   "demo_row1": "Studio in Embajadores, Wi-Fi, kitchen",
@@ -112,7 +112,7 @@
   "glance_base_t": "Baseline",
   "glance_base_v": "The median price of the neighbourhood.",
   "glance_res_t": "Result",
-  "glance_res_v": "Test error 33.2 EUR per night against 36.2 EUR for the baseline: 3.0 EUR (8.4%) lower, paired Wilcoxon p = 0.008. R² is about 0.13. Six models were compared and they are statistically tied.",
+  "glance_res_v": "Test error 33.2 EUR per night against 36.2 EUR for the baseline: 3.0 EUR (8.4%) lower, paired Wilcoxon p = 0.008. R² is about 0.13. Six models were compared and they are not clearly different.",
   "glance_lim_t": "Limits",
   "glance_lim_v": "Central Madrid only, one snapshot from September 2026, quoted prices. The output is a reasonable region, not an exact price.",
 
@@ -132,7 +132,7 @@
   "dec4_d": "Readable per night; judged against the neighbourhood median.",
   "dec5_l": "Testing",
   "dec5_t": "Test set used once",
-  "dec5_d": "LightGBM was chosen by cross-validation; the six models are tied.",
+  "dec5_d": "LightGBM was chosen by cross-validation; the six models are not clearly different.",
   "dec6_l": "Reading",
   "dec6_t": "Associations, not causes",
   "dec6_d": "No price outside the covered area; no personal data.",
@@ -151,7 +151,7 @@
   "data_q2_a": "A new host has no reviews or host history, so a model that relied on them could not be used by that person. Reviews only select which listings are kept; they are never features. The demo asks for the neighbourhood, not the exact address, and replacing exact coordinates, distances and density with neighbourhood-level location raised the random forest's cross-validation error by only about 0.3 EUR (36.07 to 36.38; noise about 2.2 EUR). Photos are not used either: they were not fetched, because they belong to the hosts and the platform's terms do not allow automated access.",
 
   "method_q1_q": "Why were six models used?",
-  "method_q1_a": "They cover different families, to check whether the result depends on the type of model: linear (Ridge), distance-based (KNN), bagged trees (Random Forest) and boosting (Gradient Boosting, XGBoost, LightGBM). They ended up statistically tied, which suggests that the signal in the data, not the choice of model, limits the accuracy.",
+  "method_q1_a": "They cover different families, to check whether the result depends on the type of model: linear (Ridge), distance-based (KNN), bagged trees (Random Forest) and boosting (Gradient Boosting, XGBoost, LightGBM). They ended up not clearly different, which suggests that the signal in the data, not the choice of model, limits the accuracy.",
   "method_q2_q": "Why was LightGBM chosen by cross-validation before the test set?",
   "method_q2_a": "Cross-validation compares the models on the training data only, so the test set stays untouched. LightGBM had the lowest cross-validation error (37.05 EUR). XGBoost scored 0.5 EUR lower on the test set, but that is within the noise (the intervals are about ±3 EUR wide), and picking the test winner afterwards would make the reported error look better than it is.",
 
@@ -204,6 +204,9 @@
 
   "limit7": "Over time: the price level moved by about 30 EUR between the June and September 2026 snapshots, the error across snapshots was 42 to 50 EUR against 32 to 37 EUR inside one, and the typical range covered 57 to 73% instead of 80%.",
   "data_file6": "Earlier snapshot (listings only): time check, not used to train the model",
+
+  "dl_review": "Review against the ML Test Score",
+  "dl_review_d": "Self-assessment with the evidence for each of the 28 tests (.md, English)",
 
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }

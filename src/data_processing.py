@@ -210,6 +210,9 @@ def main(
     raw = pd.read_csv(raw_path, low_memory=False)
     segment = select_segment(raw, min_rating=min_rating)
     table = engineer_features(segment, neighbourhood_location_score(raw), load_metro(metro_path), raw)
+    from src.validation import assert_valid  # imported here: validation itself reads this module's constants
+
+    assert_valid(table)  # stop on a table that does not match the schema, before it is saved
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path, index=False)
     # reviews file next to the listings file, aggregates next to the main output

@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from src import artifacts
 from src import data_processing as dp
 from src import evaluation as ev
 from src import runinfo
@@ -19,7 +20,7 @@ from src import training as tr
 
 EXPECTED_FILES = [
     "final-model.pkl", "kmeans-clusters.pkl", "cv-results.csv", "prediction-range.json",
-    "app-metadata.json", "run-metadata.json", "test-results.csv", "test-by-group.csv",
+    "app-metadata.json", "run-metadata.json", "test-results.csv", "test-by-group.csv", artifacts.CHECKSUMS,
 ] + [f"trained-model-{n}.pkl" for n in range(7)]  # six models and the baseline
 
 
@@ -42,6 +43,9 @@ def test_the_whole_pipeline_runs_and_writes_every_output(raw_snapshot, fast_mode
     assert paths["train"].exists() and paths["test"].exists()
     for name in EXPECTED_FILES:
         assert (models / name).exists(), name
+
+    # every saved model matches the checksum list written at the end of training
+    assert len(artifacts.verify(models)) == 9  # six models, the baseline, the final model and the clusters
 
     # a working model beats the naive baseline on data whose price rule is known
     results = pd.read_csv(models / "test-results.csv").set_index("model")
