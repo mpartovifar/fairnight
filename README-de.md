@@ -74,6 +74,8 @@ Die Daten dürfen nicht erneut veröffentlicht werden, deshalb sind sie **nicht 
 | Bewertung 4,0 oder höher | 2.368 |
 | Innerhalb von 1,3 km um die Puerta del Sol (final) | 1.209 |
 
+Für die Zeitprüfung (`python -m src.temporal`, optional) laden Sie außerdem den früheren Datenstand herunter, [`listings.csv.gz` vom 2026-06-20](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20/data/listings.csv.gz), nach `data/raw/snapshots/2026-06-20/`. Ein Datenstand vom 2025-12-14 existiert, aber seine Preisspalte ist leer, er ist also nicht nutzbar.
+
 Die Koordinaten der Metrostationen stammen von OpenStreetMap-Mitwirkenden (ODbL), geladen über die Overpass-API:
 
 ```
@@ -110,6 +112,8 @@ Mit den Daten in `data/raw/` (siehe Daten), aus dem Stammverzeichnis des Reposit
 python -m src.data_processing   # data/raw -> data/processed
 python -m src.training          # trainiert die Modelle, schreibt data/train, data/test und models/
 python -m src.evaluation        # bewertet die Modelle mit data/test
+python -m src.spatial           # Prüfung mit jeweils einem zurückgehaltenen Viertel
+python -m src.temporal          # Prüfung mit eingefrorenem Modell und vorwärts in der Zeit (braucht den früheren Datenstand)
 streamlit run app-streamlit/app.py
 ```
 
@@ -122,14 +126,16 @@ pip install -r requirements-dev.txt
 make check          # ruff, bandit, Datenschutzprüfung und pytest mit Abdeckung
 ```
 
-Die Tests nutzen kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung, die Beispiele der Dokumentation und die App in allen drei Sprachen ab. Die Kommandozeilen-Einstiegspunkte und die vollständige Parametersuche sind nicht abgedeckt. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions.
+Die Tests nutzen kleine synthetische Daten (die echten Daten liegen nicht im Repository) und decken Datenverarbeitung, Referenzmodell, Trainingsfunktionen, Auswertung, die Beispiele der Dokumentation und die App in allen drei Sprachen ab. Ein Ende-zu-Ende-Test führt Datenverarbeitung, Training und Auswertung mit synthetischen Daten aus, mit einer Einstellung pro Modell statt des vollständigen Rasters, und prüft, dass ein zweiter Lauf dieselbe Aufteilung, dieselben Modelle und dieselbe Spanne liefert. Die vollständige Parametersuche und die Kommandozeilen-Aufrufe selbst laufen nicht in der CI. Dieselben Prüfungen laufen bei jedem Push in GitHub Actions.
+
+Jeder Trainingslauf schreibt `models/run-metadata.json`: Datenstand und Fingerabdruck (SHA-256), Code-Revision, Paketversionen, Aufteilung, Auswahlregel und, nach `python -m src.evaluation`, die Testkennzahlen. Die hier enthaltenen Modelle wurden trainiert, bevor dieses Protokoll existierte; die Datei entsteht also beim nächsten Training.
 
 ## Struktur des Repositorys
 
 ```
 data/            raw, processed, train, test (Inhalt steht in .gitignore)
 notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
-src/             data_processing.py, training.py, evaluation.py, baseline.py
+src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, Ergebnisse der Kreuzvalidierung und des Tests
 app-streamlit/   die Demo-App und ihre requirements.txt
 tests/           automatische Tests (pytest)
@@ -146,6 +152,10 @@ site/            einseitige Projektseite (python site/build.py erzeugt sie neu)
 - Günstige Inserate werden überschätzt, teure unterschätzt; das Modell ist für Premium-Wohnungen schwächer.
 - Bewertungen wählen die Trainingsinserate aus, sind aber nie Merkmale des Modells, weil Neue keine haben.
 - Es werden keine personenbezogenen Daten genutzt. Viertel wurden bewusst nicht danach bewertet, wer dort wohnt.
+- **Unbekannte Viertel (nur Zentrum):** Wird jeweils ein Viertel zurückgehalten, ist der Fehler etwa 2,4 EUR höher als bei einer zufälligen Aufteilung (39,2 gegenüber 36,7 EUR) und weiterhin 1,1 EUR niedriger als bei einer Referenz ohne Lage. Siehe die [Modellkarte](MODEL_CARD.md) (auf Englisch).
+- **Über die Zeit (ein früherer Datenstand, Juni 2026):** Das Preisniveau verschob sich in drei Monaten um etwa 30 EUR, der Fehler lag zwischen den Datenständen bei 42 bis 50 EUR gegenüber 32 bis 37 EUR innerhalb eines Datenstands, und das Modell hatte keinen durchgehenden Vorteil gegenüber dem Median des Viertels. Die typische Spanne deckte 57 bis 73 % statt 80 % ab. Für jeden Datenstand oder jede Saison sollte mit frischen Daten neu trainiert werden. Siehe die [Modellkarte](MODEL_CARD.md) (auf Englisch).
+- **Noch nicht getestet:** ein Vergleich von Jahr zu Jahr und das Gebiet außerhalb des Zentrums. Der Haupttest sind zufällige 20 % eines einzigen Datenstands.
+- Die Spanne der Demo ist für jedes Inserat gleich breit (etwa 118 EUR). Sie deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %) und 80 % im obersten Drittel der vorhergesagten Preise (70 bis 87 %), ein Unterschied, der statistisch nicht gesichert ist. Siehe die [Modellkarte](MODEL_CARD.md) (auf Englisch).
 
 Vorgesehene Nutzung, Verwendungen außerhalb des Umfangs und Ergebnisse nach Gruppen stehen in der [Modellkarte](MODEL_CARD.md) (auf Englisch).
 

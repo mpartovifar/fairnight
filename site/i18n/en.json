@@ -197,5 +197,13 @@
   "data_funnel_lead": "Most listings were removed by scope (size and location). The price, activity and rating filters removed far fewer.",
   "data_funnel_total": "Removed in total:",
 
+  "limit5": "Not tested yet: a year-on-year comparison and the area outside the centre.",
+  "next4": "Refresh the data for each snapshot or season; test year on year and outside the centre; a range that adapts to the price.",
+
+  "limit6": "On a neighbourhood held out of training the error is about 2.4 EUR higher than with a random split (39.2 against 36.7 EUR), and still 1.1 EUR below a baseline that ignores location.",
+
+  "limit7": "Over time: the price level moved by about 30 EUR between the June and September 2026 snapshots, the error across snapshots was 42 to 50 EUR against 32 to 37 EUR inside one, and the typical range covered 57 to 73% instead of 80%.",
+  "data_file6": "Earlier snapshot (listings only): time check, not used to train the model",
+
   "legal": "Data: Inside Airbnb (CC BY 4.0) and OpenStreetMap contributors (ODbL). Independent project, not affiliated with Airbnb. Code under the MIT licence, documents under CC BY 4.0."
 }

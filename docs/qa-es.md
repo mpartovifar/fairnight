@@ -72,10 +72,10 @@ La mejora es modesta. **El modelo da una referencia de mercado y un rango habitu
 Gran parte del precio depende de cosas que la herramienta no ve: fotos, acabados, la calle exacta y el servicio del anfitrión. La señal en los datos es débil (todas las correlaciones con el precio son menores de 0,25), así que juzgo el modelo frente a una referencia, no frente a una puntuación perfecta.
 
 **16. ¿Qué significa el rango de precio?**
-Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento: de -53 a +65 EUR. **Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test.** Es una zona razonable, no un precio exacto.
+Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento: de -53 a +65 EUR. **Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test (intervalo del 95 %: 80 a 89 %).** El ancho es el mismo para todos los anuncios, así que no se adapta al precio. Es una zona razonable, no un precio exacto.
 
 **17. ¿Dónde lo hace peor el modelo?**
-Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. La cobertura del rango baja del 89 % en los baratos al 80 % en los caros, así que es más débil para apartamentos premium. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.
+Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. El error es mayor en el tercio más alto de precios predichos (37,3 frente a 31,2 EUR). La cobertura del rango también es menor ahí (80 % frente a 89 %), pero los intervalos del 95 % se solapan (70 a 87 % y 80 a 94 %), así que esa diferencia no está establecida. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.
 
 **18. ¿Un lavavajillas y un ascensor suben el precio?**
 **No, es una asociación, no una causa.** Probablemente señalan un edificio mejor o reformado. Añadir uno no tiene por qué subir tu precio, y la demo lo avisa.
@@ -104,3 +104,11 @@ Ampliar a otras ciudades y distritos periféricos, actualizar los datos cada tri
 
 **25. ¿Cuál es la mayor limitación?**
 **Precisión modesta, con un conjunto de datos pequeño, de una sola captura, con precios cotizados y solo para el centro de Madrid.** Es una referencia para un anfitrión nuevo, no una garantía.
+
+## Sobre la generalización
+
+**26. ¿Funciona el modelo en un barrio que no ha visto?**
+**En parte.** Dejé fuera un barrio cada vez y lo predije con un modelo entrenado con los demás. El error subió unos 2,4 EUR respecto a una división aleatoria (39,2 frente a 36,7 EUR), así que parte de la capacidad del modelo es específica de los barrios que ha visto. Aun así superó a una referencia que ignora la ubicación en 1,1 EUR (intervalo del 95 %: 0,2 a 2,3 EUR, remuestreando barrios), y Ridge rindió casi igual que LightGBM. Los seis barrios están en el centro, así que esto no dice nada de los distritos periféricos ni de otras ciudades.
+
+**27. ¿Se mantiene el modelo a lo largo del tiempo?**
+**No entre capturas.** Lo probé con una captura anterior (junio de 2026). El nivel de precios se movió unos 30 EUR en tres meses, así que un modelo ajustado con una captura se equivocaba aproximadamente en esa cantidad en la otra: el error fue de 42 a 50 EUR, frente a 32 a 37 EUR dentro de una captura. Conservó algo de capacidad para ordenar, pero no tuvo una ventaja constante sobre la mediana del barrio a lo largo del tiempo, y el rango habitual cubrió del 57 al 73 % en lugar del 80 %. Hay que actualizar los datos para cada captura o temporada. Solo se pudo usar una captura anterior (el archivo de diciembre de 2025 no tiene precios), así que no se ha hecho una comparación año contra año.

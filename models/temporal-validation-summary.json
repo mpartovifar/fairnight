@@ -1,0 +1,22 @@
+{
+  "what": "frozen-model and forward-in-time checks against another Madrid snapshot; hyperparameters fixed, nothing tuned",
+  "current_snapshot": "2026-09-17",
+  "snapshots": [
+    {
+      "name": "2026-06-20",
+      "file_sha256": "18e0f5c631759b6588503b513f21af6045fd883467a39b2d9903bc97d36bd9a9",
+      "listings_after_filters": 1330
+    }
+  ],
+  "frozen_range_eur": [
+    -52.59329369287419,
+    65.10491232634885
+  ],
+  "model": "lightgbm",
+  "model_params": {
+    "model__learning_rate": 0.03,
+    "model__min_child_samples": 20,
+    "model__n_estimators": 200,
+    "model__num_leaves": 15
+  }
+}

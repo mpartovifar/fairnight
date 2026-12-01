@@ -52,3 +52,24 @@ def test_disaggregated_metrics_groups_add_up(table):
     assert overall["mae_eur"] == pytest.approx(np.abs(yt - model.predict(Xt)).mean())
     assert out["range_coverage"].between(0, 1).all()
     assert set(out[out["group_type"] == "predicted_price_tercile"]["group"]) == {"low", "mid", "high"}
+
+
+def test_wilson_interval_known_values_and_edge_cases():
+    lo, hi = ev.wilson_interval(80, 100)
+    assert lo == pytest.approx(0.7112, abs=1e-3) and hi == pytest.approx(0.8666, abs=1e-3)
+    assert 0 <= ev.wilson_interval(0, 10)[0] <= ev.wilson_interval(0, 10)[1] < 0.35  # stays inside 0-1
+    assert ev.wilson_interval(10, 10)[1] == pytest.approx(1.0)
+    assert np.isnan(ev.wilson_interval(0, 0)[0])
+    small, large = ev.wilson_interval(8, 10), ev.wilson_interval(80, 100)
+    assert (small[1] - small[0]) > (large[1] - large[0])  # fewer listings, wider interval
+
+
+def test_add_interval_columns_describe_the_uncertainty_of_the_coverage():
+    groups = pd.DataFrame({"group_type": ["all", "neighbourhood"], "group": ["all", "Tiny"],
+                           "n": [100, 5], "range_coverage": [0.85, 0.6]})
+    out = ev.add_interval_columns(groups, {"lower_residual": -50.0, "upper_residual": 60.0})
+    assert out["n_inside"].tolist() == [85, 3]
+    assert (out["coverage_ci_low"] < out["range_coverage"]).all()
+    assert (out["range_coverage"] < out["coverage_ci_high"]).all()
+    assert out["range_width_eur"].eq(110.0).all()  # the same width for every group
+    assert out["small_group"].tolist() == [False, True]  # fewer than 25 test listings

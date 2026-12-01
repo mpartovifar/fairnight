@@ -79,7 +79,7 @@ def haversine_km(lat, lon, lat0=SOL[0], lon0=SOL[1]):
 
 def load_metro(path: Path = METRO_PATH) -> np.ndarray:
     """Return an (n, 2) array of metro station (lat, lon) from the OSM download."""
-    elements = json.loads(Path(path).read_text())["elements"]
+    elements = json.loads(Path(path).read_text(encoding="utf-8"))["elements"]
     return np.array([[e["lat"], e["lon"]] for e in elements if "lat" in e])
 
 
@@ -201,10 +201,15 @@ def engineer_features(
     return out.reset_index(drop=True)
 
 
-def main(raw_path: Path = RAW_PATH, out_path: Path = OUT_PATH, min_rating: float = MIN_RATING) -> pd.DataFrame:
+def main(
+    raw_path: Path = RAW_PATH,
+    out_path: Path = OUT_PATH,
+    min_rating: float = MIN_RATING,
+    metro_path: Path = METRO_PATH,
+) -> pd.DataFrame:
     raw = pd.read_csv(raw_path, low_memory=False)
     segment = select_segment(raw, min_rating=min_rating)
-    table = engineer_features(segment, neighbourhood_location_score(raw), load_metro(), raw)
+    table = engineer_features(segment, neighbourhood_location_score(raw), load_metro(metro_path), raw)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path, index=False)
     # reviews file next to the listings file, aggregates next to the main output

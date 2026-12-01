@@ -74,6 +74,8 @@ Los datos no deben republicarse, por eso **no se guardan en este repositorio**. 
 | Valoración de 4,0 o más | 2.368 |
 | A menos de 1,3 km de la Puerta del Sol (final) | 1.209 |
 
+Para la comprobación temporal (`python -m src.temporal`, opcional) descarga también la captura anterior, [`listings.csv.gz` del 2026-06-20](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20/data/listings.csv.gz), en `data/raw/snapshots/2026-06-20/`. Existe una captura del 2025-12-14, pero su columna de precio está vacía y no se puede usar.
+
 Las coordenadas de las estaciones de metro vienen de los colaboradores de OpenStreetMap (ODbL), descargadas con la API Overpass:
 
 ```
@@ -110,6 +112,8 @@ Con los datos en `data/raw/` (véase Datos), desde la raíz del repositorio:
 python -m src.data_processing   # data/raw -> data/processed
 python -m src.training          # entrena los modelos, escribe data/train, data/test y models/
 python -m src.evaluation        # puntúa los modelos con data/test
+python -m src.spatial           # comprobación dejando fuera un barrio cada vez
+python -m src.temporal          # comprobación con modelo congelado y hacia delante en el tiempo (necesita la captura anterior)
 streamlit run app-streamlit/app.py
 ```
 
@@ -122,14 +126,16 @@ pip install -r requirements-dev.txt
 make check          # ruff, bandit, comprobación de privacidad y pytest con cobertura
 ```
 
-Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. No se cubren los puntos de entrada de línea de comandos ni la búsqueda completa de parámetros. Las mismas comprobaciones se ejecutan en GitHub Actions en cada push.
+Las pruebas usan datos sintéticos pequeños (los datos reales no están en el repositorio) y cubren el procesamiento de datos, la referencia, las funciones de entrenamiento, la evaluación, los ejemplos de la documentación y la app en los tres idiomas. Una prueba de extremo a extremo ejecuta el procesamiento, el entrenamiento y la evaluación con datos sintéticos, con un ajuste por modelo en lugar de la rejilla completa, y comprueba que una segunda ejecución da la misma división, los mismos modelos y el mismo rango. La búsqueda completa de parámetros y los propios scripts de línea de comandos no se ejecutan en CI. Las mismas comprobaciones se ejecutan en GitHub Actions en cada push.
+
+Cada entrenamiento escribe `models/run-metadata.json`: la captura de datos y su huella (SHA-256), la revisión del código, las versiones de los paquetes, la división, la regla de selección y, tras `python -m src.evaluation`, las métricas de test. Los modelos incluidos aquí se entrenaron antes de que existiera este registro, así que el archivo aparece con el siguiente entrenamiento.
 
 ## Estructura del repositorio
 
 ```
 data/            raw, processed, train, test (el contenido está en .gitignore)
 notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
-src/             data_processing.py, training.py, evaluation.py, baseline.py
+src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, resultados de validación cruzada y de test
 app-streamlit/   la app de demostración y su requirements.txt
 tests/           pruebas automáticas (pytest)
@@ -146,6 +152,10 @@ site/            sitio de una página del proyecto (python site/build.py lo rege
 - Se sobreestiman los anuncios baratos y se subestiman los caros; el modelo es más débil para apartamentos premium.
 - Las reseñas y valoraciones seleccionan los anuncios de entrenamiento, pero nunca son variables del modelo, porque un anfitrión nuevo no tiene ninguna.
 - No se usan datos personales. A propósito no se valoraron los barrios según quién vive en ellos.
+- **Barrios no vistos (solo el centro):** dejando fuera un barrio cada vez, el error es unos 2,4 EUR mayor que con una división aleatoria (39,2 frente a 36,7 EUR), y aún 1,1 EUR menor que una referencia que ignora la ubicación. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
+- **A lo largo del tiempo (una captura anterior, junio de 2026):** el nivel de precios se movió unos 30 EUR en tres meses, el error fue de 42 a 50 EUR entre capturas frente a 32 a 37 EUR dentro de una, y el modelo no tuvo una ventaja constante sobre la mediana del barrio. El rango habitual cubrió del 57 al 73 % en lugar del 80 %. Hay que reentrenar con datos recientes para cada captura o temporada. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
+- **Aún sin probar:** una comparación año contra año y la zona fuera del centro. El test principal es un 20 % aleatorio de una sola captura.
+- El rango de la demo tiene el mismo ancho para todos los anuncios (unos 118 EUR). Cubrió el 85 % de los anuncios de test (intervalo del 95 %: 80 a 89 %) y el 80 % en el tercio más alto de precios predichos (70 a 87 %), una diferencia que no está establecida estadísticamente. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
 
 El uso previsto, los usos fuera de alcance y los resultados por grupo están en la [ficha del modelo](MODEL_CARD.md) (en inglés).
 

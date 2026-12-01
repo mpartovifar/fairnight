@@ -75,9 +75,88 @@ The gain is 3.0 EUR (8.4%), paired Wilcoxon p = 0.008. RMSE is 42.9 EUR and R² 
 
 What this shows:
 - **Studios are over-predicted by about 11 EUR on average.**
-- **Errors are larger, and the range is less reliable, for expensive listings** (coverage 80% against 89% for cheap ones). The residuals correlate with the actual price (Spearman 0.85): the model overestimates cheap listings and underestimates expensive ones.
-- Cortes has the largest error and the lowest range coverage.
+- **Errors are larger for expensive listings, and the range may be less reliable there.** Coverage is 80% for the top third of predictions against 89% for the bottom third, but the 95% intervals (70 to 87% and 80 to 94%) overlap (Fisher exact p = 0.19), so this is suggestive, not established. The residuals correlate with the actual price (Spearman 0.85): the model overestimates cheap listings and underestimates expensive ones.
+- Cortes has the largest error and the lowest range coverage (77%, 95% interval 60 to 89%, 31 listings), which is not distinguishable from the other neighbourhoods (p = 0.28).
 - Each group has few listings, so differences between neighbourhoods are suggestive, not established.
+
+## Range uncertainty
+
+The demo's typical range is **the same width for every listing**: -52.6 to +65.1 EUR around the prediction, 117.7 EUR wide. It is the 10th to 90th percentile of out-of-fold errors on the training data, so it aims at 80% coverage. On the 242 test listings it covered 85% (95% interval 80 to 89%), consistent with that aim.
+
+Coverage by group, with a 95% Wilson interval (groups with fewer than 25 test listings are in `models/test-by-group.csv`, flagged `small_group`):
+
+| Group | n | Inside the range | Coverage | 95% interval |
+|---|---|---|---|---|
+| All test listings | 242 | 205 | 85% | 80 to 89% |
+| Embajadores | 72 | 60 | 83% | 73 to 90% |
+| Universidad | 49 | 41 | 84% | 71 to 91% |
+| Cortes | 31 | 24 | 77% | 60 to 89% |
+| Palacio | 31 | 28 | 90% | 75 to 97% |
+| Justicia | 27 | 23 | 85% | 68 to 94% |
+| Sol | 26 | 24 | 92% | 76 to 98% |
+| One-bedroom apartments | 189 | 160 | 85% | 79 to 89% |
+| Studios | 53 | 45 | 85% | 73 to 92% |
+| Predicted price: low third | 81 | 72 | 89% | 80 to 94% |
+| Predicted price: middle third | 80 | 68 | 85% | 76 to 91% |
+| Predicted price: high third | 81 | 65 | 80% | 70 to 87% |
+
+Because the width is fixed, the range cannot be tighter for cheap listings or wider for expensive ones. That is the likely reason for the weaker coverage at the top of the price range, and the main way this part could improve: a range that adapts to the price, for example intervals fitted separately for each predicted-price band (conformal prediction). That has **not** been built or tested here.
+
+## Spatial generalisation (unseen neighbourhoods)
+
+The main test set is a random 20% of the listings, so every test listing is in a neighbourhood the model saw in training. To check what happens in a neighbourhood it has **not** seen, `python -m src.spatial` holds out one neighbourhood at a time, trains on all the others and predicts the held-out one. Hyperparameters are fixed to the ones from the main cross-validation; nothing is tuned. The table pools all 1,209 listings (train and test of the main split), so it is not comparable with the 33.2 EUR headline.
+
+| Setting | MAE (EUR per night) | 95% interval |
+|---|---|---|
+| Random 5-fold split, LightGBM (neighbourhoods seen) | 36.7 | 35.2 to 38.3 |
+| Random 5-fold split, neighbourhood median | 39.5 | 37.8 to 41.2 |
+| Held-out neighbourhood, LightGBM | 39.2 | 37.6 to 40.8 |
+| Held-out neighbourhood, LightGBM without the neighbourhood name | 40.0 | 38.5 to 41.6 |
+| Held-out neighbourhood, Ridge | 38.9 | 37.3 to 40.6 |
+| Held-out neighbourhood, median of all other listings | 40.3 | 38.7 to 42.1 |
+
+What this shows:
+- **The model is worse in a neighbourhood it has not seen:** the error is 2.4 EUR higher than with a random split (39.2 against 36.7 EUR; interval 1.4 to 3.2 EUR, resampling whole neighbourhoods). Part of its skill is specific to the neighbourhoods it was trained on.
+- **It still beats a baseline that ignores location:** 1.1 EUR lower than the median of all other listings (interval 0.2 to 2.3 EUR resampling neighbourhoods; listing-level Wilcoxon p = 0.03). That is a smaller gain than the 2.7 EUR it has over the neighbourhood median in the random split.
+- **LightGBM is no better than Ridge on unseen neighbourhoods** (39.2 against 38.9 EUR), in line with the models being statistically tied.
+
+By neighbourhood (the six with at least 25 listings; five smaller ones are in `models/spatial-validation-by-neighbourhood.csv`, flagged `small_group`):
+
+| Neighbourhood | n | Random split | Held out | Median of all others |
+|---|---|---|---|---|
+| Embajadores | 337 | 36.8 | 39.7 | 40.8 |
+| Universidad | 242 | 38.3 | 40.8 | 40.4 |
+| Palacio | 200 | 33.9 | 36.7 | 39.6 |
+| Sol | 149 | 37.9 | 42.1 | 42.7 |
+| Cortes | 132 | 39.0 | 40.1 | 40.9 |
+| Justicia | 128 | 34.1 | 34.3 | 37.0 |
+
+Five of the six beat the location-free baseline when held out; Universidad does not (40.8 against 40.4). Sol loses the most (37.9 to 42.1).
+
+Limits of this check: all six neighbourhoods lie in the central core, so "unseen" means neighbouring areas, **not** outer districts or other cities. The hyperparameters came from a cross-validation that saw every neighbourhood, a small optimistic bias. With only six sizeable neighbourhoods the neighbourhood-level intervals are wide.
+
+## Temporal generalisation (another snapshot)
+
+The main test set is a random 20% of one snapshot. `python -m src.temporal` uses the Inside Airbnb Madrid snapshot of **20 June 2026**, built with the same filters and features (1,330 listings; median price 129 EUR against 163 EUR in September). Two directions, hyperparameters fixed, nothing tuned: the **frozen** September model predicting June listings it was not trained on, and the same model type **trained on June** predicting September. The price here is a quote for a stay starting around the snapshot date, so the level moves with the season and events.
+
+| Scenario | n | MAE (EUR) | Neighbourhood median | Mean error | Range coverage |
+|---|---|---|---|---|---|
+| Frozen September model on June listings not in its training data | 503 | 49.2 (46.7 to 51.7) | 43.5 | -31.5 | 59% (55 to 63%) |
+| Same, brand-new listings only | 288 | 50.5 (47.0 to 53.8) | 45.4 | -29.6 | 57% (51 to 62%) |
+| Trained on June, tested on all September listings | 1,209 | 41.8 (39.9 to 43.8) | 48.4 | +31.2 | 73% (70 to 75%) |
+| Trained on June, tested on September listings not in June | 167 | 44.8 (38.7 to 50.5) | 49.0 | +33.9 | 68% (60 to 74%) |
+| Reference: random 5-fold split inside June | 1,330 | 32.2 (30.8 to 33.7) | 33.7 | | |
+| Reference: random 5-fold split inside September | 1,209 | 36.7 (35.2 to 38.3) | 39.5 | | |
+
+*Mean error is actual minus predicted: negative means the model over-predicts. The neighbourhood median is trained on the same data as the model in each row.*
+
+What this shows:
+- **The price level moved by about 30 EUR in three months, and a model fitted on one snapshot is off by about that much on the other** (it over-predicts in June, under-predicts in September). That is why the error is 42 to 50 EUR across snapshots, against 32 to 37 EUR inside one.
+- **The model keeps some ranking skill** (Spearman 0.27 to 0.39 between predicted and actual price). After removing the average shift the error is 36.5 to 40.2 EUR, still above the in-snapshot error.
+- **There is no consistent advantage over the neighbourhood median across time.** The frozen September model is worse than the median trained on the same data when predicting June (49.2 against 43.5 EUR), and better in the other direction (41.8 against 48.4 EUR, Wilcoxon p < 0.001). The gain measured on the September random split should not be assumed to hold at another time.
+- **The typical range does not hold up when the level shifts:** it covered 57 to 73% of listings across snapshots (target 80%, 85% on the September test set).
+
+Limits of this check: one earlier snapshot, three months apart, so time and season are confounded and nothing is known year on year. The December 2025 snapshot was not used: its price column is empty in every row. The frozen model keeps the September location scores. The hyperparameters came from a cross-validation on September data. The practical reading: refresh the data for each snapshot or season, and read any output as valid for the snapshot it was trained on.
 
 ## Ethical considerations
 
@@ -91,7 +170,10 @@ What this shows:
 - **Accuracy is modest.** The error is about 20% of a typical price, and the range is about 118 EUR wide.
 - **Association, not cause.** A dishwasher or an elevator goes with higher prices, probably as a sign of a better building. Adding one does not necessarily raise your price.
 - **One snapshot, one city.** Prices change with season and events. Retrain on fresh data before relying on it later, and do not extend it to other areas without new data and a new evaluation.
+- **Not stable over time.** Against the June 2026 snapshot the price level moved by about 30 EUR, the error rose to 42 to 50 EUR and the range covered 57 to 73% (see above). Retrain on fresh data for each snapshot or season. A year-on-year comparison has not been done.
+- **Tested on unseen neighbourhoods only inside the centre.** Holding a neighbourhood out raises the error by about 2.4 EUR (see above); it has not been tested in outer districts or other cities.
 - **No monitoring.** Nothing here tracks drift over time.
+- **Run record.** A training run writes `models/run-metadata.json` (data fingerprint and snapshot, code revision, package versions, split, selection rule and test metrics), and CI runs the whole pipeline on synthetic data (`tests/test_pipeline_end_to_end.py`) to show it still works and repeats. The models committed here were trained before the record existed, so the file appears with the next `python -m src.training`.
 - **Quoted prices.** The target is a quote for a stay of up to 14 nights; shorter and longer stays differ (about 165 EUR for up to 3 nights, 137 EUR for 8 to 14, 93 EUR for 28 or more in the raw data).
 
 ## How to use

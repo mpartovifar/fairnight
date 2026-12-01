@@ -9,6 +9,7 @@ This repository does **not** contain the raw data files. It contains code, train
 | Data | Provider | Licence | How it is used |
 |---|---|---|---|
 | Listings, reviews (dates only), neighbourhood boundaries for Madrid, collected 17 September 2026 | [Inside Airbnb](https://insideairbnb.com/get-the-data/) | Creative Commons Attribution 4.0 (CC BY 4.0) | Training data, exploratory analysis, maps |
+| Listings (price, location, features) for Madrid, snapshot dated 20 June 2026 | [Inside Airbnb](https://insideairbnb.com/get-the-data/) | Creative Commons Attribution 4.0 (CC BY 4.0) | Time check only (`src/temporal.py`); not used to train the model |
 | Metro station coordinates for Madrid | OpenStreetMap contributors, via the Overpass API | Open Database Licence (ODbL) | Exploratory analysis only; the final model does not use it |
 
 ## How the data is used

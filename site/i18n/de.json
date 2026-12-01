@@ -197,5 +197,13 @@
   "data_funnel_lead": "Die meisten Inserate wurden durch den Umfang entfernt (Größe und Lage). Die Filter für Preis, Aktivität und Bewertung entfernten weit weniger.",
   "data_funnel_total": "Insgesamt entfernt:",
 
+  "limit5": "Noch nicht getestet: ein Vergleich von Jahr zu Jahr und das Gebiet außerhalb des Zentrums.",
+  "next4": "Daten für jeden Datenstand oder jede Saison aktualisieren; von Jahr zu Jahr und außerhalb des Zentrums testen; eine Spanne, die sich dem Preis anpasst.",
+
+  "limit6": "In einem vom Training ausgeschlossenen Viertel ist der Fehler etwa 2,4 EUR höher als bei einer zufälligen Aufteilung (39,2 gegenüber 36,7 EUR) und weiterhin 1,1 EUR niedriger als bei einer Referenz ohne Lage.",
+
+  "limit7": "Über die Zeit: Das Preisniveau verschob sich zwischen den Datenständen von Juni und September 2026 um etwa 30 EUR, der Fehler lag zwischen den Datenständen bei 42 bis 50 EUR gegenüber 32 bis 37 EUR innerhalb eines Datenstands, und die typische Spanne deckte 57 bis 73 % statt 80 % ab.",
+  "data_file6": "Früherer Datenstand (nur Inserate): Zeitprüfung, nicht zum Trainieren genutzt",
+
   "legal": "Daten: Inside Airbnb (CC BY 4.0) und OpenStreetMap-Mitwirkende (ODbL). Unabhängiges Projekt, nicht mit Airbnb verbunden. Code unter MIT-Lizenz, Dokumente unter CC BY 4.0."
 }

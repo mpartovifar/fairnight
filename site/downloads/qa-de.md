@@ -72,10 +72,10 @@ Der Gewinn ist bescheiden. **Das Modell liefert eine Marktreferenz und eine typi
 Ein großer Teil des Preises hängt von Dingen ab, die das Werkzeug nicht sieht: Fotos, Ausstattungsqualität, die genaue Straße und der Service der Gastgebenden. Das Signal in den Daten ist schwach (alle Korrelationen mit dem Preis liegen unter 0,25), deshalb messe ich das Modell an einer Referenz und nicht an einem perfekten Wert.
 
 **16. Was bedeutet die Preisspanne?**
-Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. **Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab.** Sie ist ein sinnvoller Bereich, kein genauer Preis.
+Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. **Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %).** Die Breite ist für jedes Inserat gleich, sie passt sich also nicht dem Preis an. Sie ist ein sinnvoller Bereich, kein genauer Preis.
 
 **17. Wo ist das Modell schwächer?**
-Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Die Abdeckung der Spanne sinkt von 89 % bei günstigen auf 80 % bei teuren Inseraten, es ist also für Premium-Wohnungen schwächer. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.
+Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Der Fehler ist im obersten Drittel der vorhergesagten Preise größer (37,3 gegenüber 31,2 EUR). Die Abdeckung der Spanne ist dort ebenfalls niedriger (80 % gegenüber 89 %), aber die 95-%-Intervalle überlappen sich (70 bis 87 % und 80 bis 94 %), dieser Unterschied ist also nicht gesichert. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.
 
 **18. Erhöhen Geschirrspüler und Aufzug den Preis?**
 **Nein, das ist ein Zusammenhang, keine Ursache.** Sie deuten vermutlich auf ein besseres oder saniertes Gebäude hin. Ein zusätzliches Merkmal erhöht Ihren Preis nicht unbedingt, und die Demo weist darauf hin.
@@ -104,3 +104,11 @@ Auf andere Städte und äußere Bezirke erweitern, die Daten jedes Quartal aktua
 
 **25. Was ist die größte Einschränkung?**
 **Bescheidene Genauigkeit bei einem kleinen Datensatz aus einer einzigen Momentaufnahme mit angezeigten Preisen, nur für das Zentrum von Madrid.** Es ist eine Referenz für neue Gastgebende, keine Garantie.
+
+## Zur Verallgemeinerung
+
+**26. Funktioniert das Modell in einem Viertel, das es nicht gesehen hat?**
+**Teilweise.** Ich habe jeweils ein Viertel zurückgehalten und es mit einem Modell vorhergesagt, das auf den übrigen trainiert wurde. Der Fehler stieg um etwa 2,4 EUR gegenüber einer zufälligen Aufteilung (39,2 gegenüber 36,7 EUR), ein Teil der Leistung des Modells ist also auf die gesehenen Viertel zugeschnitten. Es schlug dennoch eine Referenz ohne Lage um 1,1 EUR (95-%-Intervall 0,2 bis 2,3 EUR, Viertel neu gezogen), und Ridge war dort etwa so gut wie LightGBM. Alle sechs Viertel liegen im Zentrum, das sagt also nichts über äußere Bezirke oder andere Städte.
+
+**27. Hält das Modell über die Zeit?**
+**Nicht über Datenstände hinweg.** Ich habe es mit einem früheren Datenstand (Juni 2026) getestet. Das Preisniveau verschob sich in drei Monaten um etwa 30 EUR, ein auf einem Datenstand angepasstes Modell lag also auf dem anderen ungefähr um so viel daneben: Der Fehler betrug 42 bis 50 EUR, gegenüber 32 bis 37 EUR innerhalb eines Datenstands. Es behielt etwas Ranking-Fähigkeit, hatte aber über die Zeit keinen durchgehenden Vorteil gegenüber dem Median des Viertels, und die typische Spanne deckte 57 bis 73 % statt 80 % ab. Die Daten müssen für jeden Datenstand oder jede Saison aktualisiert werden. Nur ein früherer Datenstand war nutzbar (die Datei von Dezember 2025 hat keine Preise), ein Vergleich von Jahr zu Jahr wurde also nicht gemacht.

@@ -72,10 +72,10 @@ The gain is modest. **The model gives a market reference and a typical range; it
 Much of the price depends on things the tool cannot see: photos, finishes, the exact street and the host's service. The signal in the data is weak (all correlations with price are below 0.25), so I judge the model against a baseline, not against a perfect score.
 
 **16. What does the price range mean?**
-It is the 10th to 90th percentile of out-of-fold errors on the training data: -53 to +65 EUR. **It aims at 8 in 10 listings and covered 85% of the test listings.** It is a reasonable region, not an exact price.
+It is the 10th to 90th percentile of out-of-fold errors on the training data: -53 to +65 EUR. **It aims at 8 in 10 listings and covered 85% of the test listings (95% interval 80 to 89%).** The width is the same for every listing, so it cannot adapt to the price. It is a reasonable region, not an exact price.
 
 **17. Where does the model do worse?**
-It overestimates cheap listings and underestimates expensive ones (Spearman 0.85 between the error and the actual price), a typical effect when the signal is weak. Range coverage drops from 89% for cheap listings to 80% for expensive ones, so it is weaker for premium apartments. By group, studios are over-predicted by about 11 EUR on average.
+It overestimates cheap listings and underestimates expensive ones (Spearman 0.85 between the error and the actual price), a typical effect when the signal is weak. The error is larger for the top third of predicted prices (37.3 against 31.2 EUR). Range coverage is also lower there (80% against 89%), but the 95% intervals overlap (70 to 87% and 80 to 94%), so that difference is not established. By group, studios are over-predicted by about 11 EUR on average.
 
 **18. Do a dishwasher and an elevator raise the price?**
 **No, that is an association, not a cause.** They are probably signals of a better or renovated building. Adding one will not necessarily raise your price, and the demo says so.
@@ -104,3 +104,11 @@ Extend to other cities and outer districts, refresh the data every quarter, add 
 
 **25. What is the biggest limitation?**
 **Modest accuracy from a small, single-snapshot dataset of quoted prices, for central Madrid only.** It is a reference for a new host, not a guarantee.
+
+## About generalisation
+
+**26. Does the model work in a neighbourhood it has not seen?**
+**Partly.** I held out one neighbourhood at a time and predicted it with a model trained on the others. The error rose by about 2.4 EUR compared with a random split (39.2 against 36.7 EUR), so part of the model's skill is specific to the neighbourhoods it has seen. It still beat a baseline that ignores location, by 1.1 EUR (95% interval 0.2 to 2.3 EUR, resampling neighbourhoods), and Ridge did about as well as LightGBM there. All six neighbourhoods are in the city centre, so this says nothing about outer districts or other cities.
+
+**27. Does the model hold up over time?**
+**Not across snapshots.** I tested it on an earlier snapshot (June 2026). The price level moved by about 30 EUR in three months, so a model fitted on one snapshot was off by roughly that much on the other: the error was 42 to 50 EUR, against 32 to 37 EUR inside a snapshot. It kept some ranking skill, but had no consistent advantage over the neighbourhood median across time, and the typical range covered 57 to 73% instead of 80%. The data has to be refreshed for each snapshot or season. Only one earlier snapshot was usable (the December 2025 file has no prices), so a year-on-year comparison has not been done.

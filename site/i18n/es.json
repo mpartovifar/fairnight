@@ -197,5 +197,13 @@
   "data_funnel_lead": "La mayoría de los anuncios se eliminó por alcance (tamaño y ubicación). Los filtros de precio, actividad y valoración eliminaron muchos menos.",
   "data_funnel_total": "Eliminados en total:",
 
+  "limit5": "Aún sin probar: una comparación año contra año y la zona fuera del centro.",
+  "next4": "Actualizar los datos para cada captura o temporada; probar año contra año y fuera del centro; un rango que se adapte al precio.",
+
+  "limit6": "En un barrio dejado fuera del entrenamiento el error es unos 2,4 EUR mayor que con una división aleatoria (39,2 frente a 36,7 EUR), y aún 1,1 EUR menor que una referencia que ignora la ubicación.",
+
+  "limit7": "A lo largo del tiempo: el nivel de precios se movió unos 30 EUR entre las capturas de junio y septiembre de 2026, el error entre capturas fue de 42 a 50 EUR frente a 32 a 37 EUR dentro de una, y el rango habitual cubrió del 57 al 73 % en lugar del 80 %.",
+  "data_file6": "Captura anterior (solo anuncios): comprobación temporal, no se usa para entrenar",
+
   "legal": "Datos: Inside Airbnb (CC BY 4.0) y colaboradores de OpenStreetMap (ODbL). Proyecto independiente, sin relación con Airbnb. Código bajo licencia MIT, documentos bajo CC BY 4.0."
 }
