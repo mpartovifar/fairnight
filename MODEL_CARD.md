@@ -160,6 +160,46 @@ What this shows:
 
 Limits of this check: one earlier snapshot, three months apart, so time and season are confounded and nothing is known year on year. The December 2025 snapshot was not used: its price column is empty in every row. The frozen model keeps the September location scores. The hyperparameters came from a cross-validation on September data. The practical reading: refresh the data for each snapshot or season, and read any output as valid for the snapshot it was trained on.
 
+## More data and a price-level adjustment (exploratory, not in the released model)
+
+Three follow-up experiments ask whether more data or a different target would improve the model. They use the Madrid snapshots of 24 March, 20 June and 17 September 2026, with the same filters and features and the same LightGBM settings (nothing tuned). They are run by `python -m experiments.madrid_history` and `python -m experiments.level_shift`, read `data/raw` only and change nothing in `models/`. The released model is the one described above.
+
+**1. Adding the earlier snapshots to the training data does not clearly help.** Same 242 September test listings as the headline; every test listing was removed from all training data, in every snapshot.
+
+| Training data | MAE (EUR) | Gain over baseline | Range coverage |
+|---|---|---|---|
+| September only (released setup) | 33.2 (30.0 to 36.8) | 3.0 (8.4%) | 86% |
+| + March and June, no snapshot feature | 33.2 (29.9 to 36.7) | 3.0 (8.3%) | 82% |
+| + March and June, with the snapshot month as a feature | 32.7 (29.5 to 36.1) | 3.5 (9.8%) | 83% |
+
+The 0.5 EUR difference is far inside the interval. The snapshots add 2,120 rows but only 404 listings that are not already in the September training set: most listings appear in every snapshot, so the effective sample grows much less than the row count.
+
+**2. Extra location features do not help**, which supports leaving them out (see "Not used on purpose"). Repeated 5-fold cross-validation on the September training set: 19 current features 37.5 EUR; plus distances to the centre, the metro and the landmarks and the listing density 37.2 EUR; plus latitude and longitude 37.2 EUR. The fold-to-fold spread is about 1.8 EUR, so the 0.3 EUR difference is noise.
+
+**3. The learning curve is still falling, slowly.** Test MAE against the number of training rows (10 random subsamples each): 193 rows 35.0 EUR; 386 rows 34.4; 580 rows 33.9; 773 rows 33.8; 967 rows 33.2. About 0.5 EUR per extra 190 rows, with no plateau yet. More distinct listings would help a little; more snapshots of the same listings add little.
+
+**4. Modelling the price level removes the bias, but the model's edge over the baseline nearly disappears on new listings.** The temporal check above shows the price level moves by about 30 EUR between snapshots. Here the target is the price divided by a market index of the snapshot (the median quoted price of all small entire homes in the whole Madrid file: 135 EUR in March, 123 in June, 151 in September), and the prediction is rescaled by the index of the snapshot being predicted. The index needs no prices of the listings being predicted. The neighbourhood-median baseline is adjusted in the same way. Test listings are brand-new ones, absent from the training snapshots. **A** is the current approach (predict euros), **B** the level-adjusted one.
+
+| Train on, test on | n | MAE A | MAE B | Mean error A, B | Coverage A, B | Gain of B over its baseline |
+|---|---|---|---|---|---|---|
+| June, Sep | 167 | 44.8 | 39.8 | +34, +3 | 67%, 81% | 1.2 (3.0%), p = 0.17 |
+| March, Sep | 277 | 39.8 | 39.3 | +17, -1 | 70%, 74% | 0.6 (1.4%), p = 0.41 |
+| March + June, Sep | 129 | 37.7 | 39.1 | +17, -3 | 78%, 81% | 0.4 (1.1%), p = 0.26 |
+| March, June | 282 | 37.9 | 33.9 | -11, +3 | 67%, 74% | 0.4 (1.1%), p = 0.54 |
+| September, June (backward) | 288 | 50.2 | 38.5 | -31, +2 | 56%, 67% | -0.1 (-0.1%), p = 0.67 |
+| June, March (backward) | 154 | 39.0 | 39.9 | +14, +1 | 71%, 75% | 0.7 (1.8%), p = 0.23 |
+| June + September, March (backward) | 116 | 36.4 | 39.3 | +9, -5 | 79%, 70% | 0.8 (2.0%), p = 0.27 |
+
+What this shows:
+- **The level adjustment removes the bias:** the mean error falls to within 5 EUR in all seven rows, from as much as +34 or -31 EUR.
+- **It lowers the error when the price level moved a lot** (4 to 12 EUR in the June to September, March to June and September to June rows), and makes no clear difference, or is a little worse, when the shift was small or the training mixed several levels. Those differences are inside the confidence intervals.
+- **Coverage rises in six of the seven rows** (67% to 81% in the best case) and falls in one (79% to 70%). It is still below the 80% target in four of the seven rows, so the range is not fixed.
+- **Against a baseline that also knows the price level, the model's advantage is small and not statistically significant** (0.4 to 1.2 EUR, 1 to 3%, in the forward rows). The larger gain of the current approach over its baseline in the September rows (3 to 5 EUR) is partly because the baseline is hurt by the level shift too. The 8.4% gain on the random September split is the optimistic case; on brand-new listings from another snapshot the gain over a level-aware baseline is small.
+
+Limits: three snapshots from one year, all in the central core; time and season are confounded. The index follows only part of the shift in the modelling segment's median (September to June: 1.23 for the index against 1.26 for the median; June to March: 0.91 against 0.88). Using it needs a fresh data download for each snapshot. The experiments are exploratory: their settings were chosen after seeing the temporal results, they are not part of the release gate, and the released model is unchanged. Adopting the level-adjusted target would be a pipeline change, with retraining, new documentation and a new release gate.
+
+Data note: a fresh download of the 17 September 2026 listings file gives the same 1,209 modelling rows as the README, but about 11% of their `minimum_nights` values and one `bedrooms` value are blank. The validation schema first required at most 10% and no blanks, so `python -m src.data_processing` stopped on it; the thresholds were then set to at least 80% and 99% present (the fix is in a separate change). The schema thresholds had been set on an earlier download; whether Inside Airbnb re-issued the file was not checked. The experiments above do not call the schema check and impute the blanks, as the released pipeline does.
+
 ## Ethical considerations
 
 - **Data:** public listing data only, no personal data in the model. Host names in the raw files are not used. Photos were not fetched (see `DATA_NOTICE.md`). The saved k-nearest-neighbours model (not the final model) stores a transformed, de-identified copy of the training rows, as every such model does; the other model files do not.

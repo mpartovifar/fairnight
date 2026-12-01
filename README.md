@@ -74,7 +74,7 @@ The data must not be republished, so it is **not stored in this repository**. Do
 | Guest rating 4.0 or higher | 2,368 |
 | Within 1.3 km of Puerta del Sol (final) | 1,209 |
 
-For the time check (`python -m src.temporal`, optional) also download the earlier snapshot [`listings.csv.gz` of 2026-06-20](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20/data/listings.csv.gz) into `data/raw/snapshots/2026-06-20/`. A snapshot of 2025-12-14 exists but its price column is empty, so it cannot be used.
+For the time check (`python -m src.temporal`, optional) also download the earlier snapshot [`listings.csv.gz` of 2026-06-20](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20/data/listings.csv.gz) into `data/raw/snapshots/2026-06-20/`. A snapshot of 2025-12-14 exists but its price column is empty, so it cannot be used. The experiments in `experiments/` (optional) also use the snapshot of [2026-03-24](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-03-24/data/listings.csv.gz), saved in `data/raw/snapshots/2026-03-24/`.
 
 Metro station coordinates come from OpenStreetMap contributors (ODbL), downloaded with the Overpass API:
 
@@ -154,6 +154,7 @@ site/            one-page project site (python site/build.py regenerates it)
 - No personal data is used. Neighbourhoods were deliberately not rated by who lives there.
 - **Unseen neighbourhoods (centre only):** with one neighbourhood held out at a time, the error is about 2.4 EUR higher than with a random split (39.2 against 36.7 EUR), and still 1.1 EUR below a baseline that ignores location. See the [model card](MODEL_CARD.md).
 - **Over time (one earlier snapshot, June 2026):** the price level moved by about 30 EUR in three months, the error was 42 to 50 EUR across snapshots against 32 to 37 EUR inside one, and the model had no consistent advantage over the neighbourhood median. The typical range covered 57 to 73% instead of 80%. Retrain on fresh data for each snapshot or season. See the [model card](MODEL_CARD.md).
+- **More data and a price-level adjustment (exploratory):** adding the earlier snapshots to the training data, or distance and density features, did not clearly help (32.7 to 33.2 EUR against 33.2 EUR). Modelling the price level removes the bias across snapshots (the mean error falls from as much as 34 EUR to within 5 EUR) and raises the range coverage in six of seven cases, but on brand-new listings the model beats a level-aware baseline by only 0.4 to 1.2 EUR (1 to 3%, not significant). The released model is unchanged. See the [model card](MODEL_CARD.md).
 - **Not tested yet:** a year-on-year comparison and the area outside the centre. The main test set is a random 20% of one snapshot.
 - The demo range has the same width for every listing (about 118 EUR). It covered 85% of the test listings (95% interval 80 to 89%) and 80% in the top third of predicted prices (70 to 87%), a difference that is not statistically established. See the [model card](MODEL_CARD.md).
 
