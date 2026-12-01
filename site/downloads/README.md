@@ -74,6 +74,8 @@ The data must not be republished, so it is **not stored in this repository**. Do
 | Guest rating 4.0 or higher | 2,368 |
 | Within 1.3 km of Puerta del Sol (final) | 1,209 |
 
+For the time check (`python -m src.temporal`, optional) also download the earlier snapshot [`listings.csv.gz` of 2026-06-20](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20/data/listings.csv.gz) into `data/raw/snapshots/2026-06-20/`. A snapshot of 2025-12-14 exists but its price column is empty, so it cannot be used.
+
 Metro station coordinates come from OpenStreetMap contributors (ODbL), downloaded with the Overpass API:
 
 ```
@@ -111,6 +113,7 @@ python -m src.data_processing   # data/raw -> data/processed
 python -m src.training          # trains the models, writes data/train, data/test and models/
 python -m src.evaluation        # scores the models on data/test
 python -m src.spatial           # leave-one-neighbourhood-out check
+python -m src.temporal          # frozen-model and forward-in-time check (needs the earlier snapshot)
 streamlit run app-streamlit/app.py
 ```
 
@@ -132,7 +135,7 @@ Every training run writes `models/run-metadata.json`: the data snapshot and fing
 ```
 data/            raw, processed, train, test (contents are gitignored)
 notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
-src/             data_processing.py, training.py, evaluation.py, spatial.py, baseline.py, runinfo.py
+src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, cross-validation and test results
 app-streamlit/   the demo app and its requirements.txt
 tests/           automated tests (pytest)
@@ -150,7 +153,8 @@ site/            one-page project site (python site/build.py regenerates it)
 - Reviews and ratings select the training listings but are never model features, because a new host has none.
 - No personal data is used. Neighbourhoods were deliberately not rated by who lives there.
 - **Unseen neighbourhoods (centre only):** with one neighbourhood held out at a time, the error is about 2.4 EUR higher than with a random split (39.2 against 36.7 EUR), and still 1.1 EUR below a baseline that ignores location. See the [model card](MODEL_CARD.md).
-- **Not tested yet:** accuracy over time (no later snapshot has been used) and outside the central area. The main test set is a random 20% of one snapshot.
+- **Over time (one earlier snapshot, June 2026):** the price level moved by about 30 EUR in three months, the error was 42 to 50 EUR across snapshots against 32 to 37 EUR inside one, and the model had no consistent advantage over the neighbourhood median. The typical range covered 57 to 73% instead of 80%. Retrain on fresh data for each snapshot or season. See the [model card](MODEL_CARD.md).
+- **Not tested yet:** a year-on-year comparison and the area outside the centre. The main test set is a random 20% of one snapshot.
 - The demo range has the same width for every listing (about 118 EUR). It covered 85% of the test listings (95% interval 80 to 89%) and 80% in the top third of predicted prices (70 to 87%), a difference that is not statistically established. See the [model card](MODEL_CARD.md).
 
 Intended use, out-of-scope uses and results by group are in the [model card](MODEL_CARD.md).

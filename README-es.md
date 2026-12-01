@@ -74,6 +74,8 @@ Los datos no deben republicarse, por eso **no se guardan en este repositorio**. 
 | Valoración de 4,0 o más | 2.368 |
 | A menos de 1,3 km de la Puerta del Sol (final) | 1.209 |
 
+Para la comprobación temporal (`python -m src.temporal`, opcional) descarga también la captura anterior, [`listings.csv.gz` del 2026-06-20](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20/data/listings.csv.gz), en `data/raw/snapshots/2026-06-20/`. Existe una captura del 2025-12-14, pero su columna de precio está vacía y no se puede usar.
+
 Las coordenadas de las estaciones de metro vienen de los colaboradores de OpenStreetMap (ODbL), descargadas con la API Overpass:
 
 ```
@@ -111,6 +113,7 @@ python -m src.data_processing   # data/raw -> data/processed
 python -m src.training          # entrena los modelos, escribe data/train, data/test y models/
 python -m src.evaluation        # puntúa los modelos con data/test
 python -m src.spatial           # comprobación dejando fuera un barrio cada vez
+python -m src.temporal          # comprobación con modelo congelado y hacia delante en el tiempo (necesita la captura anterior)
 streamlit run app-streamlit/app.py
 ```
 
@@ -132,7 +135,7 @@ Cada entrenamiento escribe `models/run-metadata.json`: la captura de datos y su 
 ```
 data/            raw, processed, train, test (el contenido está en .gitignore)
 notebooks/       01-data-sources, 02-cleaning-eda, 03-training-evaluation
-src/             data_processing.py, training.py, evaluation.py, spatial.py, baseline.py, runinfo.py
+src/             data_processing.py, training.py, evaluation.py, spatial.py, temporal.py, baseline.py, runinfo.py
 models/          trained-model-<n>.pkl, final-model.pkl, resultados de validación cruzada y de test
 app-streamlit/   la app de demostración y su requirements.txt
 tests/           pruebas automáticas (pytest)
@@ -150,7 +153,8 @@ site/            sitio de una página del proyecto (python site/build.py lo rege
 - Las reseñas y valoraciones seleccionan los anuncios de entrenamiento, pero nunca son variables del modelo, porque un anfitrión nuevo no tiene ninguna.
 - No se usan datos personales. A propósito no se valoraron los barrios según quién vive en ellos.
 - **Barrios no vistos (solo el centro):** dejando fuera un barrio cada vez, el error es unos 2,4 EUR mayor que con una división aleatoria (39,2 frente a 36,7 EUR), y aún 1,1 EUR menor que una referencia que ignora la ubicación. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
-- **Aún sin probar:** la precisión a lo largo del tiempo (no se ha usado ninguna captura posterior) y fuera de la zona central. El test principal es un 20 % aleatorio de una sola captura.
+- **A lo largo del tiempo (una captura anterior, junio de 2026):** el nivel de precios se movió unos 30 EUR en tres meses, el error fue de 42 a 50 EUR entre capturas frente a 32 a 37 EUR dentro de una, y el modelo no tuvo una ventaja constante sobre la mediana del barrio. El rango habitual cubrió del 57 al 73 % en lugar del 80 %. Hay que reentrenar con datos recientes para cada captura o temporada. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
+- **Aún sin probar:** una comparación año contra año y la zona fuera del centro. El test principal es un 20 % aleatorio de una sola captura.
 - El rango de la demo tiene el mismo ancho para todos los anuncios (unos 118 EUR). Cubrió el 85 % de los anuncios de test (intervalo del 95 %: 80 a 89 %) y el 80 % en el tercio más alto de precios predichos (70 a 87 %), una diferencia que no está establecida estadísticamente. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
 
 El uso previsto, los usos fuera de alcance y los resultados por grupo están en la [ficha del modelo](MODEL_CARD.md) (en inglés).

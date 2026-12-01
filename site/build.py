@@ -16,6 +16,7 @@ LANGS = ["en", "es", "de"]  # first one is served at the site root
 REPO_URL = "https://github.com/mpartovifar/fairnight"
 DEMO_URL = "https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/"
 DATA_BASE = "https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-09-17"
+DATA_BASE_EARLIER = "https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20"
 POLICY_URL = "https://insideairbnb.com/data-policies/"
 OSM_URL = "https://www.openstreetmap.org/copyright"
 # Source files: (name shown, link, i18n key of the description)
@@ -24,6 +25,7 @@ DATA_FILES = [
     ("reviews.csv.gz", f"{DATA_BASE}/data/reviews.csv.gz", "data_file2"),
     ("neighbourhoods.geojson", f"{DATA_BASE}/visualisations/neighbourhoods.geojson", "data_file3"),
     ("calendar.csv.gz", f"{DATA_BASE}/data/calendar.csv.gz", "data_file4"),
+    ("listings.csv.gz (2026-06-20)", f"{DATA_BASE_EARLIER}/data/listings.csv.gz", "data_file6"),
 ]
 # Listings left after each filter (printed by src/data_processing.py, notebook 02)
 FUNNEL = [23109, 16182, 4716, 3864, 2879, 2674, 2674, 2437, 2368, 1209]

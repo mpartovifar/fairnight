@@ -109,3 +109,6 @@ Extend to other cities and outer districts, refresh the data every quarter, add 
 
 **26. Does the model work in a neighbourhood it has not seen?**
 **Partly.** I held out one neighbourhood at a time and predicted it with a model trained on the others. The error rose by about 2.4 EUR compared with a random split (39.2 against 36.7 EUR), so part of the model's skill is specific to the neighbourhoods it has seen. It still beat a baseline that ignores location, by 1.1 EUR (95% interval 0.2 to 2.3 EUR, resampling neighbourhoods), and Ridge did about as well as LightGBM there. All six neighbourhoods are in the city centre, so this says nothing about outer districts or other cities.
+
+**27. Does the model hold up over time?**
+**Not across snapshots.** I tested it on an earlier snapshot (June 2026). The price level moved by about 30 EUR in three months, so a model fitted on one snapshot was off by roughly that much on the other: the error was 42 to 50 EUR, against 32 to 37 EUR inside a snapshot. It kept some ranking skill, but had no consistent advantage over the neighbourhood median across time, and the typical range covered 57 to 73% instead of 80%. The data has to be refreshed for each snapshot or season. Only one earlier snapshot was usable (the December 2025 file has no prices), so a year-on-year comparison has not been done.

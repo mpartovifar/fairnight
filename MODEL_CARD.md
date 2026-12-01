@@ -135,6 +135,29 @@ Five of the six beat the location-free baseline when held out; Universidad does 
 
 Limits of this check: all six neighbourhoods lie in the central core, so "unseen" means neighbouring areas, **not** outer districts or other cities. The hyperparameters came from a cross-validation that saw every neighbourhood, a small optimistic bias. With only six sizeable neighbourhoods the neighbourhood-level intervals are wide.
 
+## Temporal generalisation (another snapshot)
+
+The main test set is a random 20% of one snapshot. `python -m src.temporal` uses the Inside Airbnb Madrid snapshot of **20 June 2026**, built with the same filters and features (1,330 listings; median price 129 EUR against 163 EUR in September). Two directions, hyperparameters fixed, nothing tuned: the **frozen** September model predicting June listings it was not trained on, and the same model type **trained on June** predicting September. The price here is a quote for a stay starting around the snapshot date, so the level moves with the season and events.
+
+| Scenario | n | MAE (EUR) | Neighbourhood median | Mean error | Range coverage |
+|---|---|---|---|---|---|
+| Frozen September model on June listings not in its training data | 503 | 49.2 (46.7 to 51.7) | 43.5 | -31.5 | 59% (55 to 63%) |
+| Same, brand-new listings only | 288 | 50.5 (47.0 to 53.8) | 45.4 | -29.6 | 57% (51 to 62%) |
+| Trained on June, tested on all September listings | 1,209 | 41.8 (39.9 to 43.8) | 48.4 | +31.2 | 73% (70 to 75%) |
+| Trained on June, tested on September listings not in June | 167 | 44.8 (38.7 to 50.5) | 49.0 | +33.9 | 68% (60 to 74%) |
+| Reference: random 5-fold split inside June | 1,330 | 32.2 (30.8 to 33.7) | 33.7 | | |
+| Reference: random 5-fold split inside September | 1,209 | 36.7 (35.2 to 38.3) | 39.5 | | |
+
+*Mean error is actual minus predicted: negative means the model over-predicts. The neighbourhood median is trained on the same data as the model in each row.*
+
+What this shows:
+- **The price level moved by about 30 EUR in three months, and a model fitted on one snapshot is off by about that much on the other** (it over-predicts in June, under-predicts in September). That is why the error is 42 to 50 EUR across snapshots, against 32 to 37 EUR inside one.
+- **The model keeps some ranking skill** (Spearman 0.27 to 0.39 between predicted and actual price). After removing the average shift the error is 36.5 to 40.2 EUR, still above the in-snapshot error.
+- **There is no consistent advantage over the neighbourhood median across time.** The frozen September model is worse than the median trained on the same data when predicting June (49.2 against 43.5 EUR), and better in the other direction (41.8 against 48.4 EUR, Wilcoxon p < 0.001). The gain measured on the September random split should not be assumed to hold at another time.
+- **The typical range does not hold up when the level shifts:** it covered 57 to 73% of listings across snapshots (target 80%, 85% on the September test set).
+
+Limits of this check: one earlier snapshot, three months apart, so time and season are confounded and nothing is known year on year. The December 2025 snapshot was not used: its price column is empty in every row. The frozen model keeps the September location scores. The hyperparameters came from a cross-validation on September data. The practical reading: refresh the data for each snapshot or season, and read any output as valid for the snapshot it was trained on.
+
 ## Ethical considerations
 
 - **Data:** public listing data only, no personal data in the model. Host names in the raw files are not used. Photos were not fetched (see `DATA_NOTICE.md`). The saved k-nearest-neighbours model (not the final model) stores a transformed, de-identified copy of the training rows, as every such model does; the other model files do not.
@@ -147,7 +170,7 @@ Limits of this check: all six neighbourhoods lie in the central core, so "unseen
 - **Accuracy is modest.** The error is about 20% of a typical price, and the range is about 118 EUR wide.
 - **Association, not cause.** A dishwasher or an elevator goes with higher prices, probably as a sign of a better building. Adding one does not necessarily raise your price.
 - **One snapshot, one city.** Prices change with season and events. Retrain on fresh data before relying on it later, and do not extend it to other areas without new data and a new evaluation.
-- **Not tested over time.** The test set is a random 20% of one snapshot. No later snapshot has been used, so it is not known how accuracy and range coverage hold up as the market changes.
+- **Not stable over time.** Against the June 2026 snapshot the price level moved by about 30 EUR, the error rose to 42 to 50 EUR and the range covered 57 to 73% (see above). Retrain on fresh data for each snapshot or season. A year-on-year comparison has not been done.
 - **Tested on unseen neighbourhoods only inside the centre.** Holding a neighbourhood out raises the error by about 2.4 EUR (see above); it has not been tested in outer districts or other cities.
 - **No monitoring.** Nothing here tracks drift over time.
 - **Run record.** A training run writes `models/run-metadata.json` (data fingerprint and snapshot, code revision, package versions, split, selection rule and test metrics), and CI runs the whole pipeline on synthetic data (`tests/test_pipeline_end_to_end.py`) to show it still works and repeats. The models committed here were trained before the record existed, so the file appears with the next `python -m src.training`.
