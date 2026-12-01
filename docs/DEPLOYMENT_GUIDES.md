@@ -5,7 +5,7 @@ Three ways to put the model in front of people, from quickest to most serious. P
 | Goal | Stack | Where | How far it was tested here |
 |---|---|---|---|
 | [A. Course or portfolio project](#a-course-or-portfolio-project) | Flask or FastAPI | Render (free tier) or similar | Run locally, with tests in CI. **Not deployed to Render.** |
-| [B. Closer to a real product](#b-closer-to-a-real-product) | FastAPI in Docker, with logging and a monitor script | Any container host | Run locally in a clean environment laid out like the image. The CI `docker` job builds the image and calls it. **Not deployed to a cloud host.** |
+| [B. Closer to a real product](#b-closer-to-a-real-product) | FastAPI in Docker, with logging and a monitor script | Any container host | The image was built and run with Docker 29 on Linux (amd64), and a CI job repeats the checks on every push. **Not deployed to a cloud host.** |
 | [C. Quick sharing](#c-quick-sharing-with-streamlit) | Streamlit | Streamlit Community Cloud | UI tests in CI, and a headless start-up check. The project's own live demo is deployed this way. |
 
 None of these is a finished production service. Section B lists what is still missing.
