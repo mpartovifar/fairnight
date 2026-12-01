@@ -45,6 +45,23 @@ def test_too_much_missing_data_is_reported(table):
     assert has(found, "beds: only")
 
 
+def test_the_gaps_seen_in_the_september_2026_file_are_accepted(table):
+    """A fresh download of that file has about 11% blank minimum_nights and one blank bedrooms value."""
+    ok = table.copy()
+    ok.loc[ok.index[: int(len(ok) * 0.11)], "minimum_nights"] = np.nan
+    ok.loc[ok.index[-1], "bedrooms"] = np.nan
+    assert v.validate_table(ok) == []
+
+
+def test_much_more_missing_minimum_nights_or_bedrooms_is_still_reported(table):
+    bad = table.copy()
+    bad.loc[bad.index[: int(len(bad) * 0.25)], "minimum_nights"] = np.nan
+    bad.loc[bad.index[: int(len(bad) * 0.05)], "bedrooms"] = np.nan
+    found = v.validate_table(bad)
+    assert has(found, "minimum_nights: only")
+    assert has(found, "bedrooms: only")
+
+
 def test_wrong_types_are_reported(table):
     bad = table.copy()
     bad["neighbourhood"] = 7  # numbers where text is expected
