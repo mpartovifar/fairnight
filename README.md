@@ -12,6 +12,7 @@ An end-to-end ML project: suggests a nightly price, with a typical range, for a 
 | | |
 |---|---|
 | **Try it** | [Live demo](https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/) · [Project site](https://mpartovifar.github.io/fairnight/) (EN, ES, DE) |
+| **Use the model in your project** | [Guide with a tested Flask API example](docs/USING_THE_MODEL.md) |
 | **Read the judgement calls** | [Model card](MODEL_CARD.md) · [ML Test Score self-review](docs/ml-test-score.md) |
 | **Everything else** | [Detailed README](readme_detailed.md) (data, method, reproduction, structure) · [Slides](docs/presentation-en.pptx) |
 

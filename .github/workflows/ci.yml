@@ -29,7 +29,7 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Security lint
-        run: bandit -q -r src app-streamlit scripts -ll
+        run: bandit -q -r src app-streamlit scripts examples -ll
       - name: Privacy check
         run: python scripts/check_private.py
       - name: Tests with coverage
