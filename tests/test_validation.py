@@ -110,3 +110,10 @@ def test_the_schema_covers_every_column_the_pipeline_writes():
     })
     built = dp.engineer_features(df, pd.Series({"A": 4.7, "B": 4.9}), np.array([[40.4168, -3.7038]]), df)
     assert set(built.columns) == set(v.SCHEMA)  # a new column must be added to the schema on purpose
+
+
+def test_the_market_index_must_be_a_plausible_nightly_price():
+    assert v.assert_market_index(150.6) == 150.6
+    for bad in (float("nan"), 0.0, 5000.0):
+        with pytest.raises(v.DataValidationError, match="market index"):
+            v.assert_market_index(bad)

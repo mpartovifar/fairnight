@@ -100,3 +100,42 @@ def test_main_writes_the_table_and_the_summary(raw_snapshot, snapshots, fast_mod
     assert frozen["mean_error_eur"] > 15 and frozen["range_coverage"] < 0.8  # the shift is visible
     summary = json.loads((models / "temporal-validation-summary.json").read_text(encoding="utf-8"))
     assert summary["current_snapshot"] == tm.CURRENT and summary["snapshots"][0]["file_sha256"]
+
+
+def test_score_adds_level_adjusted_columns_that_remove_a_pure_level_shift():
+    y = np.array([120.0, 180.0, 240.0])
+    pred = np.array([100.0, 150.0, 200.0])  # 20% too low everywhere: a level shift
+    out = tm.score(y, pred, pred, PRICE_RANGE, scale=1.2)
+    assert out["mean_error_eur"] == pytest.approx(30)
+    assert out["level_scale"] == 1.2
+    assert out["adj_model_mae_eur"] == pytest.approx(0, abs=1e-9)  # rescaling by the index ratio fixes it
+    assert out["adj_mean_error_eur"] == pytest.approx(0, abs=1e-9)
+    assert out["adj_range_coverage"] == 1.0 > out["range_coverage"]  # the range moves with the prediction
+    plain = tm.score(y, pred, pred, PRICE_RANGE)  # default scale: the adj_ columns equal the plain ones
+    assert plain["adj_model_mae_eur"] == pytest.approx(plain["model_mae_eur"]) and plain["level_scale"] == 1.0
+
+
+def test_the_snapshot_schema_tolerates_blank_bedrooms_but_not_other_gaps(snapshots):
+    first, _ = tables(snapshots)
+    blank = first.copy()
+    blank.loc[blank.index[: int(len(blank) * 0.2)], "bedrooms"] = np.nan  # studios left blank, as in June 2026
+    assert tm.snapshot_anomalies(blank) == []
+    blank.loc[blank.index[: int(len(blank) * 0.5)], "location_score"] = np.nan
+    assert tm.snapshot_anomalies(blank)
+
+
+def test_main_also_reports_level_adjusted_scores_and_the_blank_shares(raw_snapshot, snapshots, fast_models):
+    dp.main(raw_path=raw_snapshot["raw"], out_path=raw_snapshot["processed"], metro_path=raw_snapshot["metro"])
+    models = raw_snapshot["root"] / "models"
+    tr.main(table_path=raw_snapshot["processed"], train_path=raw_snapshot["root"] / "train.csv",
+            test_path=raw_snapshot["root"] / "test.csv", models_dir=models)
+    tm.main(models_dir=models, table_path=raw_snapshot["processed"], current_raw=raw_snapshot["raw"],
+            metro_path=raw_snapshot["metro"], snapshots=[{"name": "shifted", "path": snapshots["second"]}])
+
+    result = pd.read_csv(models / "temporal-validation.csv")
+    frozen = result[result["scenario"].str.startswith("frozen")].iloc[0]
+    assert frozen["level_scale"] > 1.1  # the shifted snapshot has a higher price level
+    assert abs(frozen["adj_mean_error_eur"]) < abs(frozen["mean_error_eur"])  # the adjustment removes part of the bias
+    summary = json.loads((models / "temporal-validation-summary.json").read_text(encoding="utf-8"))
+    assert summary["market_index_eur"]["shifted"] > summary["market_index_eur"][tm.CURRENT]
+    assert set(summary["snapshots"][0]["share_blank"]) == {"bedrooms", "beds", "bathrooms", "minimum_nights"}

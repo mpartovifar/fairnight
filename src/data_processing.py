@@ -23,6 +23,7 @@ RAW_PATH = Path("data/raw/listings.csv.gz")
 METRO_PATH = Path("data/raw/metro-stations/stations.json")  # OpenStreetMap (ODbL), via Overpass
 REVIEWS_PATH = Path("data/raw/reviews.csv.gz")
 OUT_PATH = Path("data/processed/listings-clean.csv")
+MARKET_INDEX_NAME = "market-index.json"  # written next to the table: the price level of the snapshot
 REVIEWS_OUT_PATH = Path("data/processed/review-aggregates.csv")
 SNAPSHOT_DATE = "2026-09-17"  # Inside Airbnb Madrid snapshot
 
@@ -97,6 +98,32 @@ def listing_density(lat, lon, all_lat, all_lon, radius_km: float = DENSITY_RADIU
         np.asarray(all_lat)[None, :], np.asarray(all_lon)[None, :],
     )
     return (d <= radius_km).sum(axis=1) - 1  # minus the listing itself
+
+
+def market_index(raw: pd.DataFrame) -> tuple:
+    """Price level of a snapshot: the median quoted price of ALL small entire homes in the whole file.
+
+    "Small entire home" = entire home, up to 2 guests, quote for a stay of up to MAX_QUOTE_NIGHTS nights, price
+    between PRICE_MIN and PRICE_MAX. It is taken before the central, rating and activity filters, and it needs
+    no label of the listings being predicted, so a user of the model can read it from a fresh snapshot.
+    The price level moves with the season and events (about 30 EUR between March, June and September 2026),
+    so a model trained on one snapshot is rescaled by index(new) / index(training) for another one.
+
+    Returns (index in EUR, number of listings it is based on)."""
+    price = parse_price(raw["price"])
+    nights = (
+        pd.to_datetime(raw["price_quote_checkout_date"]) - pd.to_datetime(raw["price_quote_checkin_date"])
+    ).dt.days
+    keep = (
+        (raw["room_type"] == "Entire home/apt") & (raw["accommodates"] <= 2) & (nights <= MAX_QUOTE_NIGHTS)
+        & price.between(PRICE_MIN, PRICE_MAX)
+    )
+    return float(price[keep].median()), int(keep.sum())
+
+
+def rescale(values, from_index: float, to_index: float):
+    """Move prices, or the lower and upper residuals of the typical range, from one price level to another."""
+    return np.asarray(values, dtype=float) * (to_index / from_index)
 
 
 def aggregate_reviews(path: Path = REVIEWS_PATH, snapshot: str = SNAPSHOT_DATE) -> pd.DataFrame:
@@ -210,11 +237,16 @@ def main(
     raw = pd.read_csv(raw_path, low_memory=False)
     segment = select_segment(raw, min_rating=min_rating)
     table = engineer_features(segment, neighbourhood_location_score(raw), load_metro(metro_path), raw)
-    from src.validation import assert_valid  # imported here: validation itself reads this module's constants
+    # imported here: validation itself reads this module's constants
+    from src.validation import assert_market_index, assert_valid
 
     assert_valid(table)  # stop on a table that does not match the schema, before it is saved
+    index, listings_in_index = market_index(raw)
+    assert_market_index(index)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path, index=False)
+    info = {"snapshot": SNAPSHOT_DATE, "market_index_eur": round(index, 2), "listings": listings_in_index}
+    (out_path.parent / MARKET_INDEX_NAME).write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     # reviews file next to the listings file, aggregates next to the main output
     reviews_path = raw_path.parent / REVIEWS_PATH.name if raw_path != RAW_PATH else REVIEWS_PATH
     reviews_out = out_path.parent / REVIEWS_OUT_PATH.name if out_path != OUT_PATH else REVIEWS_OUT_PATH

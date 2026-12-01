@@ -96,3 +96,13 @@ def test_the_final_model_loads_and_gives_a_plausible_price_for_a_typical_apartme
     row.update({c: 0 for c in meta["feature_columns"] if c.startswith("has_")})
     price = float(model.predict(pd.DataFrame([row])[meta["feature_columns"]])[0])
     assert np.isfinite(price) and 20 <= price <= 300
+
+
+def test_the_committed_metadata_records_the_price_level_the_model_was_trained_at():
+    meta = json.loads((MODELS / "app-metadata.json").read_text(encoding="utf-8"))
+    summary = json.loads((MODELS / "temporal-validation-summary.json").read_text(encoding="utf-8"))
+    assert 60 <= meta["market_index_eur"] <= 400  # a plausible nightly price
+    # the temporal check rescales from the same level that the model was trained at
+    assert summary["market_index_eur"][summary["current_snapshot"]] == meta["market_index_eur"]
+    assert meta["market_index_snapshot"] == summary["current_snapshot"]
+
