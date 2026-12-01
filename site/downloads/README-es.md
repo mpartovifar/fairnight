@@ -74,7 +74,7 @@ Los datos no deben republicarse, por eso **no se guardan en este repositorio**. 
 | Valoración de 4,0 o más | 2.368 |
 | A menos de 1,3 km de la Puerta del Sol (final) | 1.209 |
 
-Para la comprobación temporal (`python -m src.temporal`, opcional) descarga también la captura anterior, [`listings.csv.gz` del 2026-06-20](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20/data/listings.csv.gz), en `data/raw/snapshots/2026-06-20/`. Existe una captura del 2025-12-14, pero su columna de precio está vacía y no se puede usar.
+Para la comprobación temporal (`python -m src.temporal`, opcional) descarga también la captura anterior, [`listings.csv.gz` del 2026-06-20](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-06-20/data/listings.csv.gz), en `data/raw/snapshots/2026-06-20/`. Existe una captura del 2025-12-14, pero su columna de precio está vacía y no se puede usar. Los experimentos de `experiments/` (opcionales) usan además la captura del [2026-03-24](https://data.insideairbnb.com/spain/comunidad-de-madrid/madrid/2026-03-24/data/listings.csv.gz), en `data/raw/snapshots/2026-03-24/`.
 
 Las coordenadas de las estaciones de metro vienen de los colaboradores de OpenStreetMap (ODbL), descargadas con la API Overpass:
 
@@ -154,6 +154,7 @@ site/            sitio de una página del proyecto (python site/build.py lo rege
 - No se usan datos personales. A propósito no se valoraron los barrios según quién vive en ellos.
 - **Barrios no vistos (solo el centro):** dejando fuera un barrio cada vez, el error es unos 2,4 EUR mayor que con una división aleatoria (39,2 frente a 36,7 EUR), y aún 1,1 EUR menor que una referencia que ignora la ubicación. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
 - **A lo largo del tiempo (una captura anterior, junio de 2026):** el nivel de precios se movió unos 30 EUR en tres meses, el error fue de 42 a 50 EUR entre capturas frente a 32 a 37 EUR dentro de una, y el modelo no tuvo una ventaja constante sobre la mediana del barrio. El rango habitual cubrió del 57 al 73 % en lugar del 80 %. Hay que reentrenar con datos recientes para cada captura o temporada. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
+- **Más datos y un ajuste del nivel de precios (exploratorio):** añadir capturas anteriores al entrenamiento o usar variables de distancia y densidad no ayudó con claridad (32,7 a 33,2 EUR frente a 33,2 EUR). Modelar el nivel de precios elimina el sesgo entre capturas (el error medio baja de hasta 34 EUR a como mucho 5 EUR) y sube la cobertura del rango en seis de siete casos, pero en anuncios totalmente nuevos el modelo supera a una referencia que conoce el nivel solo en 0,4 a 1,2 EUR (1 a 3 %, no significativo). El modelo publicado no cambia. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
 - **Aún sin probar:** una comparación año contra año y la zona fuera del centro. El test principal es un 20 % aleatorio de una sola captura.
 - El rango de la demo tiene el mismo ancho para todos los anuncios (unos 118 EUR). Cubrió el 85 % de los anuncios de test (intervalo del 95 %: 80 a 89 %) y el 80 % en el tercio más alto de precios predichos (70 a 87 %), una diferencia que no está establecida estadísticamente. Véase la [ficha del modelo](MODEL_CARD.md) (en inglés).
 
