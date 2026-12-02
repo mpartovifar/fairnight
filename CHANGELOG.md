@@ -40,6 +40,7 @@
 
 ### Fixes
 
+- harden the FastAPI example and its Docker image
 - accept the blank values found in a fresh September 2026 download
 - split the Pages workflow into build and deploy jobs
 - say clearly that the data links go to Inside Airbnb
@@ -64,6 +65,15 @@
 
 ### Documentation
 
+- point the demo links at the reconnected Streamlit app
+- record that the Docker image was built and run
+- add deployment guides and a FastAPI example with Docker and monitoring
+- refresh site downloads after the model guide links
+- add guide for reusing the model
+- add Pages badge to README
+- add language switcher to README
+- add community health files and GitHub templates
+- refresh the changelog
 - rebalance the decks to about 70% business and 30% technical
 - add a business-value slide and an ROI line to the decks
 - report the level-adjusted temporal results
@@ -95,11 +105,19 @@
 
 ### Continuous integration
 
+- harden PR automation
+- add PR labelling, assignment and label sync automation
 - add a privacy check for machine paths and private folders
 - add github actions workflow and mit licence
 
 ### Chores
 
+- keep Dependabot off the model's pinned versions
+- bump actions/setup-python from 5.6.0 to 7.1.0
+- bump actions/configure-pages from 5.0.0 to 6.0.0
+- bump actions/deploy-pages from 4.0.5 to 5.0.1
+- bump actions/checkout from 4.4.0 to 7.0.1
+- bump actions/upload-pages-artifact from 3.0.1 to 5.0.0
 - ignore the course brief, personal tool settings and office lock files
 - add a clean tech stack document
 - ignore more local, secret and editor files
