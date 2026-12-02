@@ -80,7 +80,7 @@ curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -
 
 What the image does:
 
-- Starts from `python:3.12-slim`, **pinned by digest**, so every build uses the same base. Dependabot proposes digest updates weekly.
+- Starts from `python:3.12-slim`, **pinned by digest**, so every build uses the same base. Dependabot proposes new 3.12 digests weekly and is set to skip newer Python versions.
 - Installs the packages from a **lock file with hashes** (`requirements.txt`, generated from `requirements.in`). pip refuses any package that is not listed or whose hash does not match.
 - Installs `libgomp1`, which LightGBM needs and the slim image lacks.
 - Copies only `app.py`, `monitor.py` and the four model files. `.dockerignore` is an allow-list, so nothing else (a local `.env`, `data/`, `.git`) reaches the build.
@@ -103,7 +103,7 @@ cd examples/fastapi-api
 pip-compile --generate-hashes --strip-extras --output-file=requirements.txt requirements.in
 ```
 
-Keep lightgbm, scikit-learn, pandas, numpy and joblib at the versions the model was built with: a test checks this.
+Keep lightgbm, scikit-learn, pandas, numpy and joblib at the versions the model was built with: a test checks this, and Dependabot is set to skip them. Upgrading any of them means retraining the model and shipping the new model files.
 
 The CI job `docker` in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) builds this image on every push and pull request. It starts the container with an API key, then checks that a prediction works, that requests without the key and invalid input are refused, that `/docs` is off, that the app runs as the non-root user and cannot change its code, that the Docker `HEALTHCHECK` reports healthy, and that the monitor reads the logs.
 

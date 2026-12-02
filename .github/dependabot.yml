@@ -8,6 +8,13 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      # The pickled model was built with these versions; upgrading them means retraining.
+      - dependency-name: "lightgbm"
+      - dependency-name: "scikit-learn"
+      - dependency-name: "pandas"
+      - dependency-name: "numpy"
+      - dependency-name: "joblib"
   - package-ecosystem: pip
     directory: "/app-streamlit"
     schedule:
@@ -15,6 +22,13 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      # The pickled model was built with these versions; upgrading them means retraining.
+      - dependency-name: "lightgbm"
+      - dependency-name: "scikit-learn"
+      - dependency-name: "pandas"
+      - dependency-name: "numpy"
+      - dependency-name: "joblib"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
@@ -29,6 +43,13 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      # The pickled model was built with these versions; upgrading them means retraining.
+      - dependency-name: "lightgbm"
+      - dependency-name: "scikit-learn"
+      - dependency-name: "pandas"
+      - dependency-name: "numpy"
+      - dependency-name: "joblib"
   - package-ecosystem: docker
     directory: "/examples/fastapi-api"
     schedule:
@@ -36,3 +57,7 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      # The model's libraries are pinned for Python 3.12: take only new 3.12 image digests.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
