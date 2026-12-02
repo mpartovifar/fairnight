@@ -13,7 +13,7 @@ Un proyecto de aprendizaje automático que sugiere un precio por noche, con un r
 | | |
 |---|---|
 | **Sitio del proyecto** | <https://mpartovifar.github.io/fairnight/es/index.html> (español, inglés, alemán) |
-| **Demo en directo** | <https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/> |
+| **Demo en directo** | <https://fairnight-6v5dm3nmbp2qjruylb5xrb.streamlit.app/> |
 | **Presentación** | [Español](docs/presentation-es.pptx) · [English](docs/presentation-en.pptx) · [Deutsch](docs/presentation-de.pptx) |
 | **Ficha del modelo** | [MODEL_CARD.md](MODEL_CARD.md) (en inglés) |
 
