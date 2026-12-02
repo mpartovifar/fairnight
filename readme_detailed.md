@@ -15,7 +15,7 @@ A machine learning project that suggests a nightly price, with a typical range, 
 | | |
 |---|---|
 | **Project site** | <https://mpartovifar.github.io/fairnight/> (English, Spanish, German) |
-| **Live demo** | <https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/> |
+| **Live demo** | <https://fairnight-6v5dm3nmbp2qjruylb5xrb.streamlit.app/> |
 | **Presentation** | [English](docs/presentation-en.pptx) · [Español](docs/presentation-es.pptx) · [Deutsch](docs/presentation-de.pptx) |
 | **Model card** | [MODEL_CARD.md](MODEL_CARD.md) |
 

@@ -13,7 +13,7 @@ Ein Machine-Learning-Projekt, das einen Preis pro Nacht mit einer typischen Span
 | | |
 |---|---|
 | **Projektseite** | <https://mpartovifar.github.io/fairnight/de/index.html> (Deutsch, Englisch, Spanisch) |
-| **Live-Demo** | <https://fairnight-mmom3wkdvxddsuf2wmmb5h.streamlit.app/> |
+| **Live-Demo** | <https://fairnight-6v5dm3nmbp2qjruylb5xrb.streamlit.app/> |
 | **Präsentation** | [Deutsch](docs/presentation-de.pptx) · [English](docs/presentation-en.pptx) · [Español](docs/presentation-es.pptx) |
 | **Modellkarte** | [MODEL_CARD.md](MODEL_CARD.md) (auf Englisch) |
 
