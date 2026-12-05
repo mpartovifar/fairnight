@@ -199,6 +199,16 @@ def load_artifacts():
     return model, price_range, meta, stats
 
 
+def band(price_range: dict, price: float) -> tuple:
+    """Typical range around a predicted price. Same formula as src/prediction_range.py, copied so that this file
+    runs on its own: the half-width follows the model's past errors at that price (older range files without
+    the scale keys fall back to the fixed band)."""
+    if "scale_slope" not in price_range:
+        return price + price_range["lower_residual"], price + price_range["upper_residual"]
+    scale = max(price_range["scale_slope"] * price + price_range["scale_intercept"], price_range["scale_floor"])
+    return price + price_range["lower_z"] * scale, price + price_range["upper_z"] * scale
+
+
 def level_scale(level, index) -> float:
     """Factor that moves a price from the training snapshot's level to the level the user entered.
 
@@ -272,9 +282,11 @@ def main():
     row = build_row(meta, area, kind == "studio", guests, beds, bathrooms, min_nights, property_type, amenities)
     scale = level_scale(level, index)  # 1.0 unless the user entered another price level
     # keep everything inside the price band the model was trained on, with low <= price <= high
-    price = min(max(float(model.predict(row)[0]) * scale, MIN_PRICE_EUR), MAX_PRICE_EUR)
-    low = min(price, max(MIN_PRICE_EUR, price + price_range["lower_residual"] * scale))
-    high = max(price, min(MAX_PRICE_EUR, price + price_range["upper_residual"] * scale))
+    raw = float(model.predict(row)[0])  # at the price level of the training snapshot
+    price = min(max(raw * scale, MIN_PRICE_EUR), MAX_PRICE_EUR)
+    band_low, band_high = band(price_range, raw)  # the range is built at that level, then rescaled with the price
+    low = min(price, max(MIN_PRICE_EUR, band_low * scale))
+    high = max(price, min(MAX_PRICE_EUR, band_high * scale))
 
     st.subheader(t["result"])
     c1, c2 = st.columns(2)

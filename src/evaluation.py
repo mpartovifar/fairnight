@@ -66,7 +66,8 @@ def add_interval_columns(groups: pd.DataFrame, price_range: dict) -> pd.DataFram
 
     n_inside: listings inside the range. coverage_ci_low/high: 95% Wilson interval of the coverage.
     range_width_eur: the mean width of the demo range in the group; it is filled in by the caller when the band
-    depends on the predicted price, and is the fixed band width otherwise. small_group: fewer than MIN_GROUP test listings, so do not read much into the numbers.
+    depends on the predicted price, and is the fixed band width otherwise. small_group: fewer than MIN_GROUP
+    test listings, so do not read much into the numbers.
     """
     out = groups.copy()
     out["n_inside"] = (out["range_coverage"] * out["n"]).round().astype(int)

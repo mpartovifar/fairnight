@@ -41,6 +41,16 @@ def load_verified(models_dir: Path, name: str):
     return joblib.load(models_dir / name)
 
 
+def band(price_range: dict, price: float) -> tuple:
+    """Typical range around a predicted price. Same formula as src/prediction_range.py, copied so that this file
+    runs on its own: the half-width follows the model's past errors at that price (older range files without
+    the scale keys fall back to the fixed band)."""
+    if "scale_slope" not in price_range:
+        return price + price_range["lower_residual"], price + price_range["upper_residual"]
+    scale = max(price_range["scale_slope"] * price + price_range["scale_intercept"], price_range["scale_floor"])
+    return price + price_range["lower_z"] * scale, price + price_range["upper_z"] * scale
+
+
 def one_of(body: dict, key: str, allowed, default=None):
     value = body.get(key, default)
     if value is None:
@@ -107,8 +117,9 @@ def create_app(models_dir=None) -> Flask:
         except BadRequest as error:
             return jsonify(error=str(error)), 400
         price = min(max(float(model.predict(row)[0]), MIN_PRICE_EUR), MAX_PRICE_EUR)
-        low = min(price, max(MIN_PRICE_EUR, price + price_range["lower_residual"]))
-        high = max(price, min(MAX_PRICE_EUR, price + price_range["upper_residual"]))
+        raw_low, raw_high = band(price_range, price)
+        low = min(price, max(MIN_PRICE_EUR, raw_low))
+        high = max(price, min(MAX_PRICE_EUR, raw_high))
         return jsonify(price_eur=round(price), range_eur={"low": round(low), "high": round(high)},
                        note="A reference range for a first-time host, not an exact price. "
                             "Prices are at the September 2026 level.")

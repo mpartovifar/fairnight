@@ -23,7 +23,7 @@ Copy these four files from [`models/`](../models/) and keep them in one folder:
 |---|---|
 | `final-model.pkl` | The model |
 | `SHA256SUMS` | Checksums, used to check the pickle before it is opened |
-| `prediction-range.json` | The typical range, as an error below and above the prediction |
+| `prediction-range.json` | The typical range: a band whose width follows the predicted price (`scale_*`, `lower_z`, `upper_z`), plus the fixed band (`lower_residual`, `upper_residual`) as a reference |
 | `app-metadata.json` | The input columns, valid neighbourhoods with their location scores, and valid property types |
 
 ## 2. Install the same versions
@@ -82,8 +82,10 @@ row = pd.DataFrame([{
 
 # 3. Price and typical range (clipped to the 20 to 300 EUR the model was trained on).
 price = min(max(float(model.predict(row)[0]), 20), 300)
-low = max(20, price + price_range["lower_residual"])
-high = min(300, price + price_range["upper_residual"])
+# The band follows the model's past errors at this price (a bit narrower for cheap listings, wider for dear ones).
+scale = max(price_range["scale_slope"] * price + price_range["scale_intercept"], price_range["scale_floor"])
+low = max(20, price + price_range["lower_z"] * scale)
+high = min(300, price + price_range["upper_z"] * scale)
 print(f"suggested price: {price:.0f} EUR, typical range {low:.0f} to {high:.0f} EUR")
 ```
 
@@ -108,7 +110,7 @@ curl -X POST http://127.0.0.1:5000/predict \
 Example response (the values depend on the committed model):
 
 ```json
-{"price_eur": 150, "range_eur": {"high": 215, "low": 98}, "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level."}
+{"price_eur": 150, "range_eur": {"high": 212, "low": 101}, "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level."}
 ```
 
 Invalid input gets HTTP 400 and a message, for example `{"error": "'neighbourhood' must be one of ['Embajadores', ...]"}`.

@@ -49,3 +49,23 @@ def test_the_committed_range_is_conditional_and_centred_on_the_fixed_band():
     assert (np.diff(high - low) > 0).all()
     fixed = price_range["upper_residual"] - price_range["lower_residual"]
     assert (high - low)[1] == pytest.approx(fixed, rel=0.2)  # near the middle, the two bands agree
+
+
+def _load(path: Path, name: str):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.mark.parametrize("path", ["examples/flask-api/app.py", "examples/fastapi-api/app.py"])
+def test_the_standalone_copies_of_the_band_agree_with_the_library(path):
+    pytest.importorskip("flask" if "flask" in path else "fastapi")
+    module = _load(MODELS.parent / path, "copy_" + path.split("/")[1].replace("-", "_"))
+    price_range = json.loads((MODELS / "prediction-range.json").read_text(encoding="utf-8"))
+    for price in (60.0, 120.0, 180.0, 290.0):
+        want = pr.interval(price_range, price)
+        assert module.band(price_range, price) == pytest.approx((float(want[0]), float(want[1])))
+    fixed = {"lower_residual": -10.0, "upper_residual": 12.0}
+    assert module.band(fixed, 100.0) == (90.0, 112.0)
