@@ -228,6 +228,27 @@ Limits: three snapshots from one year, all in the central core; time and season 
 
 Data note: a fresh download of the 17 September 2026 listings file gives the same 1,209 modelling rows as the README, but about 11% of their `minimum_nights` values and one `bedrooms` value are blank. The validation schema first required at most 10% and no blanks, so `python -m src.data_processing` stopped on it; the thresholds are now at least 80% and 99% present. The schema thresholds had been set on an earlier download; whether Inside Airbnb re-issued the file was not checked. The experiments above do not call the schema check and impute the blanks, as the released pipeline does.
 
+## Sensitivity to the segment (exploratory, not in the released model)
+
+The model is built for central, active, well-rated, small entire apartments. That is a narrow slice, and a first-time host may be outside it. The rating threshold has a sensitivity check (notebook 03, section 8). `python -m experiments.segment_sensitivity` adds the other two choices: the distance from Puerta del Sol and the "small apartment" rule. For each variant the table is rebuilt with the same code, and LightGBM (with the hyperparameters of the released model, not re-tuned) is compared with the neighbourhood-median baseline by 5-fold cross-validation on the training part of a random 80/20 split. The test part is not used. Results are in `models/segment-sensitivity.csv`.
+
+| Segment | Rows | Neighbourhoods | CV MAE model (EUR) | CV MAE baseline (EUR) | Gain (EUR, %) |
+|---|---|---|---|---|---|
+| **Released:** 1.3 km, up to 2 guests and 1 bedroom | 1,209 | 11 | 37.1 | 40.3 | 3.2 (8.0%) |
+| Radius 2.0 km | 1,440 | 19 | 37.2 | 40.3 | 3.1 (7.8%) |
+| Radius 3.0 km | 1,650 | 33 | 36.4 | 39.8 | 3.4 (8.6%) |
+| All of Madrid (no radius) | 2,368 | 100 | 34.8 | 37.8 | 3.1 (8.1%) |
+| Up to 4 guests and 2 bedrooms | 2,931 | 13 | 35.9 | 40.0 | 4.1 (10.2%) |
+| No size limit (all entire homes) | 3,505 | 13 | 35.5 | 41.9 | 6.4 (15.3%) |
+| Radius 3.0 km, up to 4 guests and 2 bedrooms | 4,027 | 37 | 36.0 | 40.5 | 4.6 (11.2%) |
+
+What this shows:
+- **The advantage over the baseline does not depend on the radius or the size rule.** It is about 3 EUR (8%) at every radius and grows to 4 to 6 EUR (10 to 15%) when larger apartments are allowed, where the neighbourhood median is a poorer guess because prices vary more. The paired Wilcoxon p-value is below 0.001 in every row (a rough check, since the folds share data).
+- **The released segment is not an unusually easy one for the model.** Its gain is at the low end.
+- **Absolute errors are not comparable across rows**: the price level and spread differ (the median training price goes from 152 to 185 EUR).
+
+What it does not show: how the model behaves in a neighbourhood it has not seen in the wider areas (the spatial check covers the centre only), and whether the demo would be accurate there. The demo still refuses to answer outside the six covered neighbourhoods.
+
 ## Ethical considerations
 
 - **Data:** public listing data only, no personal data in the model. Host names in the raw files are not used. Photos were not fetched (see `DATA_NOTICE.md`). The saved k-nearest-neighbours model (not the final model) stores a transformed, de-identified copy of the training rows, as every such model does; the other model files do not.

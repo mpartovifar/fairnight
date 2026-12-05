@@ -33,6 +33,7 @@ Held-out test of 242 listings, used once. Error is the mean absolute error in EU
 
 | Check | Result |
 |---|---|
+| Wider segment: radius 2 to 3 km, all of Madrid, up to 4 guests and 2 bedrooms, any size | Edge over the neighbourhood median stays about 3 EUR (8%) at every radius and grows to 4 to 6 EUR (10 to 15%) when larger apartments are allowed (cross-validation only) |
 | Neighbourhood never seen in training | Error is 2.4 EUR higher (39.2 vs 36.7 EUR); still 1.1 EUR better than a location-free baseline |
 | Another point in time (June vs September 2026) | The price level moved about 30 EUR; error 42 to 50 EUR, range coverage 57 to 73% |
 | Same, after rescaling by a market index of each snapshot | Bias gone (mean error within 3 EUR), error 36 to 40 EUR, coverage 67 to 84%. **But the edge over the neighbourhood median shrinks to about 1 EUR on new listings (p = 0.18).** The demo has a price-level field for this |
