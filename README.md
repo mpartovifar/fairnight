@@ -26,7 +26,7 @@ Held-out test of 242 listings, used once. Error is the mean absolute error in EU
 | Baseline: median price of the neighbourhood | 36.2 EUR | 32.8 to 40.1 |
 
 - **3.0 EUR (8.4%) better than the baseline**, paired Wilcoxon p = 0.008. R² is about 0.13.
-- The 80% range is about 118 EUR wide and covered 85% of test listings.
+- The 80% range is about 118 EUR wide on average (110 EUR for the cheapest third of predictions, 126 EUR for the dearest) and covered 85% of test listings.
 - **What this is worth:** a reference region for a first-time host, not an exact price. The improvement is real but modest, and the rest of this page is about where it holds and where it does not.
 
 ## How far I tested it, and what I found
@@ -54,7 +54,7 @@ The headline 8.4% is the optimistic case (random split, one snapshot). On new li
 ## Limits
 
 - Central Madrid only (about 1.3 km from Puerta del Sol), 1,209 listings, quoted not realised prices, one training snapshot.
-- Cheap listings are overestimated and expensive ones underestimated; the range has the same width for everyone.
+- Cheap listings are overestimated and expensive ones underestimated; the range widens with the predicted price, but only a little (110 to 126 EUR), because the error grows only weakly with the price.
 - No year-on-year test and nothing outside the centre. Adding earlier snapshots or Barcelona was explored; it did not clearly help.
 
 ## Run it

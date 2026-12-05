@@ -101,7 +101,7 @@ Die Ablehnung im dritten Fall ist gewollt. Das Werkzeug nennt nur dort einen Pre
 
 ## Eine Forschungsrichtung
 
-Über das Produkt hinaus fällt eine Frage auf: **Lässt sich die typische Spanne verlässlicher machen?** Heute ist die Spanne für günstige und teure Wohnungen gleich breit und für die teuren etwas weniger verlässlich. Ein naheliegender nächster Schritt ist eine Spanne, die sich dem Preis anpasst, und ein Test, ob sie auch in späteren Monaten und in einer anderen Stadt wie Barcelona hält. Damit würde aus „es funktioniert für das Zentrum von Madrid im September 2026“ ein Beleg dafür, wie weit man ihm vertrauen kann. Das ist künftige Arbeit; Fotos der Wohnungen könnten die Qualität ergänzen, die das Werkzeug heute nicht sieht, aber nur mit Erlaubnis der Rechteinhaber.
+Über das Produkt hinaus fällt eine Frage auf: **Lässt sich die typische Spanne verlässlicher machen?** Die Spanne folgt jetzt dem vorhergesagten Preis, für günstige etwas schmaler und für teure breiter, doch der Gewinn ist klein, weil das Modell wenig vom Preis erklärt. Ein naheliegender nächster Schritt sind je Segment angepasste Intervalle (konforme Vorhersage), und ein Test, ob sie auch in späteren Monaten und in einer anderen Stadt wie Barcelona hält. Damit würde aus „es funktioniert für das Zentrum von Madrid im September 2026“ ein Beleg dafür, wie weit man ihm vertrauen kann. Das ist künftige Arbeit; Fotos der Wohnungen könnten die Qualität ergänzen, die das Werkzeug heute nicht sieht, aber nur mit Erlaubnis der Rechteinhaber.
 
 ## Wo es mehr gibt
 

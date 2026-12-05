@@ -41,7 +41,7 @@ Evaluated once on 242 listings not used for training or model choice. Error is t
 - The model is about **3.0 EUR (8.4%) better** than the baseline (paired Wilcoxon p = 0.008); R² is about 0.13.
 - Six models (Ridge, KNN, Random Forest, Gradient Boosting, XGBoost, LightGBM) are not clearly different; their cross-validation intervals overlap (a rough check, not a formal test of equality). XGBoost has the lowest test error (32.7 EUR), but LightGBM was chosen beforehand by cross-validation.
 - A dishwasher and an elevator are the strongest signals (permutation importance). They probably stand in for building quality; they are associations, not causes.
-- The typical 80% range is about 118 EUR wide and covered 85% of the test listings.
+- The typical 80% range is about 118 EUR wide on average (110 EUR in the lowest third of predicted prices, 126 EUR in the highest) and covered 85% of the test listings.
 
 ## Data
 
@@ -159,7 +159,7 @@ site/            one-page project site (python site/build.py regenerates it)
 - **Over time (one earlier snapshot, June 2026):** the price level moved by about 30 EUR in three months, the error was 42 to 50 EUR across snapshots against 32 to 37 EUR inside one, and the model had no consistent advantage over the neighbourhood median. The typical range covered 57 to 73% instead of 80%. Retrain on fresh data for each snapshot or season. See the [model card](MODEL_CARD.md). Rescaling by a market index of each snapshot (the median quoted price of all small entire homes in the file) removes the level bias: the mean error falls from about 30 EUR to within 3 EUR, the error to 36 to 40 EUR and the range coverage to 67 to 84%, but the model is then no better than the neighbourhood median on June listings, and only 1.0 EUR better on new September listings (not significant).
 - **More data and a price-level adjustment (exploratory):** adding the earlier snapshots to the training data, or distance and density features, did not clearly help (32.7 to 33.2 EUR against 33.2 EUR). Modelling the price level removes the bias across snapshots (the mean error falls from as much as 34 EUR to within 5 EUR) and raises the range coverage in six of seven cases, but on brand-new listings the model beats a level-aware baseline by only 0.4 to 1.2 EUR (1 to 3%, not significant). The released model is unchanged. See the [model card](MODEL_CARD.md).
 - **Not tested yet:** a year-on-year comparison and the area outside the centre. The main test set is a random 20% of one snapshot.
-- The demo range has the same width for every listing (about 118 EUR). It covered 85% of the test listings (95% interval 80 to 89%) and 80% in the top third of predicted prices (70 to 87%), a difference that is not statistically established. See the [model card](MODEL_CARD.md).
+- The demo range depends on the predicted price (about 110 EUR wide in the lowest third of predictions, 126 EUR in the highest; 118 EUR on average). It covered 85% of the test listings (95% interval 80 to 89%), 88% in the lowest third of predicted prices (79 to 93%) and 83% in the highest (73 to 89%). With the earlier fixed band the top third was at 80%; the difference between the two is not statistically established. The errors grow only weakly with the price (correlation 0.09), so the band cannot be much tighter for modest listings. See the [model card](MODEL_CARD.md).
 
 Intended use, out-of-scope uses and results by group are in the [model card](MODEL_CARD.md).
 

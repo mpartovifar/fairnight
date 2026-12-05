@@ -34,7 +34,7 @@ Format after *Model Cards for Model Reporting* (Mitchell et al., 2019). Numbers 
 
 - **Primary: mean absolute error (MAE) in EUR per night.** It is easy to explain to a host. RMSE and R² are secondary.
 - **Baseline:** predict the median price of the listing's neighbourhood.
-- **Range:** the 10th to 90th percentile of out-of-fold residuals on the training data (-52.6 to +65.1 EUR), meant to cover about 8 in 10 listings.
+- **Range:** 10th to 90th percentile of out-of-fold residuals on the training data, with a width that follows the predicted price (about 99 EUR wide at a predicted 110 EUR, 111 EUR at 150 and 126 EUR at 200; the fixed band is -52.6 to +65.1 EUR, 118 EUR wide), meant to cover about 8 in 10 listings.
 
 ## Evaluation data
 
@@ -62,47 +62,58 @@ The gain is 3.0 EUR (8.4%), paired Wilcoxon p = 0.008. RMSE is 42.9 EUR and R² 
 | Group | n | MAE (EUR) | Bias (EUR) | Range coverage |
 |---|---|---|---|---|
 | Embajadores | 72 | 33.2 | +5.1 | 83% |
-| Universidad | 49 | 36.4 | +4.9 | 84% |
+| Universidad | 49 | 36.4 | +4.9 | 88% |
 | Cortes | 31 | 38.5 | -7.3 | 77% |
-| Palacio | 31 | 27.3 | +1.6 | 90% |
+| Palacio | 31 | 27.3 | +1.6 | 87% |
 | Justicia | 27 | 33.9 | -0.2 | 85% |
 | Sol | 26 | 26.2 | -5.6 | 92% |
 | One bedroom | 189 | 33.5 | +4.7 | 85% |
 | Studio | 53 | 32.3 | -11.4 | 85% |
-| Predicted price: low third | 81 | 31.2 | +4.9 | 89% |
+| Predicted price: low third | 81 | 31.2 | +4.9 | 88% |
 | Predicted price: middle third | 80 | 31.0 | +5.5 | 85% |
-| Predicted price: high third | 81 | 37.3 | -6.8 | 80% |
+| Predicted price: high third | 81 | 37.3 | -6.8 | 83% |
 
 *Bias is the mean of (actual minus predicted): a negative number means the model **over**-predicts.*
 
 What this shows:
 - **Studios are over-predicted by about 11 EUR on average.**
-- **Errors are larger for expensive listings, and the range may be less reliable there.** Coverage is 80% for the top third of predictions against 89% for the bottom third, but the 95% intervals (70 to 87% and 80 to 94%) overlap (Fisher exact p = 0.19), so this is suggestive, not established. The residuals correlate with the actual price (Spearman 0.85): the model overestimates cheap listings and underestimates expensive ones.
+- **Errors are larger for expensive listings, and the range may be less reliable there.** With the price-dependent range, coverage is 83% for the top third of predictions against 88% for the bottom third (95% intervals 73 to 89% and 79 to 93%), so the gap is smaller than with the earlier fixed band (80% against 89%), but the intervals overlap, so this is suggestive, not established. The residuals correlate with the actual price (Spearman 0.85): the model overestimates cheap listings and underestimates expensive ones.
 - Cortes has the largest error and the lowest range coverage (77%, 95% interval 60 to 89%, 31 listings), which is not distinguishable from the other neighbourhoods (p = 0.28).
 - Each group has few listings, so differences between neighbourhoods are suggestive, not established.
 
 ## Range uncertainty
 
-The demo's typical range is **the same width for every listing**: -52.6 to +65.1 EUR around the prediction, 117.7 EUR wide. It is the 10th to 90th percentile of out-of-fold errors on the training data, so it aims at 80% coverage. On the 242 test listings it covered 85% (95% interval 80 to 89%), consistent with that aim.
+The demo's typical range **depends on the predicted price**. It is the 10th to 90th percentile of out-of-fold errors on the training data, so it aims at 80% coverage, but the errors are first divided by a scale that grows with the predicted price (a straight line fitted to the absolute out-of-fold errors: about 20.7 EUR plus 0.096 per EUR of predicted price, with a floor of 18.5 EUR). The band is therefore a little narrower for a modest apartment and a little wider for a large one: about 110 EUR wide in the lowest third of predictions, 118 EUR in the middle and 126 EUR in the highest. The fixed band used earlier (-52.6 to +65.1 EUR, 117.7 EUR wide) is still stored in `models/prediction-range.json` as a reference. On the 242 test listings the range covered 85% (95% interval 80 to 89%), consistent with the aim.
 
-Coverage by group, with a 95% Wilson interval (groups with fewer than 25 test listings are in `models/test-by-group.csv`, flagged `small_group`):
+**How the method was chosen (training data only, the test set stayed sealed).** The errors of this model grow only weakly with the predicted price (correlation between the absolute error and the predicted price: 0.09), so the gain is modest. Four bands were compared by calibrating on four folds of out-of-fold residuals and checking coverage on the fifth, repeated 20 times:
 
-| Group | n | Inside the range | Coverage | 95% interval |
-|---|---|---|---|---|
-| All test listings | 242 | 205 | 85% | 80 to 89% |
-| Embajadores | 72 | 60 | 83% | 73 to 90% |
-| Universidad | 49 | 41 | 84% | 71 to 91% |
-| Cortes | 31 | 24 | 77% | 60 to 89% |
-| Palacio | 31 | 28 | 90% | 75 to 97% |
-| Justicia | 27 | 23 | 85% | 68 to 94% |
-| Sol | 26 | 24 | 92% | 76 to 98% |
-| One-bedroom apartments | 189 | 160 | 85% | 79 to 89% |
-| Studios | 53 | 45 | 85% | 73 to 92% |
-| Predicted price: low third | 81 | 72 | 89% | 80 to 94% |
-| Predicted price: middle third | 80 | 68 | 85% | 76 to 91% |
-| Predicted price: high third | 81 | 65 | 80% | 70 to 87% |
+| Band | Coverage, low / mid / high third | Width, low / mid / high third (EUR) |
+|---|---|---|
+| Fixed (before) | 84 / 79 / 77% | 117 / 117 / 117 |
+| Proportional to the price | 76 / 78 / 85% | 99 / 117 / 138 |
+| Three bins by predicted price | 79 / 79 / 79% | 111 / 117 / 120 |
+| **Scaled by a fitted line (used)** | 81 / 78 / 80% | 109 / 117 / 126 |
 
-Because the width is fixed, the range cannot be tighter for cheap listings or wider for expensive ones. That is the likely reason for the weaker coverage at the top of the price range, and the main way this part could improve: a range that adapts to the price, for example intervals fitted separately for each predicted-price band (conformal prediction). That has **not** been built or tested here.
+The proportional band swings too far the other way. The three-bin band has the most even coverage but jumps at the bin edges, so the smooth scaled band was used; its coverage stays within 2 points of 80% in every third.
+
+Coverage by group on the test set, with a 95% Wilson interval (groups with fewer than 25 test listings are in `models/test-by-group.csv`, flagged `small_group`):
+
+| Group | n | Inside the range | Coverage | 95% interval | Mean width (EUR) |
+|---|---|---|---|---|---|
+| All test listings | 242 | 206 | 85% | 80 to 89% | 118 |
+| Embajadores | 72 | 60 | 83% | 73 to 90% | 114 |
+| Universidad | 49 | 43 | 88% | 76 to 94% | 118 |
+| Cortes | 31 | 24 | 77% | 60 to 89% | 121 |
+| Palacio | 31 | 27 | 87% | 71 to 95% | 119 |
+| Justicia | 27 | 23 | 85% | 68 to 94% | 119 |
+| Sol | 26 | 24 | 92% | 76 to 98% | 122 |
+| One-bedroom apartments | 189 | 161 | 85% | 79 to 90% | 119 |
+| Studios | 53 | 45 | 85% | 73 to 92% | 116 |
+| Predicted price: low third | 81 | 71 | 88% | 79 to 93% | 110 |
+| Predicted price: middle third | 80 | 68 | 85% | 76 to 91% | 118 |
+| Predicted price: high third | 81 | 67 | 83% | 73 to 89% | 126 |
+
+What this does and does not do. It makes the band depend on the predicted price, which is what the error pattern allows. It does not make the band depend on anything else: a single apartment can still be much cheaper or dearer than its prediction, and the range is still about 110 to 126 EUR wide, because the model explains little of the price (R² about 0.13). Intervals fitted separately for each segment (split conformal) were not tried.
 
 ## Spatial generalisation (unseen neighbourhoods)
 
@@ -226,7 +237,7 @@ Data note: a fresh download of the 17 September 2026 listings file gives the sam
 
 ## Caveats and recommendations
 
-- **Accuracy is modest.** The error is about 20% of a typical price, and the range is about 118 EUR wide.
+- **Accuracy is modest.** The error is about 20% of a typical price, and the range is about 110 to 126 EUR wide.
 - **Association, not cause.** A dishwasher or an elevator goes with higher prices, probably as a sign of a better building. Adding one does not necessarily raise your price.
 - **Importance can be shared.** Permutation importance can understate or split the credit between correlated features, and shuffling one of two correlated features creates unrealistic rows (Molnar, *Interpretable Machine Learning*). Amenities that go together are such features, so read the ranking as indicative.
 - **One snapshot, one city.** Prices change with season and events. Retrain on fresh data before relying on it later, and do not extend it to other areas without new data and a new evaluation.
