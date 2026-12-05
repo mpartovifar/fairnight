@@ -249,6 +249,19 @@ What this shows:
 
 What it does not show: how the model behaves in a neighbourhood it has not seen in the wider areas (the spatial check covers the centre only), and whether the demo would be accurate there. The demo still refuses to answer outside the six covered neighbourhoods.
 
+## An amenity index from PCA (exploratory, not in the released model)
+
+The unsupervised part of the project (KMeans segments) is not used by the model. A more useful way to use unsupervised learning would be to compress the ten yes/no amenity columns into one to three components, so that the model has fewer parameters to learn from about 1,000 rows and a host can read a single "amenity index". `python -m experiments.amenity_index` tests this: the PCA is fitted on the training rows only, inside every cross-validation fold, and LightGBM keeps the released hyperparameters. The test set is not used. Results are in `models/amenity-index.csv`.
+
+| Features | CV MAE (EUR), 5 seeds | Spread over seeds | Leave-one-neighbourhood-out MAE (EUR) | Variance explained |
+|---|---|---|---|---|
+| Ten amenity dummies (released) | 37.3 | 0.2 | 39.9 | |
+| One component | 39.6 | 0.4 | 42.7 | 22% |
+| Two components | 39.2 | 0.3 | 42.6 | 37% |
+| Three components | 39.0 | 0.4 | 41.9 | 51% |
+
+**It does not help, and it hurts.** Every version is 1.7 to 2.3 EUR worse in cross-validation (several times the seed-to-seed spread) and 2 to 3 EUR worse on unseen neighbourhoods. The reason is visible in the first component: it is a "comfort" axis (air conditioning, washer, TV, heating), while the amenities that carry the price signal (dishwasher, elevator) have small loadings. PCA keeps the variance of the amenities, not the part that explains the price, and fewer parameters did not make up for the lost signal. A supervised reduction (for example partial least squares, or a score fitted on price inside the folds) could behave differently; it was not tried. The released model keeps the dummies.
+
 ## Ethical considerations
 
 - **Data:** public listing data only, no personal data in the model. Host names in the raw files are not used. Photos were not fetched (see `DATA_NOTICE.md`). The saved k-nearest-neighbours model (not the final model) stores a transformed, de-identified copy of the training rows, as every such model does; the other model files do not.

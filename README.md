@@ -39,6 +39,7 @@ Held-out test of 242 listings, used once. Error is the mean absolute error in EU
 | Same, after rescaling by a market index of each snapshot | Bias gone (mean error within 3 EUR), error 36 to 40 EUR, coverage 67 to 84%. **But the edge over the neighbourhood median shrinks to about 1 EUR on new listings (p = 0.18).** The demo has a price-level field for this |
 | More data: earlier snapshots in training | No clear gain (32.7 to 33.2 vs 33.2 EUR): most listings are the same flats |
 | More features: distances, density, coordinates | No gain (CV 37.2 vs 37.5 EUR, noise about 1.8) |
+| Amenity dummies replaced by 1 to 3 PCA components | Worse: CV 39.0 to 39.6 vs 37.3 EUR (seed spread 0.2 to 0.4), and 2 to 3 EUR worse on unseen neighbourhoods. The main component is a comfort axis, not the dishwasher and elevator that carry the price signal |
 | What drives the price | Dishwasher and elevator, most likely as a sign of building quality: associations, not causes |
 
 The headline 8.4% is the optimistic case (random split, one snapshot). On new listings at another time the advantage over a good baseline is small. I report that instead of hiding it.
