@@ -9,6 +9,7 @@ abstract: >-
 authors:
   - family-names: Partovifar
     given-names: Michael Arman
+    orcid: "https://orcid.org/0009-0009-3267-8565"
 repository-code: "https://github.com/mpartovifar/fairnight"
 license: MIT
 keywords:
