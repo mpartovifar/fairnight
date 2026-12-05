@@ -55,6 +55,15 @@ def test_select_segment_rating_threshold_is_a_parameter(raw):
     assert sorted(dp.select_segment(raw, log=lambda m: None, min_rating=3.0)["id"]) == [1, 10, 13]
 
 
+def test_select_segment_radius_and_size_limits_are_parameters(raw):
+    quiet = {"log": lambda m: None}
+    assert sorted(dp.select_segment(raw, max_dist_km=None, **quiet)["id"]) == [1, 12, 13]  # id 12 is far away
+    assert sorted(dp.select_segment(raw, max_guests=4, **quiet)["id"]) == [1, 3, 13]
+    assert sorted(dp.select_segment(raw, max_bedrooms=2, **quiet)["id"]) == [1, 4, 13]
+    assert sorted(dp.select_segment(raw, max_guests=None, max_bedrooms=None, **quiet)["id"]) == [1, 3, 4, 13]
+    assert sorted(dp.select_segment(raw, **quiet)["id"]) == [1, 13]  # the defaults are the project's segment
+
+
 def test_neighbourhood_location_score_falls_back_to_the_district_mean():
     def row(nb, score):
         return {"neighbourhood_cleansed": nb, "neighbourhood_group_cleansed": "D1", "review_scores_location": score}
