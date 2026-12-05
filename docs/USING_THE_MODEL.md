@@ -26,6 +26,17 @@ Copy these four files from [`models/`](../models/) and keep them in one folder:
 | `prediction-range.json` | The typical range: a band whose width follows the predicted price (`scale_*`, `lower_z`, `upper_z`), plus the fixed band (`lower_residual`, `upper_residual`) as a reference |
 | `app-metadata.json` | The input columns, valid neighbourhoods with their location scores, and valid property types |
 
+### Compatibility promise
+
+If you copied these files earlier, newer versions will not break your code:
+
+- `lower_residual` and `upper_residual` stay in `prediction-range.json`, with the meaning "the fixed band around the prediction". They will not be renamed or removed. Code that reads only these two keys keeps working and gets the fixed band.
+- New keys are only ever **added** (for example `scale_slope`, `scale_intercept`, `scale_floor`, `lower_z`, `upper_z`, which make the band depend on the predicted price). Read keys by name and ignore the ones you do not know.
+- The input columns in `app-metadata.json` and the pickle format change only with a new model, which is announced in [`CHANGELOG.md`](../CHANGELOG.md) and the [model card](../MODEL_CARD.md).
+- If your own `SHA256SUMS` lists `prediction-range.json`, update that line when you replace the file. Ours lists only the `.pkl` files.
+
+To use the price-dependent band, copy the small `band()` function from [`examples/flask-api/app.py`](../examples/flask-api/app.py).
+
 ## 2. Install the same versions
 
 The model is a pickle. Under other versions of lightgbm, scikit-learn or pandas it can fail to load or give different results. Use Python 3.12 and the pins in [`examples/flask-api/requirements.txt`](../examples/flask-api/requirements.txt):
