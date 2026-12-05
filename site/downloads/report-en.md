@@ -60,7 +60,7 @@ These are patterns in past listings. They show association, not cause.
 | Our tool | 33 EUR |
 
 - The improvement is about 3 EUR per night. It is statistically reliable, but small.
-- The typical range is about 120 EUR wide. About 8 in 10 listings fell inside it.
+- The typical range is about 120 EUR wide (110 EUR for modest apartments, 126 EUR for large ones). About 8 in 10 listings fell inside it.
 - The tool tends to overestimate cheap listings and underestimate expensive ones, because much of the price depends on things it cannot see: photos, finishes, the exact street and the host's service.
 - Several modelling approaches performed about the same. We chose one by testing it on the training data before looking at the unseen listings.
 
@@ -101,7 +101,7 @@ The refusal in the third case is deliberate. The tool only gives a price where i
 
 ## A research direction
 
-Beyond the product, one question stands out: **can the typical range be made more trustworthy?** Today the range has the same width for cheap and expensive apartments, and it is slightly less reliable for the expensive ones. A natural next step is a range that adapts to the price, and a test of whether it still holds on later months and in another city such as Barcelona. That would turn "it works for central Madrid in September 2026" into evidence about how far it can be trusted. This is future work; photos of the apartments could add the quality the tool cannot see today, but only with the permission of the rights holders.
+Beyond the product, one question stands out: **can the typical range be made more trustworthy?** The range now follows the predicted price, a little narrower for cheap and wider for expensive apartments, but the gain is small because the model explains little of the price. A natural next step is intervals fitted per segment (conformal prediction), and a test of whether it still holds on later months and in another city such as Barcelona. That would turn "it works for central Madrid in September 2026" into evidence about how far it can be trusted. This is future work; photos of the apartments could add the quality the tool cannot see today, but only with the permission of the rights holders.
 
 ## Where to find more
 

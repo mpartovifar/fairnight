@@ -22,7 +22,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBRegressor
 
-from src import artifacts, runinfo
+from src import artifacts, prediction_range, runinfo
 from src.baseline import NeighbourhoodMedian
 from src.data_processing import MARKET_INDEX_NAME, SNAPSHOT_DATE
 from src.validation import assert_valid
@@ -170,12 +170,16 @@ def fit_all(X_train: pd.DataFrame, y_train: pd.Series, log=print):
 
 
 def estimate_range(estimator, X_train, y_train) -> dict:
-    """Typical range for the demo: quantiles of out-of-fold residuals on the training data."""
+    """Typical range for the demo, from out-of-fold residuals on the training data.
+
+    lower_residual and upper_residual are the fixed band (quantiles of the residuals); the scale_* and *_z keys
+    make the band depend on the predicted price (see src/prediction_range.py)."""
     pred = cross_val_predict(estimator, X_train, y_train, cv=cv_splitter())
     resid = np.asarray(y_train) - pred
     lo, hi = np.quantile(resid, RANGE_QUANTILES)
     return {"lower_residual": float(lo), "upper_residual": float(hi),
-            "coverage": RANGE_QUANTILES[1] - RANGE_QUANTILES[0]}
+            "coverage": RANGE_QUANTILES[1] - RANGE_QUANTILES[0],
+            **prediction_range.fit_scale(pred, resid, RANGE_QUANTILES)}
 
 
 def train_clusters(X_train: pd.DataFrame, k_range=range(2, 9)):

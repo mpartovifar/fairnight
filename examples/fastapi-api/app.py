@@ -130,6 +130,16 @@ def load_verified(models_dir: Path, name: str):
     return joblib.load(io.BytesIO(data)), actual
 
 
+def band(price_range: dict, price: float) -> tuple:
+    """Typical range around a predicted price. Same formula as src/prediction_range.py, copied so that this file
+    runs on its own: the half-width follows the model's past errors at that price (older range files without
+    the scale keys fall back to the fixed band)."""
+    if "scale_slope" not in price_range:
+        return price + price_range["lower_residual"], price + price_range["upper_residual"]
+    scale = max(price_range["scale_slope"] * price + price_range["scale_intercept"], price_range["scale_floor"])
+    return price + price_range["lower_z"] * scale, price + price_range["upper_z"] * scale
+
+
 def to_row(listing: Listing, meta: dict) -> pd.DataFrame:
     """Check the values the schema cannot know (they come from the model files) and build the model input."""
     if listing.neighbourhood not in meta["neighbourhoods"]:
@@ -199,8 +209,9 @@ def create_app(models_dir=None) -> FastAPI:
         started = time.perf_counter()
         row = to_row(listing, meta)
         price = min(max(float(model.predict(row)[0]), MIN_PRICE_EUR), MAX_PRICE_EUR)
-        low = min(price, max(MIN_PRICE_EUR, price + price_range["lower_residual"]))
-        high = max(price, min(MAX_PRICE_EUR, price + price_range["upper_residual"]))
+        raw_low, raw_high = band(price_range, price)
+        low = min(price, max(MIN_PRICE_EUR, raw_low))
+        high = max(price, min(MAX_PRICE_EUR, raw_high))
         log_event("prediction", neighbourhood=listing.neighbourhood, studio=listing.studio,
                   min_nights=listing.min_nights, price_eur=round(price), model_sha256=model_sha[:12],
                   latency_ms=round((time.perf_counter() - started) * 1000, 1))

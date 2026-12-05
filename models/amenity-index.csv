@@ -1,0 +1,5 @@
+features,cv_mae,cv_mae_sd_over_seeds,lono_mae,variance_explained_total
+10 amenity dummies (released),37.28,0.229,39.856,
+1 component,39.595,0.44,42.665,0.219
+2 components,39.188,0.274,42.647,0.369
+3 components,38.975,0.395,41.946,0.506

@@ -17,7 +17,7 @@ Lernnotizen für die Präsentation. Alle Zahlen stammen aus den Projektdateien (
 | Fehler der Referenz | 36,2 EUR (95-%-KI 32,8-40,1) |
 | Gewinn | 3,0 EUR, 8,4 %, Wilcoxon p = 0,008 |
 | R2 | etwa 0,13 |
-| 80-%-Spanne | -53 / +65 EUR (118 EUR breit); deckt 85 % der Testinserate ab |
+| 80-%-Spanne | im Mittel 118 EUR breit (110 bis 126 EUR je nach vorhergesagtem Preis); deckt 85 % der Testinserate ab |
 | Demo | Studio in Embajadores 148 EUR (95-213); mit Geschirrspüler und Aufzug 192 EUR (140-257) |
 
 ## Zum Problem und zu den Daten
@@ -72,10 +72,10 @@ Der Gewinn ist bescheiden. **Das Modell liefert eine Marktreferenz und eine typi
 Ein großer Teil des Preises hängt von Dingen ab, die das Werkzeug nicht sieht: Fotos, Ausstattungsqualität, die genaue Straße und der Service der Gastgebenden. Das Signal in den Daten ist schwach (alle Korrelationen mit dem Preis liegen unter 0,25), deshalb messe ich das Modell an einer Referenz und nicht an einem perfekten Wert.
 
 **16. Was bedeutet die Preisspanne?**
-Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten: -53 bis +65 EUR. **Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %).** Die Breite ist für jedes Inserat gleich, sie passt sich also nicht dem Preis an. Sie ist ein sinnvoller Bereich, kein genauer Preis.
+Sie ist das 10. bis 90. Perzentil der Out-of-fold-Fehler auf den Trainingsdaten, skaliert mit einer Geraden, die mit dem vorhergesagten Preis wächst. **Sie zielt auf 8 von 10 Inseraten und deckte 85 % der Testinserate ab (95-%-Intervall 80 bis 89 %).** Die Breite folgt dem vorhergesagten Preis, von etwa 110 EUR im untersten bis 126 EUR im obersten Drittel, aber nur wenig, weil der Fehler nur schwach mit dem Preis wächst. Sie ist ein sinnvoller Bereich, kein genauer Preis.
 
 **17. Wo ist das Modell schwächer?**
-Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Der Fehler ist im obersten Drittel der vorhergesagten Preise größer (37,3 gegenüber 31,2 EUR). Die Abdeckung der Spanne ist dort ebenfalls niedriger (80 % gegenüber 89 %), aber die 95-%-Intervalle überlappen sich (70 bis 87 % und 80 bis 94 %), dieser Unterschied ist also nicht gesichert. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.
+Es überschätzt günstige und unterschätzt teure Inserate (Spearman 0,85 zwischen Fehler und tatsächlichem Preis), ein typischer Effekt bei schwachem Signal. Der Fehler ist im obersten Drittel der vorhergesagten Preise größer (37,3 gegenüber 31,2 EUR). Die Abdeckung der Spanne ist dort ebenfalls niedriger (83 % gegenüber 88 %), aber die 95-%-Intervalle überlappen sich (73 bis 89 % und 79 bis 93 %), dieser Unterschied ist also nicht gesichert. Nach Gruppen werden Studios im Schnitt um etwa 11 EUR überschätzt.
 
 **18. Erhöhen Geschirrspüler und Aufzug den Preis?**
 **Nein, das ist ein Zusammenhang, keine Ursache.** Sie deuten vermutlich auf ein besseres oder saniertes Gebäude hin. Ein zusätzliches Merkmal erhöht Ihren Preis nicht unbedingt, und die Demo weist darauf hin.

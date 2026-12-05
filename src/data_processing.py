@@ -158,16 +158,29 @@ def neighbourhood_location_score(raw: pd.DataFrame, min_listings: int = 10) -> p
     return score.reindex(district_of.index).fillna(fallback).round(3)
 
 
-def select_segment(df: pd.DataFrame, log=print, min_rating: float = MIN_RATING) -> pd.DataFrame:
-    """Keep small entire-home listings with a valid short-stay price."""
+def select_segment(
+    df: pd.DataFrame,
+    log=print,
+    min_rating: float = MIN_RATING,
+    max_dist_km: float | None = MAX_DIST_KM,
+    max_guests: int | None = 2,
+    max_bedrooms: int | None = 1,
+) -> pd.DataFrame:
+    """Keep small entire-home listings with a valid short-stay price.
+
+    The defaults are the project's segment. The other values exist for the sensitivity check in
+    experiments/segment_sensitivity.py: None removes that restriction."""
     df = df.copy()
     df["price_eur"] = parse_price(df["price"])
     log(f"raw listings: {len(df)}")
 
     df = df[df["room_type"] == "Entire home/apt"]
     log(f"entire homes: {len(df)}")
-    df = df[(df["accommodates"] <= 2) & (df["bedrooms"].fillna(1) <= 1)]
-    log(f"<=2 guests, <=1 bedroom: {len(df)}")
+    if max_guests is not None:
+        df = df[df["accommodates"] <= max_guests]
+    if max_bedrooms is not None:
+        df = df[df["bedrooms"].fillna(1) <= max_bedrooms]
+    log(f"<={max_guests} guests, <={max_bedrooms} bedroom: {len(df)}")
     df = df[df["price_eur"].notna()]
     log(f"with price: {len(df)}")
 
@@ -187,8 +200,9 @@ def select_segment(df: pd.DataFrame, log=print, min_rating: float = MIN_RATING) 
     log(f"active listings (>= {MIN_RECENT_REVIEWS} review in the last year): {len(df)}")
     df = df[df["review_scores_rating"] >= min_rating]
     log(f"guest rating >= {min_rating}: {len(df)}")
-    df = df[haversine_km(df["latitude"], df["longitude"]) <= MAX_DIST_KM]
-    log(f"central (within {MAX_DIST_KM} km of Puerta del Sol): {len(df)}")
+    if max_dist_km is not None:
+        df = df[haversine_km(df["latitude"], df["longitude"]) <= max_dist_km]
+    log(f"central (within {max_dist_km} km of Puerta del Sol): {len(df)}")
     return df
 
 

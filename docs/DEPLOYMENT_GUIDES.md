@@ -32,7 +32,7 @@ curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -
 Both return the same price and range, for example:
 
 ```json
-{"price_eur": 150, "range_eur": {"low": 98, "high": 215}, "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level."}
+{"price_eur": 150, "range_eur": {"low": 101, "high": 212}, "note": "A reference range for a first-time host, not an exact price. Prices are at the September 2026 level."}
 ```
 
 The values depend on the committed model, and Flask lists `high` before `low`.

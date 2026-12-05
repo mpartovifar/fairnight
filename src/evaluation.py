@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-from src import runinfo
+from src import prediction_range, runinfo
 from src.baseline import NeighbourhoodMedian  # noqa: F401  (needed to unpickle the baseline)
 from src.training import MODELS_DIR, TEST_PATH, split_xy
 
@@ -65,15 +65,17 @@ def add_interval_columns(groups: pd.DataFrame, price_range: dict) -> pd.DataFram
     """Add the uncertainty of the range coverage to a group table.
 
     n_inside: listings inside the range. coverage_ci_low/high: 95% Wilson interval of the coverage.
-    range_width_eur: the width of the demo range, which is the same for every listing (a fixed band around the
-    prediction). small_group: fewer than MIN_GROUP test listings, so do not read much into the numbers.
+    range_width_eur: the mean width of the demo range in the group; it is filled in by the caller when the band
+    depends on the predicted price, and is the fixed band width otherwise. small_group: fewer than MIN_GROUP
+    test listings, so do not read much into the numbers.
     """
     out = groups.copy()
     out["n_inside"] = (out["range_coverage"] * out["n"]).round().astype(int)
     bounds = [wilson_interval(k, n) for k, n in zip(out["n_inside"], out["n"], strict=True)]
     out["coverage_ci_low"] = [b[0] for b in bounds]
     out["coverage_ci_high"] = [b[1] for b in bounds]
-    out["range_width_eur"] = price_range["upper_residual"] - price_range["lower_residual"]
+    if "range_width_eur" not in out:
+        out["range_width_eur"] = price_range["upper_residual"] - price_range["lower_residual"]
     out["small_group"] = out["n"] < MIN_GROUP
     return out
 
@@ -89,19 +91,21 @@ def disaggregated_metrics(model, test: pd.DataFrame, price_range: dict) -> pd.Da
     pred = model.predict(X)
     err = y.to_numpy() - pred
     actual = y.to_numpy()
-    inside = (actual >= pred + price_range["lower_residual"]) & (actual <= pred + price_range["upper_residual"])
+    low, high = prediction_range.interval(price_range, pred)
+    inside = (actual >= low) & (actual <= high)
     frame = pd.DataFrame({
         "all": "all",
         "neighbourhood": test["neighbourhood"].to_numpy(),
         "apartment_type": np.where(test["is_studio"].to_numpy() == 1, "studio", "one-bedroom"),
         "predicted_price_tercile": pd.qcut(pred, 3, labels=["low", "mid", "high"]).astype(str),
-        "abs_err": np.abs(err), "err": err, "inside": inside,
+        "abs_err": np.abs(err), "err": err, "inside": inside, "width": high - low,
     })
     rows = []
     for group_type in ("all", "neighbourhood", "apartment_type", "predicted_price_tercile"):
         for name, part in frame.groupby(group_type):
             rows.append({"group_type": group_type, "group": name, "n": len(part), "mae_eur": part["abs_err"].mean(),
-                         "bias_eur": part["err"].mean(), "range_coverage": part["inside"].mean()})
+                         "bias_eur": part["err"].mean(), "range_coverage": part["inside"].mean(),
+                         "range_width_eur": part["width"].mean()})
     return add_interval_columns(pd.DataFrame(rows), price_range)
 
 

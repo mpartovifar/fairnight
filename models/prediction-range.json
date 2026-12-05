@@ -2,5 +2,10 @@
   "lower_residual": -52.59329369287419,
   "upper_residual": 65.10491232634885,
   "coverage": 0.8,
+  "scale_intercept": 20.669036591820007,
+  "scale_slope": 0.09638836185576216,
+  "scale_floor": 18.525910418007523,
+  "lower_z": -1.40389368697217,
+  "upper_z": 1.758462765970476,
   "model": "lightgbm"
 }

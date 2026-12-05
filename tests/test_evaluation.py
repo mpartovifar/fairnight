@@ -52,6 +52,18 @@ def test_disaggregated_metrics_groups_add_up(table):
     assert overall["mae_eur"] == pytest.approx(np.abs(yt - model.predict(Xt)).mean())
     assert out["range_coverage"].between(0, 1).all()
     assert set(out[out["group_type"] == "predicted_price_tercile"]["group"]) == {"low", "mid", "high"}
+    assert out["range_width_eur"].eq(40.0).all()  # a fixed band has the same width everywhere
+
+
+def test_a_conditional_band_is_wider_for_the_expensive_group(table):
+    train, test = tr.split_data(table)
+    X, y = tr.split_xy(train)
+    model = tr.model_specs(X)["ridge"][0].fit(X, y)
+    price_range = {"lower_residual": -20.0, "upper_residual": 20.0, "scale_intercept": 5.0, "scale_slope": 0.1,
+                   "scale_floor": 1.0, "lower_z": -1.0, "upper_z": 1.0}
+    out = ev.disaggregated_metrics(model, test, price_range)
+    terciles = out[out["group_type"] == "predicted_price_tercile"].set_index("group")["range_width_eur"]
+    assert terciles["low"] < terciles["mid"] < terciles["high"]
 
 
 def test_wilson_interval_known_values_and_edge_cases():

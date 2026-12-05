@@ -17,7 +17,7 @@ Notas de estudio para la presentación. Todas las cifras salen de los archivos d
 | Error de la referencia | 36,2 EUR (IC 95 % 32,8-40,1) |
 | Mejora | 3,0 EUR, 8,4 %, Wilcoxon p = 0,008 |
 | R2 | aproximadamente 0,13 |
-| Rango del 80 % | -53 / +65 EUR (118 EUR de ancho); cubre el 85 % de los anuncios de test |
+| Rango del 80 % | 118 EUR de ancho de media (110 a 126 EUR según el precio predicho); cubre el 85 % de los anuncios de test |
 | Demo | estudio en Embajadores 148 EUR (95-213); con lavavajillas y ascensor 192 EUR (140-257) |
 
 ## Sobre el problema y los datos
@@ -72,10 +72,10 @@ La mejora es modesta. **El modelo da una referencia de mercado y un rango habitu
 Gran parte del precio depende de cosas que la herramienta no ve: fotos, acabados, la calle exacta y el servicio del anfitrión. La señal en los datos es débil (todas las correlaciones con el precio son menores de 0,25), así que juzgo el modelo frente a una referencia, no frente a una puntuación perfecta.
 
 **16. ¿Qué significa el rango de precio?**
-Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento: de -53 a +65 EUR. **Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test (intervalo del 95 %: 80 a 89 %).** El ancho es el mismo para todos los anuncios, así que no se adapta al precio. Es una zona razonable, no un precio exacto.
+Es el percentil 10 al 90 de los errores fuera de muestra en los datos de entrenamiento, escalado por una recta que crece con el precio predicho. **Apunta a 8 de cada 10 anuncios y cubrió el 85 % de los de test (intervalo del 95 %: 80 a 89 %).** El ancho sigue al precio predicho, de unos 110 EUR en el tercio más bajo a 126 EUR en el más alto, pero solo un poco, porque el error crece solo débilmente con el precio. Es una zona razonable, no un precio exacto.
 
 **17. ¿Dónde lo hace peor el modelo?**
-Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. El error es mayor en el tercio más alto de precios predichos (37,3 frente a 31,2 EUR). La cobertura del rango también es menor ahí (80 % frente a 89 %), pero los intervalos del 95 % se solapan (70 a 87 % y 80 a 94 %), así que esa diferencia no está establecida. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.
+Sobreestima los anuncios baratos y subestima los caros (Spearman 0,85 entre el error y el precio real), un efecto típico cuando la señal es débil. El error es mayor en el tercio más alto de precios predichos (37,3 frente a 31,2 EUR). La cobertura del rango también es menor ahí (83 % frente a 88 %), pero los intervalos del 95 % se solapan (73 a 89 % y 79 a 93 %), así que esa diferencia no está establecida. Por grupos, los estudios se sobreestiman en unos 11 EUR de media.
 
 **18. ¿Un lavavajillas y un ascensor suben el precio?**
 **No, es una asociación, no una causa.** Probablemente señalan un edificio mejor o reformado. Añadir uno no tiene por qué subir tu precio, y la demo lo avisa.

@@ -74,6 +74,7 @@ def test_estimate_range_is_ordered(table):
     estimator, _ = tr.model_specs(X)["ridge"]
     out = tr.estimate_range(estimator, X, y)
     assert out["lower_residual"] < 0 < out["upper_residual"] and out["coverage"] == pytest.approx(0.8)
+    assert out["lower_z"] < 0 < out["upper_z"] and out["scale_floor"] > 0  # the conditional band is there too
 
 
 def test_train_clusters_returns_a_model_and_scores(table):
