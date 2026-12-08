@@ -1,7 +1,7 @@
 # Direct dependencies of the FastAPI example. Edit this file, then regenerate the lock file:
 #   pip-compile --generate-hashes --strip-extras --output-file=requirements.txt requirements.in
 # The model-related versions must match the ones the model was trained with (Python 3.12).
-fastapi==0.165.0
+fastapi==0.165.2
 uvicorn==0.55.0
 lightgbm==4.7.0
 scikit-learn==1.9.1
