@@ -6,7 +6,7 @@ statsmodels==0.15.0
 matplotlib==3.11.2
 seaborn==0.13.2
 scikit-learn==1.9.1
-xgboost==3.4.1
+xgboost==3.5.0
 lightgbm==4.7.0
 shap==0.54.1
 joblib==1.6.0
